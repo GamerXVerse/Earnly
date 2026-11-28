@@ -1,12 +1,19 @@
 import SwiftUI
 import Charts
 
-/// Progress from verified reward records only. Minutes earned and measured use are different
-/// values: earned comes from the ledger, and use is not measured by the platform.
+/// Progress from verified reward records. Lifetime earned and the current bank balance are
+/// different values: spending banked minutes never reduces what the student has earned.
 struct ProgressOverviewView: View {
     @Environment(AppModel.self) private var model
 
-    private var history: [RewardEntry] { model.snapshot?.rewardHistory ?? [] }
+    var body: some View {
+        ProgressContent(state: model.dashboardState)
+    }
+}
+
+/// Presentation-only so every state can be previewed without a service.
+struct ProgressContent: View {
+    let state: DashboardViewState
 
     private struct DayTotal: Identifiable {
         let day: Date
@@ -16,8 +23,8 @@ struct ProgressOverviewView: View {
 
     private var days: [DayTotal] {
         let cal = Calendar.current
-        let grouped = Dictionary(grouping: history) { cal.startOfDay(for: $0.earnedAt) }
-        return grouped.map { DayTotal(day: $0.key, minutes: $0.value.map(\.minutes).reduce(0, +)) }
+        let grouped = Dictionary(grouping: state.recentRewards) { cal.startOfDay(for: $0.earnedAt) }
+        return grouped.map { DayTotal(day: $0.key, minutes: $0.value.map(\.rewardSeconds).reduce(0, +) / 60) }
             .sorted { $0.day < $1.day }
     }
 
@@ -29,9 +36,15 @@ struct ProgressOverviewView: View {
                         Text("Progress").font(EarnlyFont.pageTitle).foregroundStyle(EarnlyColor.ink)
                             .accessibilityAddTraits(.isHeader)
                         Spacer()
-                        if model.isSimulated { EarnlyPreviewTag(text: "Simulated") }
+                        if state.isSimulated { EarnlyPreviewTag(text: "Simulated") }
                     }
-                    if history.isEmpty { emptyState } else { content }
+                    if state.completedSessions == nil && state.lifetimeEarnedSeconds == nil {
+                        unavailable
+                    } else if state.recentRewards.isEmpty && !state.hasEarnedAnything {
+                        emptyState
+                    } else {
+                        content
+                    }
                 }
                 .padding(.horizontal, EarnlySpacing.screenMargin)
                 .padding(.top, EarnlySpacing.md)
@@ -44,42 +57,40 @@ struct ProgressOverviewView: View {
 
     private var content: some View {
         VStack(alignment: .leading, spacing: EarnlySpacing.xl) {
-            HStack(alignment: .top, spacing: EarnlySpacing.xl) {
-                metric("\(model.snapshot?.earnedMinutes ?? history.map(\.minutes).reduce(0, +))m", "Time earned")
-                metric("\(history.count)", "Sets completed")
-                metric("Not measured", "Time used")
-            }
-
-            VStack(alignment: .leading, spacing: EarnlySpacing.sm) {
-                EarnlySectionHeader("Minutes earned per day")
-                Chart(days) { day in
-                    BarMark(x: .value("Day", day.day, unit: .day), y: .value("Minutes earned", day.minutes))
-                        .foregroundStyle(EarnlyColor.brand)
-                        .cornerRadius(2)
+            VStack(alignment: .leading, spacing: EarnlySpacing.md) {
+                EarnlySectionHeader("Screen time")
+                DashboardStatGrid {
+                    DashboardStat(label: "Lifetime earned", value: state.lifetimeEarnedSeconds.map(DurationFormat.stat(seconds:)),
+                                  spoken: state.lifetimeEarnedSeconds.map(DurationFormat.spoken(seconds:)))
+                    DashboardStat(label: "Earned today", value: state.earnedTodaySeconds.map(DurationFormat.stat(seconds:)),
+                                  spoken: state.earnedTodaySeconds.map(DurationFormat.spoken(seconds:)))
+                    DashboardStat(label: "In your bank now", value: state.bankedSeconds.map(DurationFormat.stat(seconds:)),
+                                  spoken: state.bankedSeconds.map(DurationFormat.spoken(seconds:)))
                 }
-                .chartYAxis {
-                    AxisMarks(position: .leading) { _ in
-                        AxisGridLine().foregroundStyle(EarnlyColor.separator)
-                        AxisValueLabel().foregroundStyle(EarnlyColor.inkSecondary)
-                    }
-                }
-                .chartXAxis {
-                    AxisMarks(values: .stride(by: .day)) { _ in
-                        AxisValueLabel(format: .dateTime.weekday(.abbreviated)).foregroundStyle(EarnlyColor.inkSecondary)
-                    }
-                }
-                .frame(height: 180)
-                .accessibilityLabel("Minutes earned per day")
-                .accessibilityValue(days.map { "\($0.day.formatted(.dateTime.weekday(.wide))) \($0.minutes) minutes" }.joined(separator: ", "))
-                Text("Earned time comes from completed sets. Earnly can't measure how much of it you've used.")
+                Text("Lifetime earned counts every minute you've earned. It doesn't go down when you spend your bank.")
                     .font(EarnlyFont.caption).foregroundStyle(EarnlyColor.inkSecondary)
             }
 
             EarnlyDivider()
 
+            VStack(alignment: .leading, spacing: EarnlySpacing.md) {
+                EarnlySectionHeader("Practice")
+                DashboardStatGrid {
+                    DashboardStat(label: "Sessions completed", value: state.completedSessions.map(String.init))
+                    DashboardStat(label: "Questions answered", value: state.totalQuestionsAnswered.map(String.init))
+                    DashboardStat(label: "Correct answers", value: state.correctAnswers.map(String.init))
+                    DashboardStat(label: "Accuracy", value: state.accuracy.map(DurationFormat.percent))
+                    DashboardStat(label: "Study streak", value: state.studyStreakDays.map { $0 == 1 ? "1 day" : "\($0) days" })
+                }
+            }
+
+            if days.count > 1 { chart }
+
+            EarnlyDivider()
+
             VStack(alignment: .leading, spacing: 0) {
-                EarnlySectionHeader("Recent sets").padding(.bottom, EarnlySpacing.xs)
-                ForEach(history.sorted { $0.earnedAt > $1.earnedAt }) { entry in
+                EarnlySectionHeader("Recent rewards").padding(.bottom, EarnlySpacing.xs)
+                ForEach(state.recentRewards.prefix(10)) { entry in
                     HStack {
                         VStack(alignment: .leading, spacing: EarnlySpacing.xxs) {
                             Text(entry.earnedAt.formatted(.dateTime.weekday(.wide).month().day()))
@@ -88,46 +99,63 @@ struct ProgressOverviewView: View {
                                 .font(EarnlyFont.secondary).foregroundStyle(EarnlyColor.inkSecondary)
                         }
                         Spacer()
-                        Text("+\(entry.minutes) min").font(EarnlyFont.bodyEmphasis.monospacedDigit())
+                        Text("+\(DurationFormat.balance(seconds: entry.rewardSeconds))").font(EarnlyFont.bodyEmphasis.monospacedDigit())
                             .foregroundStyle(EarnlyColor.successText)
                     }
                     .padding(.vertical, EarnlySpacing.sm)
                     .frame(minHeight: EarnlyGeometry.minTouchTarget)
-                    .accessibilityElement(children: .combine)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(entry.earnedAt.formatted(.dateTime.weekday(.wide).month().day()))
+                    .accessibilityValue("Earned \(DurationFormat.spoken(seconds: entry.rewardSeconds)). \(entry.correct) of \(entry.total) correct.")
                     EarnlyDivider()
                 }
             }
         }
     }
 
-    private func metric(_ value: String, _ label: String) -> some View {
-        VStack(alignment: .leading, spacing: EarnlySpacing.xxs) {
-            Text(value).font(EarnlyFont.stat).foregroundStyle(value == "Not measured" ? EarnlyColor.inkSecondary : EarnlyColor.ink)
-                .minimumScaleFactor(0.6).lineLimit(1)
-            Text(label).font(EarnlyFont.caption).foregroundStyle(EarnlyColor.inkSecondary)
-                .fixedSize(horizontal: false, vertical: true)
+    private var chart: some View {
+        VStack(alignment: .leading, spacing: EarnlySpacing.sm) {
+            EarnlySectionHeader("Minutes earned per day")
+            Chart(days) { day in
+                BarMark(x: .value("Day", day.day, unit: .day), y: .value("Minutes earned", day.minutes))
+                    .foregroundStyle(EarnlyColor.brand)
+                    .cornerRadius(2)
+            }
+            .chartYAxis {
+                AxisMarks(position: .leading) { _ in
+                    AxisGridLine().foregroundStyle(EarnlyColor.separator)
+                    AxisValueLabel().foregroundStyle(EarnlyColor.inkSecondary)
+                }
+            }
+            .chartXAxis {
+                AxisMarks(values: .stride(by: .day)) { _ in
+                    AxisValueLabel(format: .dateTime.weekday(.abbreviated)).foregroundStyle(EarnlyColor.inkSecondary)
+                }
+            }
+            .frame(height: 160)
+            .accessibilityLabel("Minutes earned per day")
+            .accessibilityValue(days.map { "\($0.day.formatted(.dateTime.weekday(.wide))) \($0.minutes) minutes" }.joined(separator: ", "))
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .accessibilityElement(children: .combine)
     }
 
     private var emptyState: some View {
         VStack(alignment: .leading, spacing: EarnlySpacing.md) {
             Text("No practice yet").font(EarnlyFont.sectionHeading).foregroundStyle(EarnlyColor.ink)
-            Text("Finish your first set and your earned time will show up here.")
+            Text("Finish your first practice session and your earned time will show up here.")
                 .font(EarnlyFont.body).foregroundStyle(EarnlyColor.inkSecondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(.top, EarnlySpacing.md)
     }
+
+    private var unavailable: some View {
+        EarnlyStatusMessage(kind: .info, title: "History unavailable",
+                            text: "Earnly can't read your practice history right now.")
+    }
 }
 
 #if DEBUG
-#Preview("Progress: history") {
-    let model = AppModel(service: DevelopmentScreenTimeService(fixture: .allowanceActiveWithHistory, latency: .zero), defaults: nil)
-    return ProgressOverviewView().environment(model).task { await model.refreshSnapshot() }
-}
-#Preview("Progress: empty") {
-    ProgressOverviewView().environment(AppModel(service: DevelopmentScreenTimeService(fixture: .allowanceActive, latency: .zero), defaults: nil))
-}
+#Preview("Progress: history") { ProgressContent(state: DashboardPreviewFixtures.positiveBank) }
+#Preview("Progress: first time") { ProgressContent(state: DashboardPreviewFixtures.firstTime) }
+#Preview("Progress: dark") { ProgressContent(state: DashboardPreviewFixtures.positiveBank).preferredColorScheme(.dark) }
 #endif

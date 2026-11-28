@@ -27,17 +27,18 @@ final class EarnlyUITests: XCTestCase {
         app.buttons["Done"].tap()
         XCTAssertTrue(app.buttons["Start using Earnly"].waitForExistence(timeout: 3))
         app.buttons["Start using Earnly"].tap()
-        XCTAssertTrue(app.staticTexts["10-minute allowance active"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.descendants(matching: .any)["dashboard.bank"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.descendants(matching: .any)["dashboard.status"].label.contains("Unlocked"))
     }
 
     func testRestrictedStateOffersPractice() {
         let app = launch("thresholdReached")
-        XCTAssertTrue(app.buttons["Start practice"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.buttons["dashboard.practice"].waitForExistence(timeout: 3))
     }
 
     func testPracticeAnswerFlow() {
         let app = launch("thresholdReached")
-        app.buttons["Start practice"].tap()
+        app.buttons["dashboard.practice"].tap()
         XCTAssertTrue(app.staticTexts["Question 1 of 10"].waitForExistence(timeout: 3))
         app.buttons["Choice C: 7"].tap()
         app.buttons["Check answer"].tap()

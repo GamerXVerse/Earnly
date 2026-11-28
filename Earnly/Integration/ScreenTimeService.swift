@@ -29,7 +29,7 @@ enum ServiceFailure: Error, Equatable {
         case .monitoringInterrupted: return "Monitoring was interrupted. Turn off restrictions and choose your activities again."
         case .operationInProgress: return "Earnly is updating Screen Time. Try again in a moment."
         case .configurationLocked: return "Finish your current practice and reward before changing this."
-        case .practiceUnavailable: return "Practice sessions open when your selected apps are restricted."
+        case .practiceUnavailable: return "Practice isn't available right now."
         case let .insufficientQuestions(required, available):
             return "Your selected exams have \(available) of the \(required) questions needed. Choose another exam in Settings."
         case .conflictingSubmission: return "That question already has a different saved answer."

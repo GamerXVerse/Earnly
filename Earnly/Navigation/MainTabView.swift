@@ -28,6 +28,13 @@ struct MainTabView: View {
                 onFinish: {
                     router.dismissPractice()
                     router.select(.today)
+                },
+                onPracticeAgain: {
+                    router.dismissPractice()
+                    Task { @MainActor in
+                        try? await Task.sleep(for: .milliseconds(450))
+                        router.startPractice()
+                    }
                 })
         }
     }

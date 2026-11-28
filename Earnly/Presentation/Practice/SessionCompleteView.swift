@@ -7,6 +7,7 @@ struct SessionCompleteView: View {
     @Environment(AppModel.self) private var model
     let flow: PracticeFlowModel
     let onFinish: () -> Void
+    var onPracticeAgain: (() -> Void)? = nil
 
     var body: some View {
         let outcome = model.rewardOutcome
@@ -23,6 +24,11 @@ struct SessionCompleteView: View {
                     }
                     Text(subtitle(outcome)).font(EarnlyFont.secondary).foregroundStyle(EarnlyColor.inkSecondary)
                         .multilineTextAlignment(.center)
+                    if let bankLine = bankLine(outcome) {
+                        Text(bankLine).font(EarnlyFont.secondaryEmphasis).foregroundStyle(EarnlyColor.ink)
+                            .multilineTextAlignment(.center)
+                            .accessibilityIdentifier("complete.bank")
+                    }
 
                     if case .released = outcome {
                         Rectangle().fill(EarnlyColor.success).frame(width: 64, height: 6)
@@ -62,6 +68,9 @@ struct SessionCompleteView: View {
                     EarnlyButton(title: "Back to Today", kind: .secondary, action: onFinish)
                 } else {
                     EarnlyButton(title: "Done", action: onFinish)
+                    if let onPracticeAgain, outcome != nil, model.dashboardState.canStartPractice {
+                        EarnlyButton(title: "Practice again", kind: .secondary, action: onPracticeAgain)
+                    }
                 }
             }
             .padding(.horizontal, EarnlySpacing.screenMargin)
@@ -103,6 +112,17 @@ struct SessionCompleteView: View {
         case .setupFailed: return "Screen Time setup needs attention."
         case .released: return "Your selected apps are available again."
         case nil: return model.rewardFailure == nil ? "" : "Your time hasn't been recorded yet."
+        }
+    }
+
+    /// States the bank balance only when the systems layer supplies it. It reports a balance,
+    /// never a deposit the systems layer hasn't confirmed.
+    private func bankLine(_ outcome: AppModel.RewardOutcome?) -> String? {
+        guard flow.startedWhileRestricted == false, outcome != nil,
+              let banked = model.dashboardState.bankedSeconds else { return nil }
+        switch outcome {
+        case .releaseFailed, .setupFailed, .recording, nil: return nil
+        default: return "Screen time bank: \(DurationFormat.balance(seconds: banked))"
         }
     }
 
