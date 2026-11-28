@@ -29,6 +29,16 @@ public struct UsageCycle: Codable, Equatable, Identifiable, Sendable {
     public let id: UUID
     public let thresholdMinutes: Int
     public let rewardSessionID: UUID?
+    var rewardSlices: [RewardSlice]? = nil
+
+    var slices: [RewardSlice] {
+        rewardSlices ?? rewardSessionID.map { [RewardSlice(sessionID: $0, minutes: thresholdMinutes)] } ?? []
+    }
+
+    func renewed() -> UsageCycle {
+        UsageCycle(id: UUID(), thresholdMinutes: thresholdMinutes,
+                   rewardSessionID: rewardSessionID, rewardSlices: rewardSlices)
+    }
 }
 
 public enum RestrictionState: Codable, Equatable, Sendable {
@@ -85,6 +95,35 @@ public struct DashboardSnapshot: Equatable, Sendable {
     public let mostRecentThresholdMinutes: DashboardValue<Int>
     public let remainingMinutes: DashboardValue<Int>
     public let provenance: DataProvenance
+    public let monitoringGeneration: UsageCycle?
+    public let bankedSeconds: Int
+    public internal(set) var activeAllowanceSeconds: Int?
+    public let pendingActivationSeconds: Int
+    public let lifetimeAllocatedSeconds: Int
+    public let confirmedEarnedUsageSeconds: Int
+    public let lifetimeEarnedSeconds: Int
+    public let earnedTodaySeconds: Int
+    public let totalQuestionsAnswered: Int
+    public let correctAnswers: Int
+    public let completedSessions: Int
+    public let studyStreakDays: Int
+    public let canStartPractice: Bool
+    public let canResumePractice: Bool
+    public let recentRewards: [RewardTransaction]
+    public internal(set) var restrictionStatus: DashboardRestrictionStatus
+
+    public var remainingAllowanceSeconds: Int? { nil }
+    public var screenTimeSavedSeconds: Int? { nil }
+    public var accuracy: Double? {
+        totalQuestionsAnswered == 0 ? nil : Double(correctAnswers) / Double(totalQuestionsAnswered)
+    }
+    public var requiredQuestions: Int { policy.requiredQuestions }
+    public var rewardSeconds: Int { policy.rewardedMinutes * 60 }
+}
+
+/// Refines the existing restriction state for dashboard consumers.
+public enum DashboardRestrictionStatus: Equatable, Sendable {
+    case monitoring, restricted, activatingEarnedTime, paused, authorizationRequired, unavailable
 }
 
 public enum RestrictionEvent: Equatable, Sendable {

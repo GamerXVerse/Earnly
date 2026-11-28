@@ -15,6 +15,8 @@ final class NativeScreenTimeService: ScreenTimeServicing {
 
     func snapshot() async -> ServiceSnapshot { await makeSnapshot() }
 
+    func dashboardSnapshot() async -> DashboardSnapshot? { await engine.dashboardSnapshot() }
+
     func reconcile() async throws -> ServiceSnapshot {
         try await translated {
             do {
@@ -108,15 +110,13 @@ final class NativeScreenTimeService: ScreenTimeServicing {
 
     func startPractice() async throws -> PracticeSnapshot {
         try await translated {
-            let native = await engine.dashboard()
-            guard native.monitoring == .shielded else { throw ServiceFailure.practiceUnavailable }
-            return Self.practice(try await engine.system.startPractice())
+            Self.practice(try await engine.startPractice())
         }
     }
 
     func submitAnswer(sessionID: UUID, questionID: String, answerID: String) async throws -> PracticeSnapshot {
         try await translated {
-            Self.practice(try await engine.system.submitAnswer(
+            Self.practice(try await engine.submitAnswer(
                 sessionID: sessionID, questionID: questionID, answerID: answerID
             ))
         }
@@ -159,7 +159,7 @@ final class NativeScreenTimeService: ScreenTimeServicing {
         let exams = Self.exams(from: profile)
         try await translated {
             let current = await engine.system.studyProfile()
-            try await engine.system.saveStudyProfile(StudyProfile(exams: exams, preferredDifficulty: current.preferredDifficulty))
+            try await engine.saveStudyProfile(StudyProfile(exams: exams, preferredDifficulty: current.preferredDifficulty))
         }
     }
 
@@ -177,11 +177,14 @@ final class NativeScreenTimeService: ScreenTimeServicing {
     private func makeSnapshot() async -> ServiceSnapshot {
         let native = await engine.dashboard()
         let dashboard = native.dashboard
-        let cycle = await engine.system.currentCycle()
+        let cycle = dashboard.monitoringGeneration
         let credits = await engine.system.rewardLedger().transactions
         var snapshot = ServiceSnapshot.fresh(provenance: .observed)
         snapshot.authorization = AuthorizationStatus(rawValue: dashboard.authorization.rawValue) ?? .unavailable
         snapshot.stage = Self.stage(dashboard.restriction, monitoring: native.monitoring)
+        if case .available = dashboard.restriction, native.monitoring == .shielded {
+            snapshot.stage = .restricted
+        }
         snapshot.policy = PolicySummary(
             allowanceMinutes: dashboard.policy.initialAllowance.rawValue,
             requiredQuestions: dashboard.policy.requiredQuestions, rewardMinutes: dashboard.policy.rewardedMinutes,
@@ -196,12 +199,12 @@ final class NativeScreenTimeService: ScreenTimeServicing {
         snapshot.earnedMinutes = Self.minutes(dashboard.earnedMinutes)
         snapshot.thresholdEvidenceMinutes = Self.minutes(dashboard.mostRecentThresholdMinutes)
 
-        if let sessionID = cycle?.rewardSessionID, let credit = credits[sessionID] {
-            if credit.activatedAt == nil {
-                snapshot.pendingReward = PendingReward(sessionID: sessionID, minutes: credit.earnedMinutes,
+        if let sessionID = cycle?.rewardSessionID {
+            if dashboard.pendingActivationSeconds > 0 {
+                snapshot.pendingReward = PendingReward(sessionID: sessionID, minutes: dashboard.pendingActivationSeconds / 60,
                                                        releaseFailed: native.rewardReleasePending && snapshot.stage == .failed(.shield))
             } else if case let .registered(confirmed) = native.monitoring, cycle?.id == confirmed.id {
-                snapshot.releasedRewardMinutes = credit.earnedMinutes
+                snapshot.releasedRewardMinutes = confirmed.thresholdMinutes
             }
         }
 

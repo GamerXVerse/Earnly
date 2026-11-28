@@ -50,6 +50,11 @@ struct MonitoringRegistration: Codable, Equatable, Sendable {
     }
 }
 
+struct SelectionReplacement: Codable, Equatable, Sendable {
+    let selection: StoredActivitySelection
+    var registration: MonitoringRegistration
+}
+
 struct ScreenTimeRecord: Codable, Equatable, Sendable {
     static let currentVersion = 1
     var version = Self.currentVersion
@@ -57,11 +62,24 @@ struct ScreenTimeRecord: Codable, Equatable, Sendable {
     var registration: MonitoringRegistration?
     var retiring = false
     var hostShieldExclusion: HostShieldExclusion?
+    var replacement: SelectionReplacement?
+    var handoff: ScreenTimePolicy?
 
     var isValid: Bool {
         guard selection?.summary.isValid != false, selection?.opaqueSelection.isEmpty != true else { return false }
-        guard let registration else { return true }
-        return registration.selectionID == selection?.summary.id && registration.minutes > 0
+        if let replacement {
+            guard handoff == nil, replacement.selection.summary.isValid, !replacement.selection.opaqueSelection.isEmpty,
+                  valid(replacement.registration, for: replacement.selection),
+                  replacement.registration.cycleID != registration?.cycleID else { return false }
+        }
+        if let handoff {
+            guard handoff.isEnabled, registration?.minutes == handoff.initialAllowance.rawValue else { return false }
+        }
+        return registration.map { valid($0, for: selection) } ?? true
+    }
+
+    private func valid(_ registration: MonitoringRegistration, for selection: StoredActivitySelection?) -> Bool {
+        registration.selectionID == selection?.summary.id && registration.minutes > 0
             && registration.end.timeIntervalSince(registration.start) >= 15 * 60
             && TimeZone(identifier: registration.timeZoneID) != nil
             && (registration.threshold.map { $0.cycleID == registration.cycleID } ?? true)

@@ -96,6 +96,7 @@ enum SelectionPickerOutcome: Equatable {
 protocol ScreenTimeServicing: AnyObject {
     var isSimulated: Bool { get }
 
+    func dashboardSnapshot() async -> DashboardSnapshot?
     func snapshot() async throws -> ServiceSnapshot
     func reconcile() async throws -> ServiceSnapshot
 
@@ -121,6 +122,8 @@ protocol ScreenTimeServicing: AnyObject {
 }
 
 extension ScreenTimeServicing {
+    func dashboardSnapshot() async -> DashboardSnapshot? { nil }
+
     func loadStudyProfile() async -> PreviewStudyProfile? { nil }
     func saveStudyProfile(_ profile: PreviewStudyProfile) async throws {}
 }

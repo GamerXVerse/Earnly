@@ -82,7 +82,7 @@ struct LifecycleTests {
         await #expect(throws: LifecycleError.invalidTransition) {
             try await system.handle(.accessReleased(cycleID: cycle.id))
         }
-        await #expect(throws: LifecycleError.invalidTransition) { try await system.startPractice() }
+        #expect(try await system.startPractice().attempts.isEmpty)
         await #expect(throws: LifecycleError.configurationLocked) {
             try await system.configure(policy: .standard, selection: fixture.selection)
         }
@@ -125,7 +125,7 @@ struct LifecycleTests {
         let replacement = ActivitySelection(id: UUID(), applicationCount: 0, categoryCount: 1, webDomainCount: 0)
         try await system.replaceRevokedSelection(replacement)
         #expect(await system.dashboard().restriction == .applyingShield)
-        await #expect(throws: LifecycleError.invalidTransition) { try await system.startPractice() }
+        #expect(try await system.startPractice().id == started.id)
         guard case let .applyShield(cycleID, selection) = await system.pendingOperation() else {
             Issue.record("Expected a shield reconciliation")
             return

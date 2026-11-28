@@ -25,13 +25,14 @@ struct LocalStateFile: Sendable {
             throw PersistenceError.unreadable
         }
         let decoder = JSONDecoder()
-        let state: LocalState
+        var state: LocalState
         do {
             let header = try decoder.decode(Header.self, from: data)
-            guard header.version == LocalState.currentVersion else {
+            guard (1...LocalState.currentVersion).contains(header.version) else {
                 throw PersistenceError.unsupportedVersion(header.version)
             }
             state = try decoder.decode(LocalState.self, from: data)
+            state.migrate()
         } catch let error as PersistenceError {
             throw error
         } catch {

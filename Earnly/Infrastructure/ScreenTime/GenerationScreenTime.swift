@@ -23,6 +23,61 @@ struct GenerationScreenTime: Sendable {
         }
     }
 
+    /// Leave the current generation and scope in charge while verifying a replacement.
+    /// Promotion changes the callback fence and persists an intent the host can replay.
+    func replaceSelection(_ selection: StoredActivitySelection, policy: ScreenTimePolicy, replacing cycleID: UUID) throws {
+        let candidate = makeRegistration(id: UUID(), selection: selection.summary, minutes: policy.initialAllowance.rawValue)
+        try journal.update { record in
+            guard !record.retiring, record.handoff == nil, record.replacement == nil,
+                  record.registration == nil || record.registration?.cycleID == cycleID,
+                  record.registration?.threshold == nil || record.registration?.thresholdAcknowledged == true else {
+                throw LifecycleError.configurationLocked
+            }
+            record.replacement = SelectionReplacement(selection: selection, registration: candidate)
+        }
+        do {
+            try backend.install(candidate, selection: selection)
+            guard try backend.contains(candidate, selection: selection) else { throw ScreenTimeServiceError.monitoringFailed }
+            try journal.update { record in
+                guard !record.retiring, record.replacement?.registration == candidate,
+                      record.registration?.threshold == nil || record.registration?.thresholdAcknowledged == true else {
+                    throw LifecycleError.configurationLocked
+                }
+                record.selection = selection
+                record.registration = candidate
+                record.handoff = policy
+                record.replacement = nil
+            }
+        } catch {
+            try? cancelReplacement()
+            throw error
+        }
+    }
+
+    func cancelReplacement() throws {
+        let record = try journal.read()
+        guard let replacement = record.replacement else { return }
+        try backend.stopOthers(keeping: record.registration?.name)
+        try journal.update { record in
+            guard record.replacement?.registration.cycleID == replacement.registration.cycleID else { return }
+            record.replacement = nil
+        }
+    }
+
+    func completeReplacement(cycleID: UUID) throws {
+        try journal.update { record in
+            guard record.registration?.cycleID == cycleID else { throw ScreenTimeServiceError.unknownCycle }
+            record.handoff = nil
+        }
+    }
+
+    private func makeRegistration(id: UUID, selection: ActivitySelection, minutes: Int) -> MonitoringRegistration {
+        let start = now().addingTimeInterval(-120).roundedDownToSecond
+        return MonitoringRegistration(cycleID: id, selectionID: selection.id, minutes: minutes,
+                                      start: start, end: start.addingTimeInterval(24 * 60 * 60),
+                                      timeZoneID: TimeZone.current.identifier)
+    }
+
     func install(cycle: UsageCycle, selection: ActivitySelection) throws {
         let (registration, stored) = try journal.update { record in
             guard !record.retiring, let stored = record.selection, stored.summary == selection else {
@@ -32,11 +87,7 @@ struct GenerationScreenTime: Sendable {
                 return (current, stored)
             }
 
-            let start = now().addingTimeInterval(-120).roundedDownToSecond
-            let registration = MonitoringRegistration(
-                cycleID: cycle.id, selectionID: selection.id, minutes: cycle.thresholdMinutes,
-                start: start, end: start.addingTimeInterval(24 * 60 * 60), timeZoneID: TimeZone.current.identifier
-            )
+            let registration = makeRegistration(id: cycle.id, selection: selection, minutes: cycle.thresholdMinutes)
             record.registration = registration
             return (registration, stored)
         }
@@ -136,6 +187,13 @@ struct GenerationScreenTime: Sendable {
     @discardableResult
     func threshold(activity: String, event: String, reachedAt: Date) throws -> Bool {
         let cycleID = try journal.update { record -> UUID? in
+            if !record.retiring, var replacement = record.replacement,
+               replacement.registration.name == activity, replacement.registration.eventName == event {
+                replacement.registration.threshold = UsageThresholdEvent(cycleID: replacement.registration.cycleID,
+                                                                            reachedAt: reachedAt)
+                record.replacement = replacement
+                return nil
+            }
             guard !record.retiring, var active = record.registration, !active.expired,
                   active.name == activity, active.eventName == event else { return nil }
             if active.threshold == nil {
@@ -212,6 +270,8 @@ struct GenerationScreenTime: Sendable {
     func finishRetirement(clearSelection: Bool) throws {
         try journal.update { record in
             record.registration = nil
+            record.replacement = nil
+            record.handoff = nil
             if clearSelection { record.selection = nil }
             record.retiring = false
         }

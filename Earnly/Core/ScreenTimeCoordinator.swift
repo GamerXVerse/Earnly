@@ -33,7 +33,7 @@ actor ScreenTimeCoordinator {
     }
 
     func dashboard() async -> NativeDashboard {
-        let dashboard = await system.dashboard()
+        var dashboard = await system.dashboard()
         let monitoring: NativeMonitoringStatus
         if let record = try? platform.journal.read() {
             if record.retiring {
@@ -43,7 +43,12 @@ actor ScreenTimeCoordinator {
             } else {
                 switch dashboard.restriction {
                 case let .available(cycle):
-                    if let active = record.registration, active.cycleID == cycle.id, let selection = record.selection,
+                    if let active = record.registration, active.cycleID == cycle.id, active.releaseConfirmed,
+                       active.threshold != nil, platform.backend.shieldStatus() == .applied {
+                        monitoring = .shielded
+                        dashboard.activeAllowanceSeconds = nil
+                        dashboard.restrictionStatus = dashboard.bankedSeconds > 0 ? .activatingEarnedTime : .restricted
+                    } else if let active = record.registration, active.cycleID == cycle.id, let selection = record.selection,
                        active.threshold == nil, !active.expired, platform.now() < active.end,
                        active.releaseConfirmed,
                        (try? platform.backend.contains(active, selection: selection)) == true,
@@ -62,6 +67,13 @@ actor ScreenTimeCoordinator {
             }
         } else {
             monitoring = .unavailable
+        }
+        if monitoring == .cleanupPending || monitoring == .interrupted || monitoring == .unavailable {
+            dashboard.activeAllowanceSeconds = nil
+            switch dashboard.restrictionStatus {
+            case .paused, .authorizationRequired: break
+            default: dashboard.restrictionStatus = .unavailable
+            }
         }
         let rewardReleasePending: Bool
         if let cycle = await system.currentCycle(), cycle.rewardSessionID != nil {
@@ -106,15 +118,27 @@ actor ScreenTimeCoordinator {
     }
 
     private func resumePendingWork() async throws {
-        if let sessionID = await system.completedSessionAwaitingCredit() {
-            _ = try await system.grantReward(for: sessionID)
-        }
         guard await system.dashboard().authorization == .approved else { return }
         if try platform.journal.read().retiring {
             try await disableWhileHoldingCommand()
             return
         }
+        try await recoverReplacement()
+        // An older installation may have enabled restrictions with a catalog that cannot
+        // supply an unlock set. Keep its banking/history and retire the unsafe setup.
+        let dashboard = await system.dashboard()
+        if dashboard.monitoringGeneration != nil, !dashboard.canStartPractice, !dashboard.canResumePractice,
+           dashboard.bankedSeconds == 0, dashboard.pendingActivationSeconds == 0 {
+            try await disableWhileHoldingCommand()
+            return
+        }
         try await drive()
+    }
+
+    func saveStudyProfile(_ profile: StudyProfile) async throws {
+        try beginCommand()
+        defer { commandInProgress = false }
+        try await system.saveStudyProfile(profile)
     }
 
     func setUnconfiguredAllowance(_ allowance: InitialAllowance) async throws {
@@ -128,11 +152,13 @@ actor ScreenTimeCoordinator {
         defer { commandInProgress = false }
         guard policy.isEnabled else { throw LifecycleError.disabledPolicy }
         try await reconcileAuthorization()
+        try await recoverReplacement()
         let dashboard = await system.dashboard()
         guard dashboard.authorization == .approved else {
             throw LifecycleError.authorizationRequired(dashboard.authorization)
         }
 
+        try await system.validatePractice(policy: policy)
         if dashboard.restriction == .selectionRequired {
             try platform.retire(clearSelection: true)
             try platform.prepareSelection(selection)
@@ -143,16 +169,30 @@ actor ScreenTimeCoordinator {
                 try await system.pauseScreenTime()
                 try await system.configure(policy: policy, selection: selection.summary)
             }
+        } else if let cycle = await system.currentCycle() {
+            if try platform.journal.read().retiring { throw LifecycleError.configurationLocked }
+            try await system.checkConfigurationReset()
+            try platform.replaceSelection(selection, policy: policy, replacing: cycle.id)
+            try await recoverReplacement()
         } else {
-            if let cycle = await system.currentCycle() {
-                try await disableWhileHoldingCommand(preservingThresholdFor: cycle.id)
-            } else if (try? platform.journal.read().retiring) == true {
-                try await disableWhileHoldingCommand()
-            }
+            if try platform.journal.read().retiring { try await disableWhileHoldingCommand() }
             try platform.prepareSelection(selection)
             try await system.configure(policy: policy, selection: selection.summary)
         }
         try await drive()
+    }
+
+    private func recoverReplacement() async throws {
+        let record = try platform.journal.read()
+        if record.retiring { return }
+        if record.replacement != nil {
+            try platform.cancelReplacement()
+        }
+        if let handoff = record.handoff, let selection = record.selection, let registration = record.registration {
+            try await system.adoptReplacement(policy: handoff, selection: selection.summary,
+                                              cycleID: registration.cycleID)
+            try platform.completeReplacement(cycleID: registration.cycleID)
+        }
     }
 
     func finishPractice(sessionID: UUID) async throws -> RewardTransaction {
@@ -163,6 +203,7 @@ actor ScreenTimeCoordinator {
         try await reconcileAuthorization()
         if await system.dashboard().authorization == .approved,
            !(try platform.journal.read().retiring) {
+            try await recoverReplacement()
             try await drive()
         }
         return try await system.grantReward(for: sessionID)
@@ -176,7 +217,14 @@ actor ScreenTimeCoordinator {
             return
         }
         try await reconcileAuthorization()
-        if case .failed = await system.dashboard().restriction {
+        try await recoverReplacement()
+        let dashboard = await system.dashboard()
+        if case .failed(.monitoringInterrupted) = dashboard.restriction,
+           let cycle = dashboard.monitoringGeneration, let selection = dashboard.selection,
+           dashboard.bankedSeconds > 0 {
+            try platform.apply(selection: selection, cycleID: cycle.id)
+            try await system.replaceInterruptedAllowance(using: platform.journal.read().registration)
+        } else if case .failed = dashboard.restriction {
             try await system.retryPendingOperation()
         }
         try await drive()
@@ -190,7 +238,8 @@ actor ScreenTimeCoordinator {
 
     private func disableWhileHoldingCommand(preservingThresholdFor cycleID: UUID? = nil) async throws {
         try platform.retire(clearSelection: true, leaveFence: true, preservingThresholdFor: cycleID)
-        try await system.pauseScreenTime()
+        let receipt = try? platform.journal.read().registration
+        try await system.pauseScreenTime(retiring: receipt)
         try platform.finishRetirement(clearSelection: true)
     }
 
@@ -209,16 +258,18 @@ actor ScreenTimeCoordinator {
         if reconciled == .revoked || reconciled == .denied {
             let record = try? platform.journal.read()
             if record == nil || record?.registration != nil || record?.selection != nil || record?.retiring == true {
-                try platform.retire(clearSelection: true)
+                try platform.retire(clearSelection: true, leaveFence: true)
+                try await system.reconcileRetiredRegistration(try? platform.journal.read().registration)
+                try platform.finishRetirement(clearSelection: true)
             }
         }
     }
 
     private func drive() async throws {
-        // Every successful effect advances a finite sequence. New callbacks can add one
-        // shield operation but cannot grant a credit or start another allowance.
+        // A receipt can lead to a shield, one reservation, registration and release.
         for _ in 0..<6 {
             try await reconcileRegistration()
+            try await system.reserveBankIfRestricted()
             guard let operation = await system.pendingOperation() else { return }
             switch operation {
             case let .installMonitoring(cycle, selection):
@@ -293,6 +344,8 @@ actor ScreenTimeCoordinator {
         }
 
         if active.expired || platform.now() >= active.end {
+            try platform.expire(activity: active.name)
+            if try await system.renewUnreleasedReservation(active) { return }
             try await interrupt(cycleID: cycle.id)
         } else if case .available = dashboard.restriction,
                   try !platform.backend.contains(active, selection: selection) {

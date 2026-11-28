@@ -37,13 +37,15 @@ final class EarnlyShieldConfiguration: ShieldConfigurationDataSource {
         } else {
             direct = false
         }
-        let instructions = "Complete your practice questions in Earnly to unlock more screen time."
+        let instructions = direct
+            ? "Open Earnly to use banked time or earn more through practice."
+            : "Close this activity and open Earnly from the Home Screen to use banked time or earn more."
         return ShieldConfiguration(
             backgroundColor: canvas,
             icon: UIImage(named: "EarnlyShieldMark"),
             title: .init(text: "Time to earn it.", color: ink),
             subtitle: .init(
-                text: direct ? instructions : instructions + " Close this activity and open Earnly from the Home Screen.",
+                text: instructions,
                 color: ink
             ),
             primaryButtonLabel: .init(text: direct ? "Open Earnly" : "Close", color: .white),

@@ -1,7 +1,7 @@
 import Foundation
 
 struct LocalState: Codable, Equatable, Sendable {
-    static let currentVersion = 1
+    static let currentVersion = 2
     private(set) var version: Int = Self.currentVersion
     var profile = StudyProfile()
     var policy = ScreenTimePolicy.standard
@@ -9,9 +9,46 @@ struct LocalState: Codable, Equatable, Sendable {
     var lifecycle = Lifecycle()
     var sessions: [UUID: PracticeSession] = [:]
     var ledger = RewardLedger()
+    var practiceSessionID: UUID?
+
+    var incompleteSession: PracticeSession? {
+        let id = practiceSessionID ?? lifecycle.stage.activeSessionID
+        guard let id, let session = sessions[id], !session.isComplete else { return nil }
+        return session
+    }
+
+    var reservation: UsageCycle? {
+        switch lifecycle.stage {
+        case let .installing(cycle), let .releasing(cycle): cycle.rewardSessionID == nil ? nil : cycle
+        default: nil
+        }
+    }
+
+    var bankedMinutes: Int {
+        ledger.totalEarnedMinutes - ledger.totalAllocatedMinutes - (reservation?.thresholdMinutes ?? 0)
+    }
+
+    mutating func migrate() {
+        guard version == 1 else { return }
+        if let id = lifecycle.stage.activeSessionID, let session = sessions[id] {
+            if !session.isComplete {
+                practiceSessionID = id
+            }
+        }
+        let pendingID: UUID?
+        switch lifecycle.stage {
+        case let .pending(_, id), let .pausedReward(id): pendingID = id
+        default: pendingID = nil
+        }
+        if let id = pendingID, let session = sessions[id], let earnedAt = session.completedAt,
+           ledger.transactions[id] == nil {
+            ledger.transactions[id] = .init(sessionID: id, earnedMinutes: session.rewardMinutes, earnedAt: earnedAt)
+        }
+        version = Self.currentVersion
+    }
 
     enum CodingKeys: String, CodingKey {
-        case version, profile, policy, selection, lifecycle, sessions, ledger
+        case version, profile, policy, selection, lifecycle, sessions, ledger, practiceSessionID
     }
 
     var isValid: Bool {
@@ -30,19 +67,15 @@ struct LocalState: Codable, Equatable, Sendable {
                   return true
               }) else { return false }
 
-        guard ledger.hasValidTotal else { return false }
-        let unactivatedRewardID: UUID?
-        switch lifecycle.stage {
-        case let .installing(cycle), let .releasing(cycle):
-            unactivatedRewardID = cycle.rewardSessionID
-        case let .pausedReward(sessionID):
-            unactivatedRewardID = sessionID
-        default:
-            unactivatedRewardID = nil
+        guard ledger.hasValidTotal,
+              practiceSessionID.map({ sessions[$0]?.isComplete == false }) != false else { return false }
+        if let reservation {
+            guard validCycle(reservation), bankedMinutes >= 0 else { return false }
+            guard reservation.slices.allSatisfy({ slice in
+                guard let credit = ledger.transactions[slice.sessionID] else { return false }
+                return slice.minutes <= credit.earnedMinutes - credit.committedMinutes
+            }) else { return false }
         }
-        guard ledger.transactions.values.allSatisfy({
-            $0.activatedAt != nil || $0.sessionID == unactivatedRewardID
-        }) else { return false }
 
         if let cycle = lifecycle.stage.cycle {
             guard selection != nil, policy.isEnabled, validCycle(cycle) else { return false }
@@ -50,9 +83,7 @@ struct LocalState: Codable, Equatable, Sendable {
             guard selection == nil, lifecycle.failure == nil, !lifecycle.needsSelectionRefresh else { return false }
         }
         if let last = lifecycle.lastThreshold {
-            guard validCycle(last), last.rewardSessionID.map({
-                ledger.transactions[$0]?.thresholdReachedAt != nil
-            }) != false else { return false }
+            guard validCycle(last), thresholdRecorded(last) else { return false }
         }
 
         if lifecycle.needsShieldReconciliation {
@@ -77,34 +108,38 @@ struct LocalState: Codable, Equatable, Sendable {
             return true
         case let .pausedReward(sessionID):
             return !policy.isEnabled && sessions[sessionID]?.isComplete == true
-                && ledger.transactions[sessionID]?.activatedAt == nil
-        case let .installing(cycle), let .releasing(cycle):
-            return cycle.rewardSessionID.map {
-                ledger.transactions[$0]?.activatedAt == nil && ledger.transactions[$0] != nil
-            } ?? true
+                && ledger.transactions[sessionID]?.committedMinutes == 0
+        case .installing, .releasing:
+            return true
         case let .available(cycle):
-            return cycle.rewardSessionID.map {
-                ledger.transactions[$0]?.activatedAt != nil && ledger.transactions[$0]?.thresholdReachedAt == nil
-            } ?? true
+            return cycle.slices.allSatisfy { (ledger.transactions[$0.sessionID]?.committedMinutes ?? 0) >= $0.minutes }
         case let .shielding(cycle), let .restricted(cycle):
-            return cycle.rewardSessionID.map { ledger.transactions[$0]?.thresholdReachedAt != nil } ?? true
+            return thresholdRecorded(cycle)
         case let .practicing(cycle, sessionID):
-            return validPracticeCycle(cycle) && sessions[sessionID]?.isComplete == false
+            return thresholdRecorded(cycle) && sessions[sessionID]?.isComplete == false
         case let .pending(cycle, sessionID):
-            return validPracticeCycle(cycle) && sessions[sessionID]?.isComplete == true
-                && ledger.transactions[sessionID] == nil
+            return thresholdRecorded(cycle) && ledger.transactions[sessionID] != nil
         }
     }
 
     private func validCycle(_ cycle: UsageCycle) -> Bool {
-        guard cycle.thresholdMinutes > 0 else { return false }
-        if let sessionID = cycle.rewardSessionID {
-            return ledger.transactions[sessionID]?.earnedMinutes == cycle.thresholdMinutes
+        guard (1...(Int.max / 60)).contains(cycle.thresholdMinutes) else { return false }
+        guard let first = cycle.rewardSessionID else {
+            return cycle.slices.isEmpty && InitialAllowance(rawValue: cycle.thresholdMinutes) != nil
         }
-        return InitialAllowance(rawValue: cycle.thresholdMinutes) != nil
+        let slices = cycle.slices
+        guard slices.first?.sessionID == first,
+              Set(slices.map(\.sessionID)).count == slices.count else { return false }
+        var remaining = cycle.thresholdMinutes
+        for slice in slices {
+            guard slice.minutes > 0, slice.minutes <= remaining,
+                  (ledger.transactions[slice.sessionID]?.earnedMinutes ?? 0) >= slice.minutes else { return false }
+            remaining -= slice.minutes
+        }
+        return remaining == 0
     }
 
-    private func validPracticeCycle(_ cycle: UsageCycle) -> Bool {
-        cycle.rewardSessionID.map { ledger.transactions[$0]?.thresholdReachedAt != nil } ?? true
+    private func thresholdRecorded(_ cycle: UsageCycle) -> Bool {
+        cycle.slices.allSatisfy { (ledger.transactions[$0.sessionID]?.verifiedMinutes ?? 0) >= $0.minutes }
     }
 }

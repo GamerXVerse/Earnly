@@ -93,13 +93,7 @@ struct Lifecycle: Codable, Equatable, Sendable {
             guard let cycle = try activeCycle(id) else { return }
             guard stage != .available(cycle) else { return }
             guard stage == .releasing(cycle), failure == nil else { throw LifecycleError.invalidTransition }
-            if let sessionID = cycle.rewardSessionID {
-                guard var credit = ledger.transactions[sessionID], credit.activatedAt == nil else {
-                    throw LifecycleError.missingCredit
-                }
-                credit.activatedAt = max(credit.earnedAt, now)
-                ledger.transactions[sessionID] = credit
-            }
+            try ledger.allocate(cycle, at: now)
             stage = .available(cycle)
         case let .thresholdReached(id):
             guard stage.cycle?.id == id, !needsSelectionRefresh, let cycle = stage.cycle else { return }
@@ -110,14 +104,9 @@ struct Lifecycle: Codable, Equatable, Sendable {
                 failure = .thresholdBeforeRelease
                 return
             }
-            guard stage == .available(cycle), failure != .monitoringInterrupted else { return }
-            if let sessionID = cycle.rewardSessionID {
-                guard var credit = ledger.transactions[sessionID], let activatedAt = credit.activatedAt else {
-                    throw LifecycleError.missingCredit
-                }
-                credit.thresholdReachedAt = max(activatedAt, now)
-                ledger.transactions[sessionID] = credit
-            }
+            guard stage == .available(cycle) else { return }
+            failure = nil
+            try ledger.recordThreshold(cycle, at: now)
             lastThreshold = cycle
             stage = .shielding(cycle)
         case let .shieldApplied(id):
@@ -158,8 +147,7 @@ struct Lifecycle: Codable, Equatable, Sendable {
             guard let cycle = try activeCycle(id) else { return }
             guard failure != .monitoringInterrupted else { throw LifecycleError.configurationLocked }
             if failure == .thresholdBeforeRelease {
-                stage = .installing(.init(id: UUID(), thresholdMinutes: cycle.thresholdMinutes,
-                                          rewardSessionID: cycle.rewardSessionID))
+                stage = .installing(cycle.renewed())
             }
             failure = nil
         }
