@@ -121,6 +121,13 @@ protocol ScreenTimeServicing: AnyObject {
     func saveStudyProfile(_ profile: PreviewStudyProfile) async throws
 }
 
+#if DEBUG
+@MainActor
+protocol DevelopmentDataResetting {
+    func resetDevelopmentData() async throws -> ServiceSnapshot
+}
+#endif
+
 extension ScreenTimeServicing {
     func dashboardSnapshot() async -> DashboardSnapshot? { nil }
 

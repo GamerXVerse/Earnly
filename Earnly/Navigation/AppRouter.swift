@@ -58,6 +58,16 @@ final class AppRouter {
         settingsPath = [route]
     }
 
+    #if DEBUG
+    func resetDevelopmentNavigation() {
+        selectedTab = .today
+        settingsPath = []
+        practiceLaunch = nil
+        lastRoutedEpisode = nil
+        presentationCount = 0
+    }
+    #endif
+
     /// Call after each reconciliation (launch and foreground entry).
     func routeOnActivation(_ snapshot: ServiceSnapshot?) {
         guard let snapshot, snapshot.authorization == .approved else { return }

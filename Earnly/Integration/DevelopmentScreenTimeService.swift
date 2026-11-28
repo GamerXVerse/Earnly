@@ -33,7 +33,7 @@ enum DevelopmentFixture: String, CaseIterable, Identifiable {
 /// (idempotent credits, authorization-gated practice, locked configuration) so frontend
 /// behavior can be verified without a device. It is not a production state machine.
 @MainActor
-final class DevelopmentScreenTimeService: ScreenTimeServicing {
+final class DevelopmentScreenTimeService: ScreenTimeServicing, DevelopmentDataResetting {
     let isSimulated = true
 
     private(set) var state: ServiceSnapshot
@@ -62,6 +62,11 @@ final class DevelopmentScreenTimeService: ScreenTimeServicing {
         }
         let service = DevelopmentScreenTimeService(fixture: fixture, latency: args.contains("-earnly-no-latency") ? .zero : .milliseconds(350))
         return service
+    }
+
+    func resetDevelopmentData() async throws -> ServiceSnapshot {
+        apply(.freshInstall)
+        return state
     }
 
     // MARK: Fixtures

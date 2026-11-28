@@ -107,6 +107,9 @@ final class AppModel {
 
     /// Call at launch and on every foreground entry.
     func reconcile() async {
+        #if DEBUG
+        guard !isResettingDevelopmentData else { return }
+        #endif
         if !profileLoaded {
             profileLoaded = true
             if let stored = await service.loadStudyProfile(), profileSave == nil { profile = stored }
@@ -286,10 +289,30 @@ final class AppModel {
     }
 
     #if DEBUG
-    func restartOnboarding() {
-        hasCompletedOnboarding = false
-        defaults?.set(false, forKey: Self.onboardingKey)
+    private(set) var isResettingDevelopmentData = false
+    var canResetDevelopmentData: Bool { service is any DevelopmentDataResetting }
+
+    func resetDevelopmentData() async throws {
+        guard !isResettingDevelopmentData, let service = service as? any DevelopmentDataResetting else {
+            throw ServiceFailure.unavailable
+        }
+        isResettingDevelopmentData = true
+        defer { isResettingDevelopmentData = false }
+
+        await profileSave?.value
+        snapshot = try await service.resetDevelopmentData()
+        defaults?.removeObject(forKey: Self.onboardingKey)
         profile = PreviewStudyProfile()
+        profileLoaded = true
+        profileSave = nil
+        studyProfileFailure = nil
+        loadFailure = nil
+        authorizationRequest = .idle
+        selectionFlow = .idle
+        change = .idle
+        pendingAllowance = nil
+        rewardFailure = nil
+        hasCompletedOnboarding = false
     }
 
     func applyFixture(_ fixture: DevelopmentFixture) async {

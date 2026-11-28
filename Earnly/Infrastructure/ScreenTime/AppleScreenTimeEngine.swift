@@ -77,6 +77,10 @@ public final class AppleScreenTimeEngine {
 
     public func retry() async throws { try await coordinator.retry() }
     public func disable() async throws { try await coordinator.disable() }
+
+    #if DEBUG
+    public func resetDevelopmentData() async throws { try await coordinator.resetDevelopmentData() }
+    #endif
 }
 
 /// Called by the existing Shield Configuration extension if iOS shields Earnly itself.

@@ -112,6 +112,13 @@ struct ScreenTimeJournal: Sendable {
         }
     }
 
+    #if DEBUG
+    func resetDevelopmentData() throws {
+        // Preserve the lock inode while replacing the selection, generation, and host exclusion.
+        try exclusive { try save(ScreenTimeRecord()) }
+    }
+    #endif
+
     /// Available to the disable path even when the journal cannot be decoded.
     func exclusive<Value>(_ action: () throws -> Value) throws -> Value {
         do {

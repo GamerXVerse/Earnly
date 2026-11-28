@@ -24,6 +24,27 @@ final class AppModelTests: XCTestCase {
         XCTAssertTrue(model.hasCompletedOnboarding)
     }
 
+    func testResetLocalDataRestartsOnboardingAndClearsFixtureState() async throws {
+        let suite = "EarnlyResetTests.\(UUID())"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let service = DevelopmentScreenTimeService(fixture: .allowanceActiveWithHistory, latency: .zero)
+        let model = AppModel(service: service, profile: .sample, defaults: defaults)
+        model.completeOnboarding()
+        await model.reconcile()
+        XCTAssertEqual(model.snapshot?.earnedMinutes, 30)
+
+        try await model.resetDevelopmentData()
+
+        XCTAssertFalse(model.hasCompletedOnboarding)
+        XCTAssertFalse(AppModel(service: service, defaults: defaults).hasCompletedOnboarding)
+        XCTAssertFalse(model.profile.hasConcreteExam)
+        XCTAssertNil(model.snapshot?.selection)
+        XCTAssertEqual(model.snapshot?.earnedMinutes, 0)
+        XCTAssertEqual(model.snapshot?.rewardHistory, [])
+        XCTAssertEqual(model.authorization, .notRequested)
+    }
+
     func testAuthorizationOnlyShowsAuthorizedAfterServiceConfirms() async {
         let (model, service) = make(.freshInstall)
         await model.reconcile()

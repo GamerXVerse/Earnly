@@ -236,6 +236,18 @@ actor ScreenTimeCoordinator {
         try await disableWhileHoldingCommand()
     }
 
+    #if DEBUG
+    func resetDevelopmentData() async throws {
+        try beginCommand()
+        defer { commandInProgress = false }
+        // Fence extension callbacks and stop Earnly's restrictions before deleting learning data.
+        try platform.retire(clearSelection: true, leaveFence: true)
+        try await system.resetDevelopmentData()
+        try platform.journal.resetDevelopmentData()
+        attemptedLaunchAuthorizationRefresh = false
+    }
+    #endif
+
     private func disableWhileHoldingCommand(preservingThresholdFor cycleID: UUID? = nil) async throws {
         try platform.retire(clearSelection: true, leaveFence: true, preservingThresholdFor: cycleID)
         let receipt = try? platform.journal.read().registration

@@ -337,6 +337,65 @@ struct NativeScreenTimeTests {
         }
     }
 
+    #if DEBUG
+    @Test func developmentResetClearsStoredLearningAndScreenTimeData() async throws {
+        let fixture = NativeFixture()
+        defer { fixture.remove() }
+        let (system, coordinator) = try fixture.open()
+        try await system.saveStudyProfile(.init(exams: [.sat]))
+        try await coordinator.configure(policy: .init(initialAllowance: .one), selection: fixture.selection)
+        try fixture.threshold(fixture.registration())
+        try await coordinator.activate()
+        let completed = try await fixture.complete(system)
+        _ = try await coordinator.finishPractice(sessionID: completed.id)
+        let stale = try fixture.registration()
+        try fixture.threshold(stale)
+        try await coordinator.activate()
+        let unfinished = try await system.startPractice()
+        let question = try #require(unfinished.questions.first)
+        _ = try await system.submitAnswer(sessionID: unfinished.id, questionID: question.id,
+                                          answerID: question.correctAnswerID)
+        try fixture.platform.journal.update {
+            $0.hostShieldExclusion = HostShieldExclusion(selectionID: fixture.selection.summary.id, opaqueToken: nil)
+        }
+        #expect(fixture.backend.shieldStatus() == .applied)
+
+        try await coordinator.resetDevelopmentData()
+
+        #expect(fixture.backend.registrationCount == 0)
+        #expect(fixture.backend.shieldStatus() == .clear)
+        #expect(try fixture.platform.journal.read() == ScreenTimeRecord())
+        #expect(try fixture.threshold(stale) == false)
+        let (reopened, _) = try fixture.open()
+        #expect(await reopened.dashboard().policy == .standard)
+        #expect(await reopened.dashboard().restriction == .unconfigured)
+        #expect(await reopened.dashboard().selection == nil)
+        #expect(await reopened.studyProfile() == StudyProfile())
+        #expect(await reopened.rewardLedger().transactions.isEmpty)
+        await #expect(throws: PracticeError.unknownSession) { try await reopened.session(id: unfinished.id) }
+        await #expect(throws: PracticeError.unknownSession) { try await reopened.session(id: completed.id) }
+        #expect(await system.rewardLedger().transactions.isEmpty)
+    }
+
+    @Test func developmentResetCanRetryWhenStoppingMonitoringFails() async throws {
+        let fixture = NativeFixture()
+        defer { fixture.remove() }
+        let (system, coordinator) = try fixture.open()
+        try await system.saveStudyProfile(.init(exams: [.sat]))
+        try await fixture.configure(coordinator)
+        fixture.backend.fail(.stop)
+
+        await #expect(throws: ScreenTimeServiceError.monitoringFailed) {
+            try await coordinator.resetDevelopmentData()
+        }
+        #expect(await system.studyProfile().exams == [.sat])
+        #expect(try fixture.platform.journal.read().retiring)
+        try await coordinator.resetDevelopmentData()
+        #expect(await system.studyProfile() == StudyProfile())
+        #expect(try fixture.platform.journal.read() == ScreenTimeRecord())
+    }
+    #endif
+
     @Test func coldLaunchRefreshKeepsBackgroundShieldUntilPracticeIsCompleted() async throws {
         let fixture = NativeFixture()
         defer { fixture.remove() }

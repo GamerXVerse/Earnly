@@ -31,6 +31,25 @@ final class EarnlyUITests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["dashboard.status"].label.contains("Unlocked"))
     }
 
+    func testResetLocalDataRequiresConfirmationAndReturnsToOnboarding() {
+        let app = launch("allowanceActiveWithHistory")
+        app.tabBars.buttons["Settings"].tap()
+        let tools = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Development tools")).firstMatch
+        if !tools.isHittable { app.swipeUp() }
+        XCTAssertTrue(tools.isHittable)
+        tools.tap()
+
+        let reset = app.buttons["Reset local data"]
+        XCTAssertTrue(reset.waitForExistence(timeout: 3))
+        reset.tap()
+        app.buttons["Cancel"].tap()
+        XCTAssertTrue(reset.exists)
+        reset.tap()
+        app.buttons["Erase Earnly data"].tap()
+
+        XCTAssertTrue(app.buttons["Get started"].waitForExistence(timeout: 3))
+    }
+
     func testRestrictedStateOffersPractice() {
         let app = launch("thresholdReached")
         XCTAssertTrue(app.buttons["dashboard.practice"].waitForExistence(timeout: 3))

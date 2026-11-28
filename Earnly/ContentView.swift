@@ -18,6 +18,9 @@ struct ContentView: View {
             }
         }
         .animation(reduceMotion ? nil : EarnlyMotion.emphasized, value: model.hasCompletedOnboarding)
+        #if DEBUG
+        .disabled(model.isResettingDevelopmentData)
+        #endif
         .task { await activate() }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { Task { await activate() } }

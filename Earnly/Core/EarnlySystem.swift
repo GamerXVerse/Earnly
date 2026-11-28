@@ -466,6 +466,15 @@ public actor EarnlySystem: PracticeSessionManaging, RewardManaging, ProfilePersi
         return credit
     }
 
+    #if DEBUG
+    func resetDevelopmentData() throws {
+        let empty = LocalState()
+        try file.save(empty)
+        state = empty
+        awaitingAuthorizationRefresh = false
+    }
+    #endif
+
     private func requireAuthorization() throws {
         let authorization = state.lifecycle.authorization
         guard authorization == .approved else { throw LifecycleError.authorizationRequired(authorization) }

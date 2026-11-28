@@ -334,40 +334,73 @@ struct DevelopmentView: View {
     @Environment(AppModel.self) private var model
     @Environment(AppRouter.self) private var router
     @State private var failRelease = false
+    @State private var confirmReset = false
+    @State private var resetFailure: ServiceFailure?
 
     var body: some View {
         List {
-            Section {
-                EarnlyStatusMessage(kind: .development, title: "Simulated state",
-                                    text: "These fixtures replace live state with deterministic test data. Nothing here reflects real Screen Time.")
-                    .listRowInsets(.init()).listRowBackground(Color.clear)
-            }
-            Section("Fixtures") {
-                ForEach(DevelopmentFixture.allCases) { fixture in
-                    Button(fixture.title) {
-                        Task {
-                            await model.applyFixture(fixture)
-                            router.select(.today)
-                        }
+            if model.canResetDevelopmentData {
+                Section {
+                    Button(model.isResettingDevelopmentData ? "Resetting…" : "Reset local data", role: .destructive) {
+                        confirmReset = true
                     }
-                    .foregroundStyle(EarnlyColor.ink)
                     .frame(minHeight: EarnlyGeometry.minTouchTarget)
+                    if let resetFailure {
+                        EarnlyStatusMessage(kind: .warning, title: "Reset didn’t finish", text: resetFailure.userMessage)
+                    }
+                } footer: {
+                    Text("Clears Earnly’s saved data and restarts onboarding. iOS permissions stay as they are.")
                 }
             }
-            Section {
-                Toggle("Fail the next release", isOn: $failRelease)
-                    .onChange(of: failRelease) { _, on in (model.service as? DevelopmentScreenTimeService)?.failNextRelease = on }
-                    .frame(minHeight: EarnlyGeometry.minTouchTarget)
-            } footer: { Text("The next shield release reports a failure, then succeeds on retry.") }
-            Section {
-                Button("Restart onboarding", role: .destructive) { model.restartOnboarding() }
-                    .frame(minHeight: EarnlyGeometry.minTouchTarget)
+
+            if model.isSimulated {
+                Section {
+                    EarnlyStatusMessage(kind: .development, title: "Simulated state",
+                                        text: "These fixtures replace live state with deterministic test data. Nothing here reflects real Screen Time.")
+                        .listRowInsets(.init()).listRowBackground(Color.clear)
+                }
+                Section("Fixtures") {
+                    ForEach(DevelopmentFixture.allCases) { fixture in
+                        Button(fixture.title) {
+                            Task {
+                                await model.applyFixture(fixture)
+                                router.select(.today)
+                            }
+                        }
+                        .foregroundStyle(EarnlyColor.ink)
+                        .frame(minHeight: EarnlyGeometry.minTouchTarget)
+                    }
+                }
+                Section {
+                    Toggle("Fail the next release", isOn: $failRelease)
+                        .onChange(of: failRelease) { _, on in
+                            (model.service as? DevelopmentScreenTimeService)?.failNextRelease = on
+                        }
+                        .frame(minHeight: EarnlyGeometry.minTouchTarget)
+                } footer: { Text("The next shield release reports a failure, then succeeds on retry.") }
             }
         }
         .navigationTitle("Development")
         .navigationBarTitleDisplayMode(.inline)
         .scrollContentBackground(.hidden)
         .background(EarnlyColor.canvas)
+        .disabled(model.isResettingDevelopmentData)
+        .alert("Reset Earnly on this device?", isPresented: $confirmReset) {
+            Button("Erase Earnly data", role: .destructive) { Task { await reset() } }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("This permanently clears your practice, rewards, preferences, allowances, and selected apps. Earnly will remove its restrictions and reopen onboarding.")
+        }
+    }
+
+    private func reset() async {
+        resetFailure = nil
+        do {
+            try await model.resetDevelopmentData()
+            router.resetDevelopmentNavigation()
+        } catch {
+            resetFailure = .from(error)
+        }
     }
 }
 #endif

@@ -2,6 +2,23 @@ import EarnlySystems
 import FamilyControls
 import SwiftUI
 
+#if DEBUG
+import UserNotifications
+
+extension NativeScreenTimeService: DevelopmentDataResetting {
+    func resetDevelopmentData() async throws -> ServiceSnapshot {
+        try await translated {
+            try await engine.resetDevelopmentData()
+            draft = nil
+            let notifications = UNUserNotificationCenter.current()
+            notifications.removeAllPendingNotificationRequests()
+            notifications.removeAllDeliveredNotifications()
+            return await makeSnapshot()
+        }
+    }
+}
+#endif
+
 /// Translates the shared engine into the frontend's existing presentation contract.
 @MainActor
 final class NativeScreenTimeService: ScreenTimeServicing {
