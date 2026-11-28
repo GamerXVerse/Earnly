@@ -3,6 +3,54 @@ import Testing
 @testable import EarnlySystems
 
 struct PersistenceTests {
+    @Test func versionOneCreditsAndSelectionArePreservedWithoutRebankingAllocatedTime() async throws {
+        let fixture = TestFixture()
+        defer { fixture.remove() }
+        let system = try fixture.system()
+        try await system.saveStudyProfile(.init(exams: [.sat]))
+        _ = try await fixture.restrict(system)
+        let session = try await system.startPractice()
+        for question in session.questions {
+            _ = try await system.submitAnswer(sessionID: session.id, questionID: question.id,
+                                              answerID: question.correctAnswerID)
+        }
+        _ = try await system.grantReward(for: session.id)
+        let cycle = try #require(await system.currentCycle())
+        try await system.handle(.monitoringInstalled(cycleID: cycle.id))
+        try await system.handle(.accessReleased(cycleID: cycle.id))
+        try await system.handle(.thresholdReached(cycleID: cycle.id))
+        try await system.handle(.shieldApplied(cycleID: cycle.id))
+
+        let serialized = try JSONSerialization.jsonObject(with: Data(contentsOf: fixture.file))
+        var legacy = try #require(dropNewFields(serialized) as? [String: Any])
+        legacy["version"] = 1
+        try JSONSerialization.data(withJSONObject: legacy).write(to: fixture.file, options: .atomic)
+
+        let reopened = try fixture.system()
+        try await reopened.handle(.authorizationChanged(.approved))
+        let snapshot = await reopened.dashboard()
+        #expect(snapshot.selection == fixture.selection)
+        #expect(snapshot.studyProfile.exams == [.sat])
+        #expect(snapshot.bankedSeconds == 0)
+        #expect(snapshot.lifetimeEarnedSeconds == 420)
+        #expect(snapshot.lifetimeAllocatedSeconds == 420)
+        #expect(snapshot.confirmedEarnedUsageSeconds == 420)
+        #expect(snapshot.completedSessions == 1)
+        #expect(snapshot.recentRewards.first?.id == session.id)
+        #expect(await reopened.currentCycle()?.id == cycle.id)
+        _ = try await reopened.grantReward(for: session.id)
+        #expect(await reopened.dashboard().bankedSeconds == 0)
+    }
+
+    private func dropNewFields(_ object: Any) -> Any {
+        if let dictionary = object as? [String: Any] {
+            return dictionary.filter { !["allocatedMinutes", "consumedMinutes", "rewardSlices", "practiceSessionID"]
+                .contains($0.key) }.mapValues(dropNewFields)
+        }
+        if let array = object as? [Any] { return array.map(dropNewFields) }
+        return object
+    }
+
     @Test func firstLaunchAndInterruptedSessionRestore() async throws {
         let fixture = TestFixture()
         defer { fixture.remove() }

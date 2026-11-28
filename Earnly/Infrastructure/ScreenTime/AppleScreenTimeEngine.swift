@@ -30,6 +30,17 @@ public final class AppleScreenTimeEngine {
     }
 
     public func dashboard() async -> NativeDashboard { await coordinator.dashboard() }
+    public func dashboardSnapshot() async -> DashboardSnapshot { await coordinator.dashboard().dashboard }
+
+    public func startPractice() async throws -> PracticeSession { try await system.startPractice() }
+    public func resumePractice() async -> PracticeSession? { await system.resumePractice() }
+    public func submitAnswer(sessionID: UUID, questionID: String, answerID: String) async throws -> PracticeSession {
+        try await system.submitAnswer(sessionID: sessionID, questionID: questionID, answerID: answerID)
+    }
+
+    public func saveStudyProfile(_ profile: StudyProfile) async throws {
+        try await coordinator.saveStudyProfile(profile)
+    }
 
     @discardableResult
     public func requestAuthorization() async throws -> AuthorizationState {

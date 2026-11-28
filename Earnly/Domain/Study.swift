@@ -54,7 +54,7 @@ public struct ScreenTimePolicy: Codable, Equatable, Sendable {
         isEnabled: Bool = true
     ) throws {
         guard requiredQuestions > 0 else { throw PolicyError.invalidQuestionCount }
-        guard rewardedMinutes > 0 else { throw PolicyError.invalidRewardMinutes }
+        guard (1...(Int.max / 60)).contains(rewardedMinutes) else { throw PolicyError.invalidRewardMinutes }
         self.initialAllowance = initialAllowance
         self.requiredQuestions = requiredQuestions
         self.rewardedMinutes = rewardedMinutes

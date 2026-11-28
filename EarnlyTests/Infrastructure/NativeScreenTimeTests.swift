@@ -3,6 +3,283 @@ import Testing
 @testable import EarnlySystems
 
 struct NativeScreenTimeTests {
+    @Test func proactiveRewardsPersistAndRedeemAcrossThreeGenerations() async throws {
+        let fixture = NativeFixture()
+        defer { fixture.remove() }
+        let (system, coordinator) = try fixture.open()
+        try await fixture.configure(coordinator)
+        let initial = try fixture.registration()
+        let empty = await coordinator.dashboard().dashboard
+        #expect(empty.bankedSeconds == 0)
+        #expect(empty.lifetimeEarnedSeconds == 0)
+        #expect(empty.activeAllowanceSeconds == 600)
+        #expect(empty.accuracy == nil)
+        #expect(empty.canStartPractice)
+
+        let first = try await fixture.complete(system)
+        #expect(await system.dashboard().bankedSeconds == 600)
+        let second = try await fixture.complete(system)
+        #expect(first.id != second.id)
+        let duplicate = try await coordinator.finishPractice(sessionID: first.id)
+        #expect(duplicate.activatedAt == nil)
+        #expect(try fixture.registration().cycleID == initial.cycleID)
+        #expect(fixture.backend.shieldStatus() == .clear)
+
+        let (_, reopened) = try fixture.open()
+        try await reopened.activate()
+        let restored = await reopened.dashboard().dashboard
+        #expect(restored.bankedSeconds == 1_200)
+        #expect(restored.earnedTodaySeconds == 1_200)
+        #expect(restored.totalQuestionsAnswered == 20)
+        #expect(restored.correctAnswers == 20)
+        #expect(restored.completedSessions == 2)
+        #expect(restored.studyStreakDays == 1)
+        #expect(restored.accuracy == 1)
+        #expect(restored.remainingAllowanceSeconds == nil)
+        #expect(restored.screenTimeSavedSeconds == nil)
+        #expect(restored.recentRewards.count == 2)
+
+        let generations = 2
+        var active = initial
+        for remaining in (0..<generations).reversed() {
+            #expect(try fixture.useSelectedApp(active, seconds: active.minutes * 60))
+            #expect(try fixture.threshold(active))
+            #expect(fixture.backend.shieldStatus() == .applied)
+            #expect(await reopened.dashboard().dashboard.restrictionStatus == .activatingEarnedTime)
+            try await reopened.activate()
+            let next = try fixture.registration()
+            #expect(next.cycleID != active.cycleID)
+            #expect(try !fixture.threshold(active))
+            #expect(try !fixture.useSelectedApp(next, seconds: 1))
+            let snapshot = await reopened.dashboard().dashboard
+            #expect(snapshot.bankedSeconds == remaining * 600)
+            #expect(snapshot.lifetimeEarnedSeconds == 1_200)
+            #expect(snapshot.restrictionStatus == .monitoring)
+            #expect(snapshot.pendingActivationSeconds == 0)
+            #expect(fixture.backend.shieldStatus() == .clear)
+            active = next
+        }
+
+        #expect(try fixture.useSelectedApp(active, seconds: active.minutes * 60 - 1))
+        try await reopened.activate()
+        let exhausted = await reopened.dashboard().dashboard
+        #expect(exhausted.restrictionStatus == .restricted)
+        #expect(exhausted.bankedSeconds == 0)
+        #expect(exhausted.lifetimeEarnedSeconds == 1_200)
+        #expect(exhausted.lifetimeAllocatedSeconds == 1_200)
+        #expect(exhausted.confirmedEarnedUsageSeconds == 1_200)
+        #expect(fixture.backend.shieldStatus() == .applied)
+    }
+
+    @Test func redemptionUsesConfiguredChunkAcrossCreditsWithDifferentRewardTerms() async throws {
+        let fixture = NativeFixture()
+        defer { fixture.remove() }
+        let (system, coordinator) = try fixture.open()
+        try await coordinator.configure(policy: .init(requiredQuestions: 2, rewardedMinutes: 7),
+                                        selection: fixture.selection)
+        let first = try await fixture.complete(system)
+        fixture.clock.advance(seconds: 60)
+        try await fixture.configure(coordinator)
+        let second = try await fixture.complete(system)
+        #expect(await system.dashboard().bankedSeconds == 1_020)
+
+        #expect(try fixture.threshold(fixture.registration()))
+        try await coordinator.activate()
+        #expect(try fixture.registration().minutes == 10)
+        #expect(await system.dashboard().bankedSeconds == 420)
+        #expect(await system.rewardLedger().transactions[first.id]?.allocatedSeconds == 420)
+        #expect(await system.rewardLedger().transactions[second.id]?.allocatedSeconds == 180)
+
+        #expect(try fixture.threshold(fixture.registration()))
+        try await coordinator.activate()
+        #expect(try fixture.registration().minutes == 7)
+        #expect(await system.dashboard().bankedSeconds == 0)
+        #expect(await system.dashboard().confirmedEarnedUsageSeconds == 600)
+
+        #expect(try fixture.threshold(fixture.registration()))
+        try await coordinator.activate()
+        #expect(await system.dashboard().confirmedEarnedUsageSeconds == 1_020)
+        #expect(await system.dashboard().lifetimeEarnedSeconds == 1_020)
+    }
+
+    @Test func failedRegistrationKeepsReservationDurableAndConcurrentEarningIsIndependent() async throws {
+        let fixture = NativeFixture()
+        defer { fixture.remove() }
+        let (system, coordinator) = try fixture.open()
+        try await fixture.configure(coordinator)
+        _ = try await fixture.complete(system)
+        let session = try await system.startPractice()
+        for question in session.questions.dropLast() {
+            _ = try await system.submitAnswer(sessionID: session.id, questionID: question.id,
+                                              answerID: question.correctAnswerID)
+        }
+        let last = try #require(session.questions.last)
+        #expect(await system.dashboard().bankedSeconds == 600)
+        #expect(await system.dashboard().canResumePractice)
+        #expect(try fixture.threshold(fixture.registration()))
+        fixture.backend.fail(.install)
+
+        async let completion = system.submitAnswer(sessionID: session.id, questionID: last.id,
+                                                   answerID: last.correctAnswerID)
+        await #expect(throws: ScreenTimeServiceError.monitoringFailed) { try await coordinator.activate() }
+        let completed = try await completion
+        #expect(completed.isComplete)
+        let failed = await coordinator.dashboard().dashboard
+        #expect(failed.lifetimeEarnedSeconds == 1_200)
+        #expect(failed.bankedSeconds == 600)
+        #expect(failed.pendingActivationSeconds == 600)
+        #expect(failed.lifetimeAllocatedSeconds == 0)
+        #expect(fixture.backend.shieldStatus() == .applied)
+
+        let (_, reopened) = try fixture.open()
+        try await reopened.retry()
+        let recovered = await reopened.dashboard().dashboard
+        #expect(recovered.bankedSeconds == 600)
+        #expect(recovered.pendingActivationSeconds == 0)
+        #expect(recovered.lifetimeAllocatedSeconds == 600)
+        #expect(recovered.lifetimeEarnedSeconds == 1_200)
+        #expect(fixture.backend.shieldStatus() == .clear)
+    }
+
+    @Test func expiredExposedAllowanceKeepsItsDebitAndExplicitRecoveryUsesOnlyUnallocatedCredit() async throws {
+        let fixture = NativeFixture()
+        defer { fixture.remove() }
+        let (system, coordinator) = try fixture.open()
+        try await fixture.configure(coordinator)
+        _ = try await fixture.complete(system)
+        _ = try await fixture.complete(system)
+        #expect(try fixture.threshold(fixture.registration()))
+        try await coordinator.activate()
+
+        let expired = try fixture.registration()
+        fixture.clock.advance(seconds: 24 * 60 * 60)
+        try fixture.platform.expire(activity: expired.name)
+        try await coordinator.activate()
+        let snapshot = await coordinator.dashboard().dashboard
+        #expect(snapshot.restrictionStatus == .unavailable)
+        #expect(snapshot.lifetimeAllocatedSeconds == 600)
+        #expect(snapshot.bankedSeconds == 600)
+        #expect(snapshot.confirmedEarnedUsageSeconds == 0)
+        #expect(snapshot.remainingAllowanceSeconds == nil)
+
+        try await coordinator.retry()
+        #expect(try fixture.registration().cycleID != expired.cycleID)
+        #expect(await system.dashboard().bankedSeconds == 0)
+        #expect(await system.dashboard().lifetimeAllocatedSeconds == 1_200)
+        #expect(await system.dashboard().confirmedEarnedUsageSeconds == 0)
+        #expect(fixture.backend.shieldStatus() == .clear)
+    }
+
+    @Test func unusedReservationGetsFreshGenerationAfterScheduleExpires() async throws {
+        let fixture = NativeFixture()
+        defer { fixture.remove() }
+        let (system, coordinator) = try fixture.open()
+        try await fixture.configure(coordinator)
+        _ = try await fixture.complete(system)
+        #expect(try fixture.threshold(fixture.registration()))
+        fixture.backend.fail(.install)
+        await #expect(throws: ScreenTimeServiceError.monitoringFailed) { try await coordinator.activate() }
+        let expired = try fixture.registration()
+        #expect(!expired.releaseRequested)
+        fixture.clock.advance(seconds: 24 * 60 * 60)
+        let (_, reopened) = try fixture.open()
+        try await reopened.activate()
+        #expect(try fixture.registration().cycleID != expired.cycleID)
+        let snapshot = await reopened.dashboard().dashboard
+        #expect(snapshot.pendingActivationSeconds == 0)
+        #expect(snapshot.lifetimeAllocatedSeconds == 600)
+        #expect(snapshot.lifetimeEarnedSeconds == 600)
+    }
+
+    @Test func analyticsUsesLocalCompletionDaysAndIncludesIncompleteAnswerAttempts() async throws {
+        let fixture = NativeFixture()
+        defer { fixture.remove() }
+        let (system, _) = try fixture.open()
+        let calendar = Calendar.current
+        let next = try #require(calendar.date(byAdding: .day, value: 1, to: fixture.clock.date))
+        let first = try await fixture.complete(system)
+        fixture.clock.advance(seconds: next.timeIntervalSince(fixture.clock.date))
+        var snapshot = await system.dashboard()
+        #expect(snapshot.earnedTodaySeconds == 0)
+        #expect(snapshot.bankedSeconds == 600)
+        #expect(snapshot.studyStreakDays == 1)
+        _ = try await fixture.complete(system)
+        let incomplete = try await system.startPractice()
+        let question = try #require(incomplete.questions.first)
+        let wrong = try #require(question.options.first { $0.id != question.correctAnswerID })
+        _ = try await system.submitAnswer(sessionID: incomplete.id, questionID: question.id, answerID: wrong.id)
+        snapshot = await system.dashboard()
+        #expect(snapshot.earnedTodaySeconds == 600)
+        #expect(snapshot.bankedSeconds == 1_200)
+        #expect(snapshot.studyStreakDays == 2)
+        #expect(snapshot.completedSessions == 2)
+        #expect(snapshot.totalQuestionsAnswered == 21)
+        #expect(snapshot.correctAnswers == 20)
+        #expect(snapshot.accuracy == 20.0 / 21)
+        #expect(snapshot.recentRewards.last?.id == first.id)
+        #expect(snapshot.canResumePractice)
+        #expect(!snapshot.canStartPractice)
+    }
+
+    @Test func failedSelectionReplacementKeepsWorkingRegistrationAndBank() async throws {
+        let fixture = NativeFixture()
+        defer { fixture.remove() }
+        let (system, coordinator) = try fixture.open()
+        try await fixture.configure(coordinator)
+        _ = try await fixture.complete(system)
+        let original = try fixture.registration()
+        let replacement = StoredActivitySelection(
+            summary: .init(id: UUID(), applicationCount: 2, categoryCount: 0, webDomainCount: 0),
+            opaqueSelection: Data([1, 2])
+        )
+        fixture.backend.fail(.install)
+        await #expect(throws: ScreenTimeServiceError.monitoringFailed) {
+            try await coordinator.configure(policy: .standard, selection: replacement)
+        }
+        #expect(try fixture.registration() == original)
+        #expect(fixture.backend.registrationCount == 1)
+        #expect(await coordinator.dashboard().dashboard.selection == fixture.selection.summary)
+        #expect(await coordinator.dashboard().dashboard.restrictionStatus == .monitoring)
+        #expect(await system.dashboard().bankedSeconds == 600)
+
+        try await coordinator.configure(policy: .standard, selection: replacement)
+        #expect(try fixture.registration().cycleID != original.cycleID)
+        #expect(fixture.backend.registrationCount == 1)
+        #expect(await coordinator.dashboard().dashboard.selection == replacement.summary)
+        #expect(await system.dashboard().bankedSeconds == 600)
+    }
+
+    @Test func bankSurvivesDisablementAndUnsupportedExamsCannotEnableMonitoring() async throws {
+        let fixture = NativeFixture()
+        defer { fixture.remove() }
+        let (system, coordinator) = try fixture.open()
+        try await coordinator.disable()
+        _ = try await fixture.complete(system)
+        #expect(await coordinator.dashboard().dashboard.restrictionStatus == .paused)
+        #expect(await system.dashboard().bankedSeconds == 600)
+        try await system.saveStudyProfile(.init(exams: [.psat]))
+        #expect(await system.dashboard().canStartPractice == false)
+        await #expect(throws: PracticeError.insufficientQuestions(required: 10, available: 2)) {
+            try await fixture.configure(coordinator)
+        }
+        #expect(fixture.backend.registrationCount == 0)
+        #expect(try fixture.platform.journal.read().selection == nil)
+        #expect(await system.dashboard().bankedSeconds == 600)
+
+        try await system.saveStudyProfile(.init(exams: [.sat]))
+        try await fixture.configure(coordinator)
+        _ = try await fixture.complete(system)
+        await #expect(throws: PracticeError.insufficientQuestions(required: 10, available: 2)) {
+            try await coordinator.saveStudyProfile(.init(exams: [.act]))
+        }
+        try await coordinator.disable()
+        let (_, reopened) = try fixture.open()
+        let paused = await reopened.dashboard().dashboard
+        #expect(paused.restrictionStatus == .paused)
+        #expect(paused.bankedSeconds == 1_200)
+        #expect(paused.lifetimeEarnedSeconds == 1_200)
+    }
+
     @Test func recoveryExcludesOnlyTheHostTokenOrTheAffectedAppSelection() throws {
         let selectionID = UUID()
         let apps: Set<Int> = [1, 2]
@@ -285,7 +562,7 @@ struct NativeScreenTimeTests {
         #expect(fixture.backend.shieldStatus() == .applied)
     }
 
-    @Test func foregroundRecoveryCreditsCompletionAfterLastAnswer() async throws {
+    @Test func finalAnswerCommitsCreditBeforeForegroundRecovery() async throws {
         let fixture = NativeFixture()
         defer { fixture.remove() }
         let (system, coordinator) = try fixture.open()
@@ -293,7 +570,7 @@ struct NativeScreenTimeTests {
         try fixture.threshold(fixture.registration())
         try await coordinator.activate()
         let session = try await fixture.complete(system)
-        #expect(await system.rewardLedger().transactions.isEmpty)
+        #expect(await system.rewardLedger().transactions[session.id]?.earnedSeconds == 600)
 
         let (restored, restarted) = try fixture.open()
         try await restarted.activate()

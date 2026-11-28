@@ -33,20 +33,66 @@ public actor EarnlySystem: PracticeSessionManaging, RewardManaging, ProfilePersi
 
     public func dashboard() -> DashboardSnapshot {
         let lifecycle = state.lifecycle
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: now())
+        let rewards = state.ledger.newestFirst
+        let completed = state.sessions.values.compactMap(\.completedAt)
+        let studyDays = Set(completed.map { calendar.startOfDay(for: $0) })
+        var streak = 0
+        var day = studyDays.contains(today) ? today : calendar.date(byAdding: .day, value: -1, to: today)
+        while let current = day, studyDays.contains(current) {
+            streak += 1
+            day = calendar.date(byAdding: .day, value: -1, to: current)
+        }
+        let active: UsageCycle?
+        if case let .available(cycle) = lifecycle.displayState { active = cycle } else { active = nil }
+
         return DashboardSnapshot(
             authorization: lifecycle.authorization,
             restriction: lifecycle.displayState,
             policy: state.policy,
             selection: lifecycle.needsSelectionRefresh ? nil : state.selection,
             studyProfile: state.profile,
-            activeSession: lifecycle.stage.activeSessionID.flatMap { state.sessions[$0] },
+            activeSession: state.incompleteSession ?? lifecycle.stage.activeSessionID.flatMap { state.sessions[$0] },
             earnedMinutes: .available(state.ledger.totalEarnedMinutes, provenance: provenance),
             mostRecentThresholdMinutes: lifecycle.lastThreshold.map {
                 .available($0.thresholdMinutes, provenance: provenance)
             } ?? .unavailable,
             remainingMinutes: .unavailable,
-            provenance: provenance
+            provenance: provenance,
+            monitoringGeneration: lifecycle.stage.cycle,
+            bankedSeconds: state.bankedMinutes * 60,
+            activeAllowanceSeconds: active.map { $0.thresholdMinutes * 60 },
+            pendingActivationSeconds: (state.reservation?.thresholdMinutes ?? 0) * 60,
+            lifetimeAllocatedSeconds: state.ledger.totalAllocatedMinutes * 60,
+            confirmedEarnedUsageSeconds: state.ledger.totalVerifiedMinutes * 60,
+            lifetimeEarnedSeconds: state.ledger.totalEarnedMinutes * 60,
+            earnedTodaySeconds: rewards.lazy.filter { calendar.isDate($0.earnedAt, inSameDayAs: today) }
+                .reduce(0) { $0 + $1.earnedSeconds },
+            totalQuestionsAnswered: state.sessions.values.reduce(0) { $0 + $1.answeredQuestions },
+            correctAnswers: state.sessions.values.reduce(0) { $0 + $1.correctAnswers },
+            completedSessions: completed.count,
+            studyStreakDays: streak,
+            canStartPractice: state.incompleteSession == nil && (try? practiceQuestions(policy: state.policy)) != nil,
+            canResumePractice: state.incompleteSession != nil,
+            recentRewards: Array(rewards.prefix(20)),
+            restrictionStatus: dashboardRestrictionStatus()
         )
+    }
+
+    private func dashboardRestrictionStatus() -> DashboardRestrictionStatus {
+        if !state.policy.isEnabled { return .paused }
+        switch state.lifecycle.displayState {
+        case .authorizationUnavailable(.unavailable): return .unavailable
+        case .authorizationUnavailable: return .authorizationRequired
+        case .selectionRequired: return .unavailable
+        case .unconfigured: return state.lifecycle.authorization == .approved ? .unavailable : .authorizationRequired
+        case .available: return .monitoring
+        case .restricted, .practiceInProgress: return state.bankedMinutes > 0 ? .activatingEarnedTime : .restricted
+        case .rewardPending: return .activatingEarnedTime
+        case .applyingShield, .configuring: return state.reservation == nil ? .unavailable : .activatingEarnedTime
+        case .failed: return .unavailable
+        }
     }
 
     public func studyProfile() -> StudyProfile { state.profile }
@@ -55,12 +101,35 @@ public actor EarnlySystem: PracticeSessionManaging, RewardManaging, ProfilePersi
 
     func isAwaitingAuthorizationRefresh() -> Bool { awaitingAuthorizationRefresh }
 
-    func completedSessionAwaitingCredit() -> UUID? {
-        switch state.lifecycle.stage {
-        case let .pending(_, sessionID): return sessionID
-        case let .pausedReward(sessionID) where state.ledger.transactions[sessionID] == nil: return sessionID
-        default: return nil
+    func renewUnreleasedReservation(_ registration: MonitoringRegistration) throws -> Bool {
+        guard let cycle = state.reservation, cycle.id == registration.cycleID, !registration.releaseRequested,
+              state.lifecycle.authorization == .approved, !state.lifecycle.needsSelectionRefresh else { return false }
+        var next = state
+        next.lifecycle.stage = .installing(cycle.renewed())
+        next.lifecycle.failure = nil
+        try commit(next)
+        return true
+    }
+
+    func replaceInterruptedAllowance(using registration: MonitoringRegistration?) throws {
+        guard state.lifecycle.failure == .monitoringInterrupted, state.lifecycle.authorization == .approved,
+              !state.lifecycle.needsSelectionRefresh, state.bankedMinutes > 0 else {
+            throw LifecycleError.configurationLocked
         }
+        if let registration, try renewUnreleasedReservation(registration) { return }
+        var next = state
+        if state.reservation != nil {
+            // An interrupted release without a matching receipt cannot authorize double use.
+            guard let registration, registration.cycleID == state.reservation?.id,
+                  registration.releaseRequested else { throw LifecycleError.configurationLocked }
+            try closeRetiredRegistration(registration, in: &next)
+        }
+        guard let cycle = next.ledger.reserve(upTo: min(next.policy.rewardedMinutes, 23 * 60)) else {
+            throw LifecycleError.configurationLocked
+        }
+        next.lifecycle.stage = .installing(cycle)
+        next.lifecycle.failure = nil
+        try commit(next)
     }
 
     func isAwaitingAccessRelease(cycleID: UUID) -> Bool {
@@ -70,6 +139,9 @@ public actor EarnlySystem: PracticeSessionManaging, RewardManaging, ProfilePersi
     public func pendingOperation() -> RestrictionOperation? { state.lifecycle.operation(selection: state.selection) }
 
     public func saveStudyProfile(_ profile: StudyProfile) throws {
+        if state.lifecycle.stage.cycle != nil, profile != state.profile {
+            _ = try practiceQuestions(policy: state.policy, profile: profile)
+        }
         var next = state
         next.profile = profile
         try commit(next)
@@ -92,22 +164,22 @@ public actor EarnlySystem: PracticeSessionManaging, RewardManaging, ProfilePersi
         try requireAuthorization()
         guard policy.isEnabled else { throw LifecycleError.disabledPolicy }
         guard selection.isValid else { throw LifecycleError.invalidSelection }
+        try validatePractice(policy: policy)
         var next = state
         let cycle: UsageCycle
         switch state.lifecycle.stage {
         case .unconfigured:
             cycle = UsageCycle(id: UUID(), thresholdMinutes: policy.initialAllowance.rawValue, rewardSessionID: nil)
             next.lifecycle.stage = .installing(cycle)
-        case let .pausedReward(sessionID):
-            guard let session = state.sessions[sessionID] else { throw PracticeError.unknownSession }
-            if let credit = state.ledger.transactions[sessionID] {
-                cycle = UsageCycle(id: UUID(), thresholdMinutes: credit.earnedMinutes, rewardSessionID: sessionID)
+        case .pausedReward:
+            if let reserved = next.ledger.reserve(upTo: min(policy.rewardedMinutes, 23 * 60)) {
+                cycle = reserved
                 next.lifecycle.stage = .installing(cycle)
             } else {
                 cycle = UsageCycle(id: UUID(), thresholdMinutes: policy.initialAllowance.rawValue, rewardSessionID: nil)
-                next.lifecycle.stage = .pending(cycle, sessionID: session.id)
+                next.lifecycle.stage = .installing(cycle)
             }
-            next.lifecycle.needsShieldReconciliation = true
+            next.lifecycle.needsShieldReconciliation = cycle.rewardSessionID != nil
         default:
             throw LifecycleError.configurationLocked
         }
@@ -144,14 +216,61 @@ public actor EarnlySystem: PracticeSessionManaging, RewardManaging, ProfilePersi
         try commit(next)
     }
 
-    /// Persist an explicit user disablement while retaining any completed, unactivated reward.
-    func pauseScreenTime() throws {
+    func adoptReplacement(policy: ScreenTimePolicy, selection: ActivitySelection, cycleID: UUID) throws {
+        if state.lifecycle.stage.cycle?.id == cycleID { return }
         var next = state
-        switch state.lifecycle.stage {
+        next.policy = policy
+        next.selection = selection
+        next.lifecycle.stage = .installing(UsageCycle(id: cycleID, thresholdMinutes: policy.initialAllowance.rawValue,
+                                                     rewardSessionID: nil))
+        next.lifecycle.failure = nil
+        next.lifecycle.needsSelectionRefresh = false
+        next.lifecycle.needsShieldReconciliation = false
+        try commit(next)
+    }
+
+    /// If a released generation is retired, account for any threshold already committed by
+    /// the extension. An uncertain release cannot safely be returned to the bank.
+    func reconcileRetiredRegistration(_ registration: MonitoringRegistration?) throws {
+        var next = state
+        try closeRetiredRegistration(registration, in: &next)
+        try commit(next)
+    }
+
+    private func closeRetiredRegistration(_ registration: MonitoringRegistration?, in next: inout LocalState) throws {
+        guard let registration, let cycle = next.lifecycle.stage.cycle, cycle.id == registration.cycleID else { return }
+        if case .releasing = next.lifecycle.stage, registration.releaseRequested {
+            // A recorded intent can survive a crash after clearing the store. Commit the
+            // allocation conservatively even if the platform did not confirm the release.
+            try next.ledger.allocate(cycle, at: now())
+            next.lifecycle.stage = .available(cycle)
+            next.lifecycle.failure = .monitoringInterrupted
+        }
+        if case .available = next.lifecycle.stage,
+           let threshold = registration.threshold,
+           registration.releaseConfirmed {
+            try next.ledger.recordThreshold(cycle, at: threshold.reachedAt)
+            next.lifecycle.lastThreshold = cycle
+            next.lifecycle.stage = .shielding(cycle)
+            next.lifecycle.failure = nil
+        }
+    }
+
+    /// Persist an explicit user disablement. History and unallocated credit survive.
+    func pauseScreenTime(retiring registration: MonitoringRegistration? = nil) throws {
+        var next = state
+        try closeRetiredRegistration(registration, in: &next)
+        switch next.lifecycle.stage {
         case let .pending(_, sessionID), let .pausedReward(sessionID):
             next.lifecycle.stage = .pausedReward(sessionID: sessionID)
         case let .installing(cycle), let .releasing(cycle):
-            next.lifecycle.stage = cycle.rewardSessionID.map { .pausedReward(sessionID: $0) } ?? .unconfigured
+            // This credit was not exposed. Drop the reservation, returning the slices to
+            // the bank. Keep the legacy resume-on-enable behavior for a whole reward.
+            if let id = cycle.rewardSessionID, next.ledger.transactions[id]?.committedMinutes == 0 {
+                next.lifecycle.stage = .pausedReward(sessionID: id)
+            } else {
+                next.lifecycle.stage = .unconfigured
+            }
         default:
             next.lifecycle.stage = .unconfigured
         }
@@ -175,7 +294,7 @@ public actor EarnlySystem: PracticeSessionManaging, RewardManaging, ProfilePersi
         guard state.lifecycle.needsSelectionRefresh, let old = state.lifecycle.stage.cycle else {
             throw LifecycleError.invalidTransition
         }
-        let cycle = UsageCycle(id: UUID(), thresholdMinutes: old.thresholdMinutes, rewardSessionID: old.rewardSessionID)
+        let cycle = old.renewed()
         var next = state
         switch state.lifecycle.stage {
         case .installing, .releasing:
@@ -239,24 +358,42 @@ public actor EarnlySystem: PracticeSessionManaging, RewardManaging, ProfilePersi
             if awaitingAuthorizationRefresh { return }
         }
         try next.lifecycle.handle(event, ledger: &next.ledger, now: date)
+        if case let .shieldApplied(id) = event, case .pending = next.lifecycle.stage,
+           next.lifecycle.stage.cycle?.id == id {
+            reserveBank(in: &next)
+        }
         try commit(next)
         if case .authorizationChanged = event { awaitingAuthorizationRefresh = false }
     }
 
-    public func startPractice() throws -> PracticeSession {
-        try requireAuthorization()
-        if case let .practicing(_, sessionID) = state.lifecycle.stage { return try session(id: sessionID) }
-        guard case let .restricted(cycle) = state.lifecycle.stage else { throw LifecycleError.invalidTransition }
-        let required = state.policy.requiredQuestions
-        let selected = try questions.questions(for: state.profile, count: required)
-        guard selected.count >= required else {
+    func validatePractice(policy: ScreenTimePolicy) throws {
+        _ = try practiceQuestions(policy: policy)
+    }
+
+    private func practiceQuestions(policy: ScreenTimePolicy, profile: StudyProfile? = nil) throws -> [EarnlyQuestion] {
+        let required = policy.requiredQuestions
+        let selected = Array(try questions.questions(for: profile ?? state.profile, count: required).prefix(required))
+        guard selected.count == required else {
             throw PracticeError.insufficientQuestions(required: required, available: selected.count)
         }
+        guard Set(selected.map(\.id)).count == selected.count, selected.allSatisfy(\.isValid) else {
+            throw PracticeError.invalidQuestionSet
+        }
+        return selected
+    }
+
+    public func resumePractice() -> PracticeSession? { state.incompleteSession }
+
+    public func startPractice() throws -> PracticeSession {
+        if let session = state.incompleteSession { return session }
         let session = try PracticeSession(id: UUID(), startedAt: now(),
-                                          questions: Array(selected.prefix(required)), policy: state.policy)
+                                          questions: practiceQuestions(policy: state.policy), policy: state.policy)
         var next = state
         next.sessions[session.id] = session
-        next.lifecycle.stage = .practicing(cycle, sessionID: session.id)
+        next.practiceSessionID = session.id
+        if case let .restricted(cycle) = state.lifecycle.stage {
+            next.lifecycle.stage = .practicing(cycle, sessionID: session.id)
+        }
         try commit(next)
         return session
     }
@@ -272,43 +409,60 @@ public actor EarnlySystem: PracticeSessionManaging, RewardManaging, ProfilePersi
             try session.submit(questionID: questionID, answerID: answerID, at: now())
             return session
         }
-        try requireAuthorization()
-        guard case let .practicing(cycle, activeID) = state.lifecycle.stage, activeID == sessionID else {
-            throw LifecycleError.invalidTransition
-        }
+        guard state.incompleteSession?.id == sessionID else { throw LifecycleError.invalidTransition }
         let submittedAt = max(session.attempts.last?.submittedAt ?? session.startedAt, now())
         try session.submit(questionID: questionID, answerID: answerID, at: submittedAt)
         var next = state
         next.sessions[sessionID] = session
         if session.isComplete {
-            next.lifecycle.stage = .pending(cycle, sessionID: sessionID)
+            _ = try recordCredit(for: session, in: &next)
+            next.practiceSessionID = nil
+            if case let .practicing(cycle, _) = state.lifecycle.stage {
+                next.lifecycle.stage = .pending(cycle, sessionID: sessionID)
+            }
         }
         try commit(next)
         return session
     }
 
     public func grantReward(for sessionID: UUID) throws -> RewardTransaction {
-        if let credit = state.ledger.transactions[sessionID] { return credit }
         let session = try session(id: sessionID)
-        guard let completedAt = session.completedAt else { throw PracticeError.incompleteSession }
-        guard state.lifecycle.stage.activeSessionID == sessionID else { throw LifecycleError.invalidTransition }
-        switch state.lifecycle.stage {
-        case .pending, .pausedReward: break
-        default: throw LifecycleError.invalidTransition
-        }
+        var next = state
+        let credit = try recordCredit(for: session, in: &next)
+        reserveBank(in: &next)
+        try commit(next)
+        return credit
+    }
 
-        guard !state.ledger.totalEarnedMinutes.addingReportingOverflow(session.rewardMinutes).overflow else {
+    func reserveBankIfRestricted() throws {
+        var next = state
+        reserveBank(in: &next)
+        try commit(next)
+    }
+
+    private func reserveBank(in next: inout LocalState) {
+        guard next.policy.isEnabled, next.lifecycle.authorization == .approved,
+              !next.lifecycle.needsSelectionRefresh, !next.lifecycle.needsShieldReconciliation,
+              next.lifecycle.failure == nil else { return }
+        switch next.lifecycle.stage {
+        case .restricted, .practicing, .pending:
+            // Keep the active usage threshold within the one-shot monitoring window,
+            // leaving the rest of a larger reward in the ledger.
+            if let cycle = next.ledger.reserve(upTo: min(next.policy.rewardedMinutes, 23 * 60)) {
+                next.lifecycle.stage = .installing(cycle)
+            }
+        default: break
+        }
+    }
+
+    private func recordCredit(for session: PracticeSession, in next: inout LocalState) throws -> RewardTransaction {
+        if let credit = next.ledger.transactions[session.id] { return credit }
+        guard let completedAt = session.completedAt else { throw PracticeError.incompleteSession }
+        guard session.rewardMinutes <= Int.max / 60 - next.ledger.totalEarnedMinutes else {
             throw RewardError.ledgerCapacityExceeded
         }
-        let credit = RewardTransaction(sessionID: sessionID, earnedMinutes: session.rewardMinutes,
-                                       earnedAt: max(completedAt, now()))
-        let cycle = UsageCycle(id: UUID(), thresholdMinutes: credit.earnedMinutes, rewardSessionID: sessionID)
-        var next = state
-        next.ledger.transactions[sessionID] = credit
-        if case .pending = next.lifecycle.stage {
-            next.lifecycle.stage = .installing(cycle)
-        }
-        try commit(next)
+        let credit = RewardTransaction(sessionID: session.id, earnedMinutes: session.rewardMinutes, earnedAt: completedAt)
+        next.ledger.transactions[session.id] = credit
         return credit
     }
 

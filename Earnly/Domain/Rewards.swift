@@ -14,8 +14,18 @@ public struct RewardTransaction: Codable, Equatable, Identifiable, Sendable {
     public internal(set) var activatedAt: Date?
     public internal(set) var thresholdReachedAt: Date?
 
+    // Missing counters are legacy whole-credit records.
+    var allocatedMinutes: Int?
+    var consumedMinutes: Int?
+
+    public var allocatedSeconds: Int { committedMinutes * 60 }
+    public var earnedSeconds: Int { earnedMinutes * 60 }
+
+    var committedMinutes: Int { allocatedMinutes ?? (activatedAt == nil ? 0 : earnedMinutes) }
+    var verifiedMinutes: Int { consumedMinutes ?? (thresholdReachedAt == nil ? 0 : earnedMinutes) }
+
     public var consumedAtLeastMinutes: Int? {
-        thresholdReachedAt == nil ? nil : earnedMinutes
+        verifiedMinutes == 0 ? nil : verifiedMinutes
     }
 }
 
@@ -43,9 +53,69 @@ public struct RewardLedger: Codable, Equatable, Sendable {
         var total = 0
         for transaction in transactions.values {
             let (sum, overflow) = total.addingReportingOverflow(transaction.earnedMinutes)
-            guard transaction.earnedMinutes > 0, !overflow else { return false }
+            guard transaction.earnedMinutes > 0, !overflow, sum <= Int.max / 60,
+                  (0...transaction.earnedMinutes).contains(transaction.committedMinutes),
+                  (0...transaction.committedMinutes).contains(transaction.verifiedMinutes),
+                  (transaction.committedMinutes > 0) == (transaction.activatedAt != nil),
+                  (transaction.verifiedMinutes > 0) == (transaction.thresholdReachedAt != nil)
+            else { return false }
             total = sum
         }
         return true
+    }
+}
+
+struct RewardSlice: Codable, Equatable, Sendable {
+    let sessionID: UUID
+    let minutes: Int
+}
+
+extension RewardLedger {
+    var totalAllocatedMinutes: Int { transactions.values.reduce(0) { $0 + $1.committedMinutes } }
+    var totalVerifiedMinutes: Int { transactions.values.reduce(0) { $0 + $1.verifiedMinutes } }
+
+    var newestFirst: [RewardTransaction] {
+        transactions.values.sorted {
+            if $0.earnedAt == $1.earnedAt { return $0.id.uuidString > $1.id.uuidString }
+            return $0.earnedAt > $1.earnedAt
+        }
+    }
+
+    func reserve(upTo limit: Int) -> UsageCycle? {
+        var remaining = limit
+        var slices: [RewardSlice] = []
+        for credit in newestFirst.reversed() where credit.committedMinutes < credit.earnedMinutes {
+            let amount = min(remaining, credit.earnedMinutes - credit.committedMinutes)
+            slices.append(.init(sessionID: credit.sessionID, minutes: amount))
+            remaining -= amount
+            if remaining == 0 { break }
+        }
+        guard let first = slices.first else { return nil }
+        return UsageCycle(id: UUID(), thresholdMinutes: limit - remaining,
+                          rewardSessionID: first.sessionID, rewardSlices: slices)
+    }
+
+    mutating func allocate(_ cycle: UsageCycle, at date: Date) throws {
+        for slice in cycle.slices {
+            guard var credit = transactions[slice.sessionID],
+                  slice.minutes <= credit.earnedMinutes - credit.committedMinutes else {
+                throw LifecycleError.missingCredit
+            }
+            credit.allocatedMinutes = credit.committedMinutes + slice.minutes
+            credit.activatedAt = credit.activatedAt ?? max(credit.earnedAt, date)
+            transactions[slice.sessionID] = credit
+        }
+    }
+
+    mutating func recordThreshold(_ cycle: UsageCycle, at date: Date) throws {
+        for slice in cycle.slices {
+            guard var credit = transactions[slice.sessionID], let activatedAt = credit.activatedAt,
+                  slice.minutes <= credit.committedMinutes - credit.verifiedMinutes else {
+                throw LifecycleError.missingCredit
+            }
+            credit.consumedMinutes = credit.verifiedMinutes + slice.minutes
+            credit.thresholdReachedAt = max(credit.thresholdReachedAt ?? activatedAt, date)
+            transactions[slice.sessionID] = credit
+        }
     }
 }
