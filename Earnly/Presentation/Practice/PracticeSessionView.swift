@@ -6,13 +6,15 @@ struct PracticeSessionView: View {
     @State var flow: PracticeFlowModel
     let onClose: () -> Void
     let onFinish: () -> Void
+    var onPracticeAgain: (() -> Void)? = nil
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    init(flow: PracticeFlowModel, onClose: @escaping () -> Void, onFinish: @escaping () -> Void) {
+    init(flow: PracticeFlowModel, onClose: @escaping () -> Void, onFinish: @escaping () -> Void, onPracticeAgain: (() -> Void)? = nil) {
         _flow = State(initialValue: flow)
         self.onClose = onClose
         self.onFinish = onFinish
+        self.onPracticeAgain = onPracticeAgain
     }
 
     var body: some View {
@@ -26,7 +28,7 @@ struct PracticeSessionView: View {
             case .answering, .submitted:
                 questionScreen.transition(.opacity)
             case .completed:
-                SessionCompleteView(flow: flow, onFinish: onFinish).transition(.opacity)
+                SessionCompleteView(flow: flow, onFinish: onFinish, onPracticeAgain: onPracticeAgain).transition(.opacity)
             }
         }
         .animation(reduceMotion ? nil : EarnlyMotion.standard, value: flow.phase == .completed)

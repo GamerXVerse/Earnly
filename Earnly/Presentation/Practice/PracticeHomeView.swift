@@ -1,13 +1,13 @@
 import SwiftUI
 
-/// Practice tab. A session is available only when the systems layer reports selected apps as
-/// restricted (or an unfinished session exists); the tab says so plainly otherwise.
+/// Practice tab. Availability comes from `DashboardViewState.canStartPractice` /
+/// `canResumePractice`; the view never assumes apps must be restricted first.
 struct PracticeHomeView: View {
     @Environment(AppModel.self) private var model
     @Environment(AppRouter.self) private var router
 
     var body: some View {
-        let state = model.dashboard
+        let state = model.dashboardState
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: EarnlySpacing.xl) {
@@ -17,15 +17,16 @@ struct PracticeHomeView: View {
 
                     VStack(alignment: .leading, spacing: EarnlySpacing.xs) {
                         Text(headline(state)).earnlyOverline()
-                        Text("\(model.policy.requiredQuestions) questions")
+                        Text("\(state.requiredQuestions) questions")
                             .font(EarnlyFont.titleMedium).foregroundStyle(EarnlyColor.ink)
                         Text(body(state))
                             .font(EarnlyFont.body).foregroundStyle(EarnlyColor.inkSecondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
 
-                    if state.state == .restricted || state.state == .practiceInProgress, let primary = state.primary {
-                        EarnlyButton(title: primary.title, trailingSymbol: "arrow.right") { router.startPractice() }
+                    if state.canStartPractice || state.canResumePractice {
+                        EarnlyButton(title: state.practiceActionTitle, trailingSymbol: "arrow.right") { router.startPractice() }
+                            .accessibilityIdentifier("practice.start")
                     }
 
                     EarnlyDivider()
@@ -54,21 +55,16 @@ struct PracticeHomeView: View {
         }
     }
 
-    private func headline(_ state: DashboardPresentation) -> String {
-        switch state.state {
-        case .practiceInProgress: return "Unfinished session"
-        case .restricted: return "Ready when you are"
-        default: return "Next set"
-        }
+    private func headline(_ state: DashboardViewState) -> String {
+        if state.canResumePractice { return "Unfinished session" }
+        return state.canStartPractice ? "Ready when you are" : "Not available"
     }
 
-    private func body(_ state: DashboardPresentation) -> String {
-        let p = model.policy
-        switch state.state {
-        case .practiceInProgress: return "Pick up where you left off. Finish the set to earn \(p.rewardMinutes) minutes."
-        case .restricted: return "Finish the set to earn \(p.rewardMinutes) minutes of screen time."
-        default: return "Sets open when your selected apps are restricted. Finish a set then to earn \(p.rewardMinutes) minutes."
-        }
+    private func body(_ state: DashboardViewState) -> String {
+        let reward = DurationFormat.balance(seconds: state.rewardSeconds)
+        if state.canResumePractice { return "Pick up where you left off. Finish the set to earn \(reward)." }
+        if state.canStartPractice { return "Finish the set to earn \(reward) of screen time." }
+        return state.practiceUnavailableReason ?? "Practice isn't available right now."
     }
 }
 

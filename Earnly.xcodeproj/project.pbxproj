@@ -16,10 +16,12 @@
 		15E3F1B131CC4990236C8424 /* AllowanceStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6070EA9FA74DCA5AB617222 /* AllowanceStep.swift */; };
 		17AC88A97A053219F9779E6D /* NativeScreenTimeService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10C63CA86BA5ACF7EB24593 /* NativeScreenTimeService.swift */; };
 		1815F0F662C90E26FE55117F /* EarnlySystems in Frameworks */ = {isa = PBXBuildFile; productRef = F1F566BB0EF5F0C43BD4E045 /* EarnlySystems */; };
+		207C32E1C7FF94883E36745E /* DashboardViewStateAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = E778FD9408A8439CBC598984 /* DashboardViewStateAdapter.swift */; };
 		2083CA374E2B512C7A494D5A /* EarnlyUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F93D6E3FB93ADC220FA29681 /* EarnlyUITests.swift */; };
 		24753F66BC13377ADEB092FE /* EarnlySelectionRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B716C29D9E1B82526F09A3A /* EarnlySelectionRow.swift */; };
 		25F14F90FD0969A855AE8E68 /* SettingsDetailViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32E815DF696F2A56597C04DD /* SettingsDetailViews.swift */; };
 		3244679337B122B41FE3B50E /* PracticeSessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A0028AE5D5BF29EFB32CD84 /* PracticeSessionView.swift */; };
+		356E797C9B379E950623D2D7 /* DashboardComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61802D1944EA383A170D3670 /* DashboardComponents.swift */; };
 		373ECA7257350CC4DB7AA8CA /* EarnlyTypography.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A4397282F9E577A0A956101 /* EarnlyTypography.swift */; };
 		3F40E606B35FBF886C474462 /* AuthorizationStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = C28C6405F532B33037FD4D21 /* AuthorizationStep.swift */; };
 		41021B4A827B48165EEAACA9 /* DashboardPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E3E94CD2E3403C728C6F852 /* DashboardPresentation.swift */; };
@@ -30,6 +32,7 @@
 		5287DFA7539DB10C7C13ABF6 /* OnboardingFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0EAEA59796982C62C668848 /* OnboardingFlowView.swift */; };
 		56BF5340206D3551A2C44E01 /* NativeScreenTimeIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63E4A9EF81595780C8414CAF /* NativeScreenTimeIntegrationTests.swift */; };
 		599479D003A555CC2C74B579 /* SessionCompleteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70E6EED3928A56822F1215FB /* SessionCompleteView.swift */; };
+		5DF13C64BAF9A9FB11DF29C6 /* DashboardPreviewFixtures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5276065BF008ECE3CE61D4D7 /* DashboardPreviewFixtures.swift */; };
 		5FB01CD97B29E14816FDA5B2 /* EarnlySystems in Frameworks */ = {isa = PBXBuildFile; productRef = 094793D865C0A73AF0AB7112 /* EarnlySystems */; };
 		6687A0873BAFD409C938ABD6 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82EBD27A8C7A0DCC9535555A /* SettingsView.swift */; };
 		6A3249B85D6FAE34D9FC1DC5 /* EarnlyShieldConfiguration.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 2901E0C48ED7A5CBBF0949AA /* EarnlyShieldConfiguration.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -49,21 +52,24 @@
 		977CD00138DC0E8C14E1AB3C /* AllowancePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5A93DA9AA83754B6480055C /* AllowancePicker.swift */; };
 		9865B68DA330CE5436C9165A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2717A6338B8AB9486AA53E26 /* Assets.xcassets */; };
 		9AB4285F763B36D8D8524AED /* ProgressOverviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EABE90B68F24F784B4920AE4 /* ProgressOverviewView.swift */; };
+		A04217BC4D1715BA7B4831DE /* EarnlySystems in Frameworks */ = {isa = PBXBuildFile; productRef = A165931D0CA48D7525216BBF /* EarnlySystems */; };
 		A5FFFF1C9500BC2B7646326E /* AppRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA3E2CDEF7C75421DDB2570B /* AppRouter.swift */; };
 		A718264B8BA66F0634E0AE7C /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CF593D58B5C03450480B9B9 /* AppModel.swift */; };
 		AA77ACD5AE6A80EFC10A1F51 /* EarnlyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31B65E3083C65ED481103B69 /* EarnlyApp.swift */; };
 		AEB0D96536D66C1FC923BE04 /* EarnlyShieldConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10B916B98FA57BDF3D227CA /* EarnlyShieldConfiguration.swift */; };
+		B02524732D1DAFC35CC753FD /* DashboardViewState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9BC2679FD1C47E48F7E93A3 /* DashboardViewState.swift */; };
 		BA4A5DD5C6738F0902186459 /* ScreenTimeModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82DE438260CB7758884EA1FC /* ScreenTimeModels.swift */; };
 		BC458D0198A988C2F0E695E7 /* MonitoringStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = F35757945DB95015CC183E59 /* MonitoringStatus.swift */; };
-		BE0CD5C0E84F61E9A1302CC3 /* EarnlySystems in Frameworks */ = {isa = PBXBuildFile; productRef = BE0CD5C0E84F61E9A1302CC5 /* EarnlySystems */; };
 		C22F5498800B2C76D3C4C668 /* EarnlyShieldAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB37322C9B6F19E3D39BF8AE /* EarnlyShieldAction.swift */; };
 		C2C93D6736642FA56A0E0765 /* EarnlySystems in Frameworks */ = {isa = PBXBuildFile; productRef = D6809578A128CC087434EF30 /* EarnlySystems */; };
+		CC6BCA99F9FE516CE2F50157 /* DashboardViewStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E7C8DDB712812E01E53E3CA /* DashboardViewStateTests.swift */; };
 		CD32BF7F3A900C5A1C3FAC7F /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 203576067AC456764C4A8E8F /* ContentView.swift */; };
 		E21EB22AB1B5CA50AC17CADB /* LifecycleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDBCE4039099EFB005329DF9 /* LifecycleTests.swift */; };
 		E797657DC9B6F769588A805D /* SelectionStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DCB242DC960520C282499D5 /* SelectionStep.swift */; };
 		E7BDE089530E2473D859AFAF /* PracticeHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF27BBC08EE1D661380600A8 /* PracticeHomeView.swift */; };
 		EDDEA1B2B9FED82CDB10C5B5 /* HowItWorksStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E8DC1B69ECD556B6E140D76 /* HowItWorksStep.swift */; };
 		F15E6911EC0114FCB3AD1635 /* DashboardPresentationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31AA7CED4CB93BA154AEC5CC /* DashboardPresentationTests.swift */; };
+		F477AD7B53437ABB33808D06 /* TodayDashboardContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5869775CC40908C8D6E0F56D /* TodayDashboardContent.swift */; };
 		F51C57F25C633D1C0967CE25 /* AuthorizationPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0947345DAD1EACC03D03670 /* AuthorizationPanel.swift */; };
 		F889CAADE59055C39A77DD1D /* EarnlySpacing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BFCE1B1CA1A61EC0F57C9DF /* EarnlySpacing.swift */; };
 		FB1FFF2213BE1DFB2C22B43A /* EarnlyShieldAction.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A6A0878AA12FC5D273716A3E /* EarnlyShieldAction.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -137,14 +143,18 @@
 		203576067AC456764C4A8E8F /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		25BF9A04E53C23150494EA75 /* EarnlyGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EarnlyGeometry.swift; sourceTree = "<group>"; };
 		2717A6338B8AB9486AA53E26 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		2901E0C48ED7A5CBBF0949AA /* EarnlyShieldConfiguration.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = EarnlyShieldConfiguration.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		2901E0C48ED7A5CBBF0949AA /* EarnlyShieldConfiguration.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = EarnlyShieldConfiguration.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		31AA7CED4CB93BA154AEC5CC /* DashboardPresentationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardPresentationTests.swift; sourceTree = "<group>"; };
 		31B65E3083C65ED481103B69 /* EarnlyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EarnlyApp.swift; sourceTree = "<group>"; };
 		32E815DF696F2A56597C04DD /* SettingsDetailViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsDetailViews.swift; sourceTree = "<group>"; };
 		3E82659D0869B21488ED5A0E /* EarnlyButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EarnlyButton.swift; sourceTree = "<group>"; };
 		4C983AE783028477B43D093E /* DevelopmentScreenTimeService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DevelopmentScreenTimeService.swift; sourceTree = "<group>"; };
-		50987B79A770B728304C6DDE /* EarnlyUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = EarnlyUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		4E7C8DDB712812E01E53E3CA /* DashboardViewStateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardViewStateTests.swift; sourceTree = "<group>"; };
+		50987B79A770B728304C6DDE /* EarnlyUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = EarnlyUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5276065BF008ECE3CE61D4D7 /* DashboardPreviewFixtures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardPreviewFixtures.swift; sourceTree = "<group>"; };
+		5869775CC40908C8D6E0F56D /* TodayDashboardContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayDashboardContent.swift; sourceTree = "<group>"; };
 		5A0028AE5D5BF29EFB32CD84 /* PracticeSessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeSessionView.swift; sourceTree = "<group>"; };
+		61802D1944EA383A170D3670 /* DashboardComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardComponents.swift; sourceTree = "<group>"; };
 		63E4A9EF81595780C8414CAF /* NativeScreenTimeIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeScreenTimeIntegrationTests.swift; sourceTree = "<group>"; };
 		6B4F91A377816991B7F3E924 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
 		6C10FB6D627D6D677F11156B /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
@@ -159,10 +169,11 @@
 		8E8DC1B69ECD556B6E140D76 /* HowItWorksStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HowItWorksStep.swift; sourceTree = "<group>"; };
 		94C9F8C482585C4439C182F0 /* PracticeComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeComponents.swift; sourceTree = "<group>"; };
 		9B716C29D9E1B82526F09A3A /* EarnlySelectionRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EarnlySelectionRow.swift; sourceTree = "<group>"; };
-		9C7068D783E5627742450402 /* Earnly.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Earnly.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9C7068D783E5627742450402 /* Earnly.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Earnly.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		9E3E94CD2E3403C728C6F852 /* DashboardPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardPresentation.swift; sourceTree = "<group>"; };
 		A0EAEA59796982C62C668848 /* OnboardingFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingFlowView.swift; sourceTree = "<group>"; };
-		A6A0878AA12FC5D273716A3E /* EarnlyShieldAction.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = EarnlyShieldAction.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A6A0878AA12FC5D273716A3E /* EarnlyShieldAction.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = EarnlyShieldAction.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA67F2B8CA8ED2150EB32A75 /* earnly-dashboard-ui */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "earnly-dashboard-ui"; path = .; sourceTree = SOURCE_ROOT; };
 		AE04521239F018FFC83AC94D /* EarnlyWordmark.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EarnlyWordmark.swift; sourceTree = "<group>"; };
 		B5A93DA9AA83754B6480055C /* AllowancePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AllowancePicker.swift; sourceTree = "<group>"; };
 		B6A1152547E0852C2D8FFB11 /* ScreenTimeService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenTimeService.swift; sourceTree = "<group>"; };
@@ -173,22 +184,23 @@
 		C28C6405F532B33037FD4D21 /* AuthorizationStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthorizationStep.swift; sourceTree = "<group>"; };
 		CA3E2CDEF7C75421DDB2570B /* AppRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRouter.swift; sourceTree = "<group>"; };
 		CA95668C1DA95EA683C64997 /* EarnlyActivityMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EarnlyActivityMonitor.swift; sourceTree = "<group>"; };
-		CDC1A63D422668CF078A66BF /* earnly-integration */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "earnly-integration"; path = .; sourceTree = SOURCE_ROOT; };
 		D10C63CA86BA5ACF7EB24593 /* NativeScreenTimeService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeScreenTimeService.swift; sourceTree = "<group>"; };
 		D96CA69E7FD197FF00D77AAD /* NavigationAndPracticeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationAndPracticeTests.swift; sourceTree = "<group>"; };
 		E0947345DAD1EACC03D03670 /* AuthorizationPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthorizationPanel.swift; sourceTree = "<group>"; };
 		E0CB06C283C7843C6C1A9EA2 /* PreviewStudyProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewStudyProfile.swift; sourceTree = "<group>"; };
 		E6070EA9FA74DCA5AB617222 /* AllowanceStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AllowanceStep.swift; sourceTree = "<group>"; };
+		E778FD9408A8439CBC598984 /* DashboardViewStateAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardViewStateAdapter.swift; sourceTree = "<group>"; };
 		E9DA4EF1BE446AAC09CD0F94 /* NativeScreenTimeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeScreenTimeTests.swift; sourceTree = "<group>"; };
 		EABE90B68F24F784B4920AE4 /* ProgressOverviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressOverviewView.swift; sourceTree = "<group>"; };
 		EB37322C9B6F19E3D39BF8AE /* EarnlyShieldAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EarnlyShieldAction.swift; sourceTree = "<group>"; };
 		F35757945DB95015CC183E59 /* MonitoringStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonitoringStatus.swift; sourceTree = "<group>"; };
-		F6E5B691DE705CCB8DF8E619 /* EarnlyTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = EarnlyTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F6E5B691DE705CCB8DF8E619 /* EarnlyTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = EarnlyTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		F839873772E9D13344D964BA /* PersistenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceTests.swift; sourceTree = "<group>"; };
 		F93D6E3FB93ADC220FA29681 /* EarnlyUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EarnlyUITests.swift; sourceTree = "<group>"; };
+		F9BC2679FD1C47E48F7E93A3 /* DashboardViewState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardViewState.swift; sourceTree = "<group>"; };
 		F9D3E2036CD080F49881A0FB /* EarnlyProgressBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EarnlyProgressBar.swift; sourceTree = "<group>"; };
 		FDBCE4039099EFB005329DF9 /* LifecycleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifecycleTests.swift; sourceTree = "<group>"; };
-		FF685EBB96C2C9D06664A62F /* EarnlyDeviceActivityMonitor.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = EarnlyDeviceActivityMonitor.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		FF685EBB96C2C9D06664A62F /* EarnlyDeviceActivityMonitor.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = EarnlyDeviceActivityMonitor.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -200,19 +212,19 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		4460000AAB8AE3A51052B037 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A04217BC4D1715BA7B4831DE /* EarnlySystems in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		A75C05803D1689E12E1311D0 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				1815F0F662C90E26FE55117F /* EarnlySystems in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		BE0CD5C0E84F61E9A1302CC4 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				BE0CD5C0E84F61E9A1302CC3 /* EarnlySystems in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -251,7 +263,7 @@
 		18E3534F2C5BED8EA57C740E /* Packages */ = {
 			isa = PBXGroup;
 			children = (
-				CDC1A63D422668CF078A66BF /* earnly-integration */,
+				AA67F2B8CA8ED2150EB32A75 /* earnly-dashboard-ui */,
 			);
 			name = Packages;
 			sourceTree = "<group>";
@@ -299,6 +311,18 @@
 				6DCB242DC960520C282499D5 /* SelectionStep.swift */,
 			);
 			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		3CC2807DDF34724EE23FA4AD /* Dashboard */ = {
+			isa = PBXGroup;
+			children = (
+				61802D1944EA383A170D3670 /* DashboardComponents.swift */,
+				5276065BF008ECE3CE61D4D7 /* DashboardPreviewFixtures.swift */,
+				F9BC2679FD1C47E48F7E93A3 /* DashboardViewState.swift */,
+				E778FD9408A8439CBC598984 /* DashboardViewStateAdapter.swift */,
+				5869775CC40908C8D6E0F56D /* TodayDashboardContent.swift */,
+			);
+			path = Dashboard;
 			sourceTree = "<group>";
 		};
 		42BF87F629AC1B37AC7BF882 /* Services */ = {
@@ -358,6 +382,7 @@
 			children = (
 				1976726B7D08303EC5A2CA7B /* AppModelTests.swift */,
 				31AA7CED4CB93BA154AEC5CC /* DashboardPresentationTests.swift */,
+				4E7C8DDB712812E01E53E3CA /* DashboardViewStateTests.swift */,
 				63E4A9EF81595780C8414CAF /* NativeScreenTimeIntegrationTests.swift */,
 				D96CA69E7FD197FF00D77AAD /* NavigationAndPracticeTests.swift */,
 			);
@@ -400,6 +425,7 @@
 		A5DB2C736C7C5CB11CD82208 /* Presentation */ = {
 			isa = PBXGroup;
 			children = (
+				3CC2807DDF34724EE23FA4AD /* Dashboard */,
 				3AFBC269DC2C10FBC5847893 /* Onboarding */,
 				525E9528C376B705D5ABF7E4 /* Practice */,
 				C997CAE9C24EDF144DFB46B9 /* PreviewSupport */,
@@ -573,7 +599,7 @@
 			buildConfigurationList = 7FFD9878552FF39344C96DC3 /* Build configuration list for PBXNativeTarget "EarnlyShieldConfiguration" */;
 			buildPhases = (
 				04E60A468EE8CF5CB63DBA33 /* Sources */,
-				BE0CD5C0E84F61E9A1302CC4 /* Frameworks */,
+				4460000AAB8AE3A51052B037 /* Frameworks */,
 			);
 			buildRules = (
 			);
@@ -581,7 +607,7 @@
 			);
 			name = EarnlyShieldConfiguration;
 			packageProductDependencies = (
-				BE0CD5C0E84F61E9A1302CC5 /* EarnlySystems */,
+				A165931D0CA48D7525216BBF /* EarnlySystems */,
 			);
 			productName = EarnlyShieldConfiguration;
 			productReference = 2901E0C48ED7A5CBBF0949AA /* EarnlyShieldConfiguration.appex */;
@@ -737,7 +763,11 @@
 				F51C57F25C633D1C0967CE25 /* AuthorizationPanel.swift in Sources */,
 				3F40E606B35FBF886C474462 /* AuthorizationStep.swift in Sources */,
 				CD32BF7F3A900C5A1C3FAC7F /* ContentView.swift in Sources */,
+				356E797C9B379E950623D2D7 /* DashboardComponents.swift in Sources */,
 				41021B4A827B48165EEAACA9 /* DashboardPresentation.swift in Sources */,
+				5DF13C64BAF9A9FB11DF29C6 /* DashboardPreviewFixtures.swift in Sources */,
+				B02524732D1DAFC35CC753FD /* DashboardViewState.swift in Sources */,
+				207C32E1C7FF94883E36745E /* DashboardViewStateAdapter.swift in Sources */,
 				883A95AE620FAD57822903AE /* DevelopmentScreenTimeService.swift in Sources */,
 				AA77ACD5AE6A80EFC10A1F51 /* EarnlyApp.swift in Sources */,
 				6FD983A732771F27E7C90FB1 /* EarnlyButton.swift in Sources */,
@@ -770,6 +800,7 @@
 				599479D003A555CC2C74B579 /* SessionCompleteView.swift in Sources */,
 				25F14F90FD0969A855AE8E68 /* SettingsDetailViews.swift in Sources */,
 				6687A0873BAFD409C938ABD6 /* SettingsView.swift in Sources */,
+				F477AD7B53437ABB33808D06 /* TodayDashboardContent.swift in Sources */,
 				4728283C252391B727424E08 /* TodayView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -788,6 +819,7 @@
 			files = (
 				41D56025CD6AE088AE491A31 /* AppModelTests.swift in Sources */,
 				F15E6911EC0114FCB3AD1635 /* DashboardPresentationTests.swift in Sources */,
+				CC6BCA99F9FE516CE2F50157 /* DashboardViewStateTests.swift in Sources */,
 				E21EB22AB1B5CA50AC17CADB /* LifecycleTests.swift in Sources */,
 				56BF5340206D3551A2C44E01 /* NativeScreenTimeIntegrationTests.swift in Sources */,
 				09CABE0F0EA7A592A713636B /* NativeScreenTimeTests.swift in Sources */,
@@ -1293,7 +1325,7 @@
 			isa = XCSwiftPackageProductDependency;
 			productName = EarnlySystems;
 		};
-		BE0CD5C0E84F61E9A1302CC5 /* EarnlySystems */ = {
+		A165931D0CA48D7525216BBF /* EarnlySystems */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = EarnlySystems;
 		};
