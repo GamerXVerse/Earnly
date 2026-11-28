@@ -87,6 +87,8 @@ final class AppModel {
         case releaseFailed(minutes: Int)
         case setupFailed(minutes: Int, retryable: Bool)
         case released(minutes: Int)
+        case deposited(minutes: Int)
+        case saved(minutes: Int)
     }
 
     var rewardOutcome: RewardOutcome? {
@@ -101,6 +103,34 @@ final class AppModel {
         if s.stage == .rewardPending, s.activeSession?.isComplete == true { return .recording }
         if s.stage == .available, let minutes = s.releasedRewardMinutes { return .released(minutes: minutes) }
         return nil
+    }
+
+    func rewardOutcome(for sessionID: UUID) -> RewardOutcome? {
+        guard let snapshot, snapshot.productionDashboard != nil else { return rewardOutcome }
+        return Self.nativeRewardOutcome(for: sessionID, snapshot: snapshot)
+            ?? (rewardInFlight.contains(sessionID) ? .recording : nil)
+    }
+
+    static func nativeRewardOutcome(for sessionID: UUID, snapshot: ServiceSnapshot) -> RewardOutcome? {
+        guard let dashboard = snapshot.productionDashboard,
+              let credit = snapshot.rewardHistory.first(where: { $0.id == sessionID }) else { return nil }
+        if dashboard.monitoringGeneration?.rewardSessionIDs.contains(sessionID) == true {
+            if dashboard.pendingActivationSeconds > 0 {
+                if snapshot.pendingReward?.releaseFailed == true {
+                    return .releaseFailed(minutes: credit.minutes)
+                }
+                if case let .failed(kind) = snapshot.stage {
+                    let retryable = kind != .cleanupPending
+                        && (kind != .monitoringInterrupted || dashboard.bankedSeconds > 0)
+                    return .setupFailed(minutes: credit.minutes, retryable: retryable)
+                }
+                return .restoring(minutes: credit.minutes)
+            }
+            if dashboard.restrictionStatus == .monitoring, dashboard.activeAllowanceSeconds != nil {
+                return .released(minutes: credit.minutes)
+            }
+        }
+        return credit.allocatedMinutes == 0 ? .deposited(minutes: credit.minutes) : .saved(minutes: credit.minutes)
     }
 
     // MARK: Loading and reconciliation
@@ -173,6 +203,7 @@ final class AppModel {
         case .selected(let selection):
             guard !selection.isEmpty else { selectionFlow = .empty; return }
             selectionFlow = .applying
+            await profileSave?.value
             do {
                 snapshot = try await service.applySelection(selection, allowanceMinutes: policy.allowanceMinutes)
                 snapshot = try await service.reconcile()
@@ -275,6 +306,7 @@ final class AppModel {
             do {
                 try await service.saveStudyProfile(saved)
                 studyProfileFailure = nil
+                await refreshSnapshot()
             } catch {
                 studyProfileFailure = .from(error)
             }

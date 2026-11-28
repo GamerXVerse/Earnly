@@ -107,13 +107,16 @@ struct TodayDashboardContent: View {
                 .accessibilityIdentifier("dashboard.practice")
                 Text("Answer \(state.requiredQuestions) questions to earn \(DurationFormat.balance(seconds: state.rewardSeconds)).")
                     .font(EarnlyFont.caption).foregroundStyle(EarnlyColor.inkSecondary)
-            } else if let remedy = state.remedialAction {
-                EarnlyButton(title: remedy.title, trailingSymbol: remedy.action == .retry ? nil : "arrow.right") {
+            }
+            if let remedy = state.remedialAction {
+                EarnlyButton(title: remedy.title, trailingSymbol: remedy.action == .retry ? nil : "arrow.right",
+                             kind: state.canStartPractice || state.canResumePractice ? .secondary : .primary) {
                     actions.remedy(remedy.action)
                 }
                 .disabled(isBusy)
                 .accessibilityIdentifier("dashboard.remedy")
-            } else if let reason = state.practiceUnavailableReason {
+            }
+            if let reason = state.practiceUnavailableReason {
                 Text(reason).font(EarnlyFont.secondary).foregroundStyle(EarnlyColor.inkSecondary)
             }
         }
@@ -124,7 +127,7 @@ struct TodayDashboardContent: View {
     @ViewBuilder private var progress: some View {
         VStack(alignment: .leading, spacing: EarnlySpacing.md) {
             EarnlySectionHeader("Your progress")
-            if state.hasEarnedAnything || (state.totalQuestionsAnswered ?? 0) > 0 {
+            if state.totalQuestionsAnswered != nil || state.hasEarnedAnything {
                 DashboardStatGrid {
                     DashboardStat(label: "Lifetime time earned",
                                   value: state.lifetimeEarnedSeconds.map(DurationFormat.stat(seconds:)),

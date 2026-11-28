@@ -79,6 +79,7 @@ struct RewardEntry: Identifiable, Equatable {
     /// True once the systems layer reports that the threshold for this credit was reached.
     /// A lower bound on use, not a measurement.
     let thresholdReached: Bool
+    var allocatedMinutes: Int? = nil
 }
 
 struct PracticeOption: Equatable, Identifiable {
@@ -135,6 +136,7 @@ struct ServiceSnapshot: Equatable {
     var remainingMinutes: Int?
     var rewardHistory: [RewardEntry] = []
     var provenance: DataProvenance
+    var productionDashboard: DashboardSnapshot? = nil
 
     static func fresh(provenance: DataProvenance) -> ServiceSnapshot {
         ServiceSnapshot(

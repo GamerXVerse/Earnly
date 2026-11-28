@@ -31,6 +31,8 @@ public struct UsageCycle: Codable, Equatable, Identifiable, Sendable {
     public let rewardSessionID: UUID?
     var rewardSlices: [RewardSlice]? = nil
 
+    public var rewardSessionIDs: [UUID] { slices.map(\.sessionID) }
+
     var slices: [RewardSlice] {
         rewardSlices ?? rewardSessionID.map { [RewardSlice(sessionID: $0, minutes: thresholdMinutes)] } ?? []
     }

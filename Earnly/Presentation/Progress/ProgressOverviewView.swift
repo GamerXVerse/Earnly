@@ -40,7 +40,7 @@ struct ProgressContent: View {
                     }
                     if state.completedSessions == nil && state.lifetimeEarnedSeconds == nil {
                         unavailable
-                    } else if state.recentRewards.isEmpty && !state.hasEarnedAnything {
+                    } else if !state.hasEarnedAnything && (state.totalQuestionsAnswered ?? 0) == 0 {
                         emptyState
                     } else {
                         content

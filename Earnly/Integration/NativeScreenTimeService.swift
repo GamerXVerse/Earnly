@@ -192,11 +192,15 @@ final class NativeScreenTimeService: ScreenTimeServicing {
     }
 
     private func makeSnapshot() async -> ServiceSnapshot {
-        let native = await engine.dashboard()
+        await Self.makeSnapshot(from: engine.dashboard(), system: engine.system)
+    }
+
+    static func makeSnapshot(from native: NativeDashboard, system: EarnlySystem) async -> ServiceSnapshot {
         let dashboard = native.dashboard
         let cycle = dashboard.monitoringGeneration
-        let credits = await engine.system.rewardLedger().transactions
+        let credits = await system.rewardLedger().transactions
         var snapshot = ServiceSnapshot.fresh(provenance: .observed)
+        snapshot.productionDashboard = dashboard
         snapshot.authorization = AuthorizationStatus(rawValue: dashboard.authorization.rawValue) ?? .unavailable
         snapshot.stage = Self.stage(dashboard.restriction, monitoring: native.monitoring)
         if case .available = dashboard.restriction, native.monitoring == .shielded {
@@ -230,11 +234,11 @@ final class NativeScreenTimeService: ScreenTimeServicing {
             return $0.earnedAt > $1.earnedAt
         }
         for credit in history {
-            guard let session = try? await engine.system.session(id: credit.sessionID) else { continue }
+            guard let session = try? await system.session(id: credit.sessionID) else { continue }
             snapshot.rewardHistory.append(RewardEntry(
                 id: credit.id, earnedAt: credit.earnedAt, minutes: credit.earnedMinutes,
                 correct: session.correctAnswers, total: session.requiredQuestions,
-                thresholdReached: credit.thresholdReachedAt != nil
+                thresholdReached: credit.thresholdReachedAt != nil, allocatedMinutes: credit.allocatedSeconds / 60
             ))
         }
         return snapshot

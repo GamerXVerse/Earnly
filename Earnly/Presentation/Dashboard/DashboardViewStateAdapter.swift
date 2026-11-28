@@ -1,11 +1,7 @@
+import EarnlySystems
 import Foundation
 
-/// Values the bank service supplies that `ServiceSnapshot` does not carry yet.
-///
-/// INTEGRATION POINT (1 of 2). The systems branch owns the bank and the analytics. Either add
-/// matching fields to `ServiceSnapshot` and read them in `DashboardViewStateAdapter.make`, or
-/// pass a `DashboardBankFacts` from `AppModel.dashboardBankFacts`. Until one of those is wired,
-/// the bank balance and streak are nil and the UI shows them as unavailable, never as zero.
+/// Bank values supplied by the systems analytics.
 struct DashboardBankFacts: Equatable {
     /// Available, unallocated credit. Must exclude minutes already allocated to the active allowance.
     var bankedSeconds: Int
@@ -13,11 +9,7 @@ struct DashboardBankFacts: Equatable {
     var studyStreakDays: Int?
 }
 
-/// What this build's systems layer can actually do. The frontend never assumes it.
-///
-/// INTEGRATION POINT (2 of 2). Flip `proactivePractice` once `ScreenTimeServicing.startPractice()`
-/// accepts a session while selected apps are still accessible and deposits the reward in the bank.
-/// While it is false the Today screen offers practice only when the systems layer allows it.
+/// Capability of the service supplying the snapshot.
 struct DashboardCapabilities: Equatable {
     var proactivePractice: Bool = false
     static let current = DashboardCapabilities()
@@ -68,6 +60,12 @@ enum DashboardViewStateAdapter {
 
         guard let snapshot else { return state }
 
+        if let dashboard = snapshot.productionDashboard {
+            applyProduction(&state, dashboard: dashboard, snapshot: snapshot, capabilities: capabilities)
+            return state
+        }
+
+        // Legacy presentation fixtures retain their supplied values.
         // MARK: Allowance (configured duration is never presented as remaining time)
         if state.restrictionStatus == .unlockedMonitoring {
             let minutes = snapshot.releasedRewardMinutes ?? policy.allowanceMinutes
@@ -108,6 +106,73 @@ enum DashboardViewStateAdapter {
         }
         applyPracticeAvailability(&state, snapshot: snapshot, presentation: presentation, capabilities: capabilities)
         return state
+    }
+
+    private static func applyProduction(
+        _ state: inout DashboardViewState, dashboard: DashboardSnapshot, snapshot: ServiceSnapshot,
+        capabilities: DashboardCapabilities
+    ) {
+        state.bankedSeconds = dashboard.bankedSeconds
+        state.studyStreakDays = dashboard.studyStreakDays
+        state.activeAllowanceSeconds = dashboard.activeAllowanceSeconds
+        state.remainingAllowanceSeconds = dashboard.remainingAllowanceSeconds
+        state.pendingActivationSeconds = dashboard.pendingActivationSeconds > 0 ? dashboard.pendingActivationSeconds : nil
+        state.lifetimeEarnedSeconds = dashboard.lifetimeEarnedSeconds
+        state.earnedTodaySeconds = dashboard.earnedTodaySeconds
+        state.totalQuestionsAnswered = dashboard.totalQuestionsAnswered
+        state.correctAnswers = dashboard.correctAnswers
+        state.accuracy = dashboard.accuracy
+        state.completedSessions = dashboard.completedSessions
+        state.requiredQuestions = dashboard.requiredQuestions
+        state.rewardSeconds = dashboard.rewardSeconds
+        state.recentRewards = snapshot.rewardHistory.map { entry in
+            .init(id: entry.id, earnedAt: entry.earnedAt, rewardSeconds: entry.minutes * 60,
+                  correct: entry.correct, total: entry.total)
+        }
+
+        switch dashboard.restrictionStatus {
+        case .monitoring:
+            state.restrictionStatus = .unlockedMonitoring
+            state.statusTitle = nil
+            state.statusDetail = nil
+        case .restricted:
+            state.restrictionStatus = .restricted
+        case .activatingEarnedTime:
+            state.restrictionStatus = .activatingEarnedTime
+            state.statusTitle = "Using banked time"
+            state.statusDetail = "Earnly is activating an allowance from your bank."
+            if dashboard.pendingActivationSeconds == 0, dashboard.bankedSeconds > 0 {
+                state.statusDetail = "Use time from your bank to restore access."
+                state.remedialAction = (.retry, "Use banked time")
+            }
+        case .paused:
+            if snapshot.stage != .failed(.cleanupPending) {
+                state.restrictionStatus = .monitoringPaused
+            }
+        case .authorizationRequired:
+            state.restrictionStatus = .authorizationRequired
+        case .unavailable:
+            switch snapshot.stage {
+            case .configuring, .applyingShield: state.restrictionStatus = .settingUp
+            case .unconfigured, .selectionRequired: state.restrictionStatus = .monitoringPaused
+            default: state.restrictionStatus = .monitoringUnavailable
+            }
+            if snapshot.stage == .failed(.monitoringInterrupted), dashboard.bankedSeconds > 0 {
+                state.statusDetail = "Earnly couldn't resume the previous allowance. You can use available banked time."
+                state.remedialAction = (.retry, "Use banked time")
+            }
+        }
+
+        state.canResumePractice = dashboard.canResumePractice
+        state.canStartPractice = capabilities.proactivePractice && dashboard.canStartPractice
+        if let session = dashboard.activeSession, dashboard.canResumePractice {
+            state.sessionProgress = .init(answered: session.answeredQuestions, total: session.requiredQuestions)
+            state.requiredQuestions = session.requiredQuestions
+            state.rewardSeconds = session.rewardMinutes * 60
+        }
+        if !state.canStartPractice && !state.canResumePractice {
+            state.practiceUnavailableReason = "Choose exams with enough questions for a full practice session."
+        }
     }
 
     // MARK: Mapping
@@ -167,11 +232,19 @@ enum DashboardViewStateAdapter {
 }
 
 extension AppModel {
-    /// Bank values from the systems layer. nil until the production bank service is connected.
-    var dashboardBankFacts: DashboardBankFacts? { nil }
+    var dashboardBankFacts: DashboardBankFacts? {
+        snapshot?.productionDashboard.map {
+            .init(bankedSeconds: $0.bankedSeconds, studyStreakDays: $0.studyStreakDays)
+        }
+    }
+
+    var dashboardCapabilities: DashboardCapabilities {
+        .init(proactivePractice: snapshot?.productionDashboard != nil)
+    }
 
     /// The single value the Today, Practice and Progress views render.
     var dashboardState: DashboardViewState {
-        DashboardViewStateAdapter.make(from: snapshot, bank: dashboardBankFacts, loadFailure: loadFailure)
+        DashboardViewStateAdapter.make(from: snapshot, bank: dashboardBankFacts,
+                                       capabilities: dashboardCapabilities, loadFailure: loadFailure)
     }
 }

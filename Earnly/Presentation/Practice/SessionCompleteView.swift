@@ -10,13 +10,13 @@ struct SessionCompleteView: View {
     var onPracticeAgain: (() -> Void)? = nil
 
     var body: some View {
-        let outcome = model.rewardOutcome
+        let outcome = flow.session.flatMap { model.rewardOutcome(for: $0.id) }
         VStack(spacing: 0) {
             ScrollView {
                 VStack(spacing: EarnlySpacing.md) {
                     EarnlyLogo(size: 56).padding(.top, EarnlySpacing.xxl)
 
-                    Text(title).font(EarnlyFont.titleMedium).foregroundStyle(EarnlyColor.ink)
+                    Text(outcome == nil || outcome == .recording ? "Session complete." : "Time earned.").font(EarnlyFont.titleMedium).foregroundStyle(EarnlyColor.ink)
                         .accessibilityAddTraits(.isHeader)
                     if let minutes = minutes(outcome) {
                         Text("+\(minutes) min").font(EarnlyFont.sectionHeading.monospacedDigit())
@@ -83,10 +83,6 @@ struct SessionCompleteView: View {
         }
     }
 
-    private var title: String {
-        model.rewardOutcome == nil && model.rewardFailure != nil ? "Session complete." : "Time earned."
-    }
-
     private func summary(_ label: String, _ value: String) -> some View {
         VStack(alignment: .leading, spacing: EarnlySpacing.xxs) {
             Text(label).font(EarnlyFont.secondary).foregroundStyle(EarnlyColor.inkSecondary)
@@ -99,7 +95,8 @@ struct SessionCompleteView: View {
     private func minutes(_ outcome: AppModel.RewardOutcome?) -> Int? {
         switch outcome {
         case .restoring(let m), .releaseFailed(let m), .setupFailed(let m, _), .released(let m): return m
-        case .recording: return flow.session?.rewardMinutes
+        case .deposited(let m), .saved(let m): return m
+        case .recording: return nil
         case nil: return nil
         }
     }
@@ -111,18 +108,17 @@ struct SessionCompleteView: View {
         case .releaseFailed: return "Access wasn't restored."
         case .setupFailed: return "Screen Time setup needs attention."
         case .released: return "Your selected apps are available again."
-        case nil: return model.rewardFailure == nil ? "" : "Your time hasn't been recorded yet."
+        case .deposited: return "Added to your screen time bank."
+        case .saved: return "Your earned time is saved."
+        case nil: return model.rewardFailure == nil ? "" : "Earnly couldn't confirm your reward."
         }
     }
 
-    /// States the bank balance only when the systems layer supplies it. It reports a balance,
-    /// never a deposit the systems layer hasn't confirmed.
     private func bankLine(_ outcome: AppModel.RewardOutcome?) -> String? {
-        guard flow.startedWhileRestricted == false, outcome != nil,
-              let banked = model.dashboardState.bankedSeconds else { return nil }
+        guard let banked = model.dashboardState.bankedSeconds else { return nil }
         switch outcome {
-        case .releaseFailed, .setupFailed, .recording, nil: return nil
-        default: return "Screen time bank: \(DurationFormat.balance(seconds: banked))"
+        case .deposited, .released, .saved: return "Screen time bank: \(DurationFormat.balance(seconds: banked))"
+        default: return nil
         }
     }
 
@@ -145,7 +141,7 @@ struct SessionCompleteView: View {
                                 : "Review monitoring in Settings to restore access.")
         case nil:
             if let failure = model.rewardFailure {
-                EarnlyStatusMessage(kind: .warning, title: "Couldn't record your time", text: failure.userMessage)
+                EarnlyStatusMessage(kind: .warning, title: "Couldn't confirm your reward", text: failure.userMessage)
             }
         default: EmptyView()
         }

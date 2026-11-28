@@ -16,8 +16,6 @@ final class PracticeFlowModel {
     private(set) var isSubmitting = false
     private(set) var feedbackQuestion: PracticeQuestion?
     private(set) var lastAttempt: PracticeAttempt?
-    /// True when the session began while selected apps were restricted. Presentation only.
-    private(set) var startedWhileRestricted = false
 
     init(app: AppModel) { self.app = app }
 
@@ -40,7 +38,6 @@ final class PracticeFlowModel {
     /// Starts the session, or resumes the saved one (the service returns the active session).
     func load() async {
         guard session == nil else { return }
-        startedWhileRestricted = app.dashboardState.restrictionStatus == .restricted
         do {
             let started = try await app.service.startPractice()
             session = started
