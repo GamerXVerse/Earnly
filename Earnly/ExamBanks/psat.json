@@ -1,0 +1,926 @@
+{
+  "exhibits": {},
+  "passages": {
+    "bird-sequence": "Volunteers predicted that fewer birds would visit after they moved a feeder. In the first week after the move, the feeder drew twice the previous week's number of birds.",
+    "brass-keys": "Omar kept the theater's roof key apart from the other keys. Its brass tooth was bent, and he worried that a heavy ring would stretch it further. He wore the roof key on a separate cord.",
+    "carpet-edges": "The hall's carpet arrived in two rolls. The wider roll covered the center ___ the narrower roll fit along the walls.",
+    "community-clock": "A public clock loses a minute each week. When its repair is delayed, a bakery owner sets her shop clock to match it. “People are meeting at that corner,” she explains. “They can compare times from the sidewalk now.”",
+    "ferry-parts": "Mechanics inspect two ferry engines separately. The set of spare filters ___ in a labeled cabinet beside the mechanic's bench.",
+    "garden-locations": "The park maintains two gardens. Each garden has its own sign. Before opening tomorrow, a volunteer will check both ___ signs.",
+    "hollow-reed": "The reed was hollow, so air could pass through its length. A maker trimmed off a solid node before using the reed as a straw.",
+    "mountain-maps": "Early ridge maps showed springs and shelters. Newer maps still show those landmarks but also mark areas where loose rock shifts. A local guide says the newer maps are “just as much about where to avoid as where to go.”",
+    "old-receipt": "An archivist looked into a drawer and found a receipt written in faded ink. She wants a sentence that describes the receipt while clearly identifying what was faded.",
+    "paper-notes": "Notes: Indigo paper stayed readable after three rinses. Cedar paper stayed readable after one rinse. Both were marked with the same ink. A student wants to compare their resistance to rinsing.",
+    "quiet-letter": "A story opens with the stamp machine, the door bell, and the scrape of a chair at a post office. When a long-awaited letter arrives, the narrator notices none of those sounds. She describes the surprising weight of the envelope instead.",
+    "river-wall": "A stone wall kept floodwater away from several houses, but water pooled on the road beside the wall. The town later installed drains to carry the pooled water to a basin.",
+    "soil-goal": "Notes: Two beds started equally wet. Soil beneath bark stayed moist for four days. Soil beneath gravel stayed moist for two days. A student wants to report the result while limiting the conclusion to this trial.",
+    "street-parade": "Rehearsals usually took place indoors. On the day before the parade, the band practiced outside to test how far its sound carried in the square.",
+    "torn-pattern": "Two cloth fragments from different storage boxes had the same repeating border. A red thread interrupted the border at the edge of one and resumed at the edge of the other. A curator found that the torn edges fit without overlap.",
+    "two-freezers": "Text 1: A pantry bought one large freezer to accept its weekly shipment in bulk. Text 2: Another pantry bought two small freezers so it could still use one if the other broke."
+  },
+  "questions": [
+    {
+      "calculation": "19 9 + 4 /",
+      "difficulty": "introductory",
+      "explanation": "Adding 9 to each side gives 4x = 28. Dividing by 4 gives 7.",
+      "id": "psat-balance",
+      "key": 1,
+      "options": [
+        "5",
+        "7",
+        "10",
+        "28"
+      ],
+      "skill": "math-algebra-linear-equations",
+      "stem": "What value of x makes 4x − 9 = 19 true?"
+    },
+    {
+      "calculation": "26 3 6 * -",
+      "difficulty": "introductory",
+      "explanation": "After 6 minutes the block has lost 18 grams, leaving 8 grams.",
+      "id": "psat-ice",
+      "key": 3,
+      "options": [
+        "20",
+        "23",
+        "44",
+        "8"
+      ],
+      "skill": "math-algebra-linear-functions",
+      "stem": "A block of ice starts at 26 grams and loses 3 grams each minute. In the equation m = 26 − 3t, what is m when t = 6?"
+    },
+    {
+      "calculation": "15 3 - 4 -2 - /",
+      "difficulty": "intermediate",
+      "explanation": "The change in y is 12 and the change in x is 6. Their quotient is 2.",
+      "id": "psat-slope-coordinates",
+      "key": 1,
+      "options": [
+        "1/2",
+        "2",
+        "3",
+        "6"
+      ],
+      "skill": "math-algebra-linear-functions",
+      "stem": "A line passes through (−2, 3) and (4, 15). What is its slope?"
+    },
+    {
+      "calculation": "60 12 - 7 / floor",
+      "difficulty": "intermediate",
+      "explanation": "At most 48 kilograms remain for the parts. Six parts weigh 42 kilograms and seven weigh 49, so six fit.",
+      "id": "psat-step-limit",
+      "key": 0,
+      "options": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "skill": "math-algebra-linear-inequalities",
+      "stem": "A storage shelf can bear at most 60 kilograms. A crate weighs 12 kilograms and each machine part weighs 7 kilograms. What is the greatest number of parts the crate can contain on this shelf?"
+    },
+    {
+      "calculation": "5 2 3 * +",
+      "difficulty": "intermediate",
+      "explanation": "Moving two units left from x = 2 to x = 0 increases y by 6. The intercept is at y = 11.",
+      "id": "psat-intercept",
+      "key": 1,
+      "options": [
+        "2",
+        "11",
+        "−1",
+        "−6"
+      ],
+      "skill": "math-algebra-linear-functions",
+      "stem": "A line with slope −3 passes through (2, 5). What is its y-intercept?"
+    },
+    {
+      "calculation": "34 11 2 * - 4 2 - /",
+      "difficulty": "intermediate",
+      "explanation": "If every table had two seats there would be 22 seats. The remaining 12 seats represent six pairs added by the four-seat tables.",
+      "id": "psat-library-desks",
+      "key": 2,
+      "options": [
+        "5",
+        "7",
+        "6",
+        "9"
+      ],
+      "skill": "math-algebra-systems-of-equations",
+      "stem": "A library has 11 study tables, each with either two seats or four seats. The tables seat 34 students in total. How many of the tables have four seats?"
+    },
+    {
+      "calculation": "3 4 2 / *",
+      "difficulty": "advanced",
+      "explanation": "Multiplying the first equation by 2 matches the second equation exactly when k = 6.",
+      "id": "psat-equivalent-line",
+      "key": 1,
+      "options": [
+        "3",
+        "6",
+        "8",
+        "12"
+      ],
+      "skill": "math-algebra-systems-of-equations",
+      "stem": "For what value of k do 2x + 3y = 12 and 4x + ky = 24 describe the same line?"
+    },
+    {
+      "calculation": "20 9 5 / * 32 +",
+      "difficulty": "intermediate",
+      "explanation": "Multiply 20 by 9/5 to get F − 32 = 36. Then add 32.",
+      "id": "psat-temperature-conversion",
+      "key": 1,
+      "options": [
+        "52",
+        "68",
+        "36",
+        "100"
+      ],
+      "skill": "math-algebra-linear-equations",
+      "stem": "The formula C = (F − 32) × 5/9 converts Fahrenheit to Celsius. What is F when C = 20?"
+    },
+    {
+      "calculation": "10 4 - 7 4 - / 8 *",
+      "difficulty": "advanced",
+      "explanation": "The rise from 4 to 10 is 6 meters, twice the measured 3-meter rise. The horizontal run is twice 8 meters.",
+      "id": "psat-river-bridge",
+      "key": 1,
+      "options": [
+        "12",
+        "16",
+        "20",
+        "24"
+      ],
+      "skill": "math-algebra-linear-functions",
+      "stem": "The downstream end of a sloping bridge is 4 meters above a reference point. At a horizontal distance of 8 meters from that end the bridge is 7 meters above the reference point. At what horizontal distance from that end does the bridge first reach 10 meters if the slope is constant?"
+    },
+    {
+      "calculation": "31 2 * 51 -",
+      "difficulty": "advanced",
+      "explanation": "Doubling the first purchase gives four tickets and two programs for 62 dollars. Subtract the second purchase to isolate one ticket at 11 dollars.",
+      "id": "psat-tickets-parity",
+      "key": 0,
+      "options": [
+        "11",
+        "9",
+        "13",
+        "20"
+      ],
+      "skill": "math-algebra-systems-of-equations",
+      "stem": "Two theater tickets and one program cost 31 dollars. Three tickets and two programs cost 51 dollars. What is the price of one ticket, in dollars?"
+    },
+    {
+      "calculation": "49 sqrt",
+      "difficulty": "introductory",
+      "explanation": "The positive side length squared equals 49, and 7 × 7 equals 49.",
+      "id": "psat-square-side",
+      "key": 3,
+      "options": [
+        "12",
+        "24",
+        "49",
+        "7"
+      ],
+      "skill": "math-advanced-math-nonlinear-equations",
+      "stem": "A square has area 49 square centimeters. What is its side length in centimeters?"
+    },
+    {
+      "calculation": "64 8 /",
+      "difficulty": "introductory",
+      "explanation": "Dividing powers of 2 subtracts the exponents. The result is 2³, or 8.",
+      "id": "psat-powers-ratio",
+      "key": 1,
+      "options": [
+        "2",
+        "8",
+        "4",
+        "32"
+      ],
+      "skill": "math-advanced-math-equivalent-expressions",
+      "stem": "What is 2⁶ ÷ 2³?"
+    },
+    {
+      "calculation": "3 3 * 2 -3 * + 4 -",
+      "difficulty": "intermediate",
+      "explanation": "The squared term is 9 and the linear term is −6. Subtracting 4 gives −1.",
+      "id": "psat-function-output",
+      "key": 1,
+      "options": [
+        "−7",
+        "−1",
+        "11",
+        "19"
+      ],
+      "skill": "math-advanced-math-nonlinear-functions",
+      "stem": "Let g(t) = t² + 2t − 4. What is g(−3)?"
+    },
+    {
+      "calculation": "-4 7 +",
+      "difficulty": "intermediate",
+      "explanation": "The two factors equal zero at x = −4 and x = 7. Their sum is 3.",
+      "id": "psat-factor-roots",
+      "key": 1,
+      "options": [
+        "−3",
+        "3",
+        "11",
+        "−11"
+      ],
+      "skill": "math-advanced-math-nonlinear-equations",
+      "stem": "The equation (x + 4)(x − 7) = 0 has two real solutions. What is the sum of the solutions?"
+    },
+    {
+      "calculation": "5 3 * 3 * 3 *",
+      "difficulty": "intermediate",
+      "explanation": "There are three successive factors of 3. Multiply 5 × 3 × 3 × 3 to get 135.",
+      "id": "psat-tiles-growth",
+      "key": 2,
+      "options": [
+        "45",
+        "81",
+        "135",
+        "15"
+      ],
+      "skill": "math-advanced-math-nonlinear-functions",
+      "stem": "A display starts with 5 lit tiles. The total number of lit tiles triples after each of three rounds. How many tiles are lit immediately after round three?"
+    },
+    {
+      "calculation": "36 4 4 - 4 4 - * -",
+      "difficulty": "advanced",
+      "explanation": "The squared term is always nonnegative and equals zero at t = 4, so the maximum height is 36.",
+      "id": "psat-height-vertex",
+      "key": 0,
+      "options": [
+        "36",
+        "20",
+        "32",
+        "40"
+      ],
+      "skill": "math-advanced-math-nonlinear-functions",
+      "stem": "The height of a model rocket is represented by h(t) = 36 − (t − 4)² for 0 ≤ t ≤ 10. What is the maximum value of h?"
+    },
+    {
+      "calculation": "5 5 * 4 36 * + sqrt 5 - 2 /",
+      "difficulty": "intermediate",
+      "explanation": "The positive width must satisfy x(x + 5) = 36. Since 4 × 9 = 36 and the area increases for positive x, only 4 works.",
+      "id": "psat-rectangle-root",
+      "key": 2,
+      "options": [
+        "6",
+        "9",
+        "4",
+        "12"
+      ],
+      "skill": "math-advanced-math-nonlinear-equations",
+      "stem": "A rectangle has width x and length x + 5. The area is 36 square units. What is its width?"
+    },
+    {
+      "calculation": "5 2 - 5 2 - * 3 +",
+      "difficulty": "advanced",
+      "explanation": "Evaluate f at 3, giving 9, and then add 3.",
+      "id": "psat-input-shift",
+      "key": 1,
+      "options": [
+        "6",
+        "12",
+        "28",
+        "52"
+      ],
+      "skill": "math-advanced-math-nonlinear-functions",
+      "stem": "If f(x) = x² and h(x) = f(x − 2) + 3, what is h(5)?"
+    },
+    {
+      "calculation": "18 6 /",
+      "difficulty": "intermediate",
+      "explanation": "The linear term of the factored form is −6kx. To match −18x, k must be 3.",
+      "id": "psat-common-factor",
+      "key": 0,
+      "options": [
+        "3",
+        "2",
+        "6",
+        "18"
+      ],
+      "skill": "math-advanced-math-equivalent-expressions",
+      "stem": "The expression 12x² − 18x can be written as 6x(2x − k). What is k?"
+    },
+    {
+      "calculation": "0 4 +",
+      "difficulty": "advanced",
+      "explanation": "Equating the two expressions gives x(x − 4) = 0, so the two x-coordinates are 0 and 4.",
+      "id": "psat-two-intersections",
+      "key": 1,
+      "options": [
+        "0",
+        "4",
+        "2",
+        "16"
+      ],
+      "skill": "math-advanced-math-nonlinear-equations",
+      "stem": "The graphs of y = x² and y = 4x intersect at two points. What is the sum of their x-coordinates?"
+    },
+    {
+      "calculation": "12 18 12 + /",
+      "difficulty": "introductory",
+      "explanation": "The denominator is the total of 30 beds. Twelve out of 30 reduces to 2/5.",
+      "id": "psat-greenhouse-split",
+      "key": 2,
+      "options": [
+        "2/3",
+        "3/5",
+        "2/5",
+        "1/3"
+      ],
+      "skill": "math-problem-solving-and-data-analysis-ratios-and-rates",
+      "stem": "A greenhouse has 18 north-facing beds and 12 south-facing beds. What fraction of the beds face south?"
+    },
+    {
+      "calculation": "100 80 - 80 / 100 *",
+      "difficulty": "introductory",
+      "explanation": "The increase is 20, and the May total is the base. Dividing 20 by 80 and multiplying by 100 gives 25.",
+      "id": "psat-sale-increase",
+      "key": 1,
+      "options": [
+        "20",
+        "25",
+        "80",
+        "125"
+      ],
+      "skill": "math-problem-solving-and-data-analysis-percentages",
+      "stem": "A museum sold 80 passes in May and 100 in June. What is the percent increase from May to June, expressed as a whole number without the percent sign?"
+    },
+    {
+      "calculation": "13 15 + 2 /",
+      "difficulty": "intermediate",
+      "explanation": "After sorting, the two middle values are 13 and 15. Average them to get 14.",
+      "id": "psat-temperature-median",
+      "key": 0,
+      "options": [
+        "14",
+        "13",
+        "15",
+        "16"
+      ],
+      "skill": "math-problem-solving-and-data-analysis-statistics",
+      "stem": "Six outdoor readings in degrees are 13, 21, 8, 15, 12, and 16. What is the median?"
+    },
+    {
+      "calculation": "350 50 / 18 *",
+      "difficulty": "intermediate",
+      "explanation": "The full group is seven times the sample size, so the estimate is 18 × 7.",
+      "id": "psat-population-sample",
+      "key": 1,
+      "options": [
+        "18",
+        "126",
+        "72",
+        "175"
+      ],
+      "skill": "math-problem-solving-and-data-analysis-inference-from-samples",
+      "stem": "In a random sample of 50 students, 18 chose a late bus. If that proportion holds for all 350 students, how many would choose a late bus?"
+    },
+    {
+      "calculation": "5 8 3 - 5 + /",
+      "difficulty": "intermediate",
+      "explanation": "After removal there are 5 squares and 5 circles. Five of the 10 remaining tiles are round.",
+      "id": "psat-box-counter",
+      "key": 0,
+      "options": [
+        "1/2",
+        "5/13",
+        "3/10",
+        "5/8"
+      ],
+      "skill": "math-problem-solving-and-data-analysis-probability",
+      "stem": "A box contains 8 square tiles and 5 round tiles. Three square tiles are taken out before a tile is selected at random. What is the probability that the selected tile is round?"
+    },
+    {
+      "calculation": "36 3 / 5 *",
+      "difficulty": "intermediate",
+      "explanation": "One kilometer takes 36 ÷ 3 = 12 minutes. Five take 60 minutes.",
+      "id": "psat-walk-speed",
+      "key": 1,
+      "options": [
+        "40",
+        "60",
+        "45",
+        "72"
+      ],
+      "skill": "math-problem-solving-and-data-analysis-ratios-and-rates",
+      "stem": "A walking route covers 3 kilometers in 36 minutes at a steady pace. At that pace, how many minutes are needed for 5 kilometers?"
+    },
+    {
+      "calculation": "25 2/5 * 40 3/10 * +",
+      "difficulty": "intermediate",
+      "explanation": "The volunteer count is 10 and the staff count is 12. Adding them gives 22.",
+      "id": "psat-meal-comparison",
+      "key": 0,
+      "options": [
+        "22",
+        "18",
+        "24",
+        "28"
+      ],
+      "skill": "math-problem-solving-and-data-analysis-percentages",
+      "stem": "Forty percent of 25 volunteers and 30 percent of 40 staff members chose the vegetarian meal. How many people in total chose it?"
+    },
+    {
+      "calculation": "5 14 * 10 - 4 /",
+      "difficulty": "advanced",
+      "explanation": "The original total is 70 ounces. After subtracting 10, divide the remaining 60 by 4.",
+      "id": "psat-average-change",
+      "key": 0,
+      "options": [
+        "15",
+        "12",
+        "14",
+        "17"
+      ],
+      "skill": "math-problem-solving-and-data-analysis-statistics",
+      "stem": "Five packages have a mean mass of 14 ounces. One package weighing 10 ounces is removed. What is the mean mass, in ounces, of the remaining packages?"
+    },
+    {
+      "calculation": "6 24 /",
+      "difficulty": "advanced",
+      "explanation": "The choice is restricted to the 24 students who cycle to school. Six of that group cycle home.",
+      "id": "psat-conditional-commute",
+      "key": 0,
+      "options": [
+        "1/4",
+        "1/10",
+        "2/5",
+        "3/4"
+      ],
+      "skill": "math-problem-solving-and-data-analysis-probability",
+      "stem": "Of 24 students who cycle to school, 6 also cycle home. There are 60 students overall. If a student is selected at random from those who cycle to school, what is the probability that the student also cycles home?"
+    },
+    {
+      "calculation": "2/7 1/4 + 2 /",
+      "difficulty": "advanced",
+      "explanation": "The blue fractions are 2/7 and 1/4. Equal volumes make the combined fraction their mean, (8/28 + 7/28)/2 = 15/56.",
+      "id": "psat-mixing-dye",
+      "key": 3,
+      "options": [
+        "3/11",
+        "3/10",
+        "1/4",
+        "15/56"
+      ],
+      "skill": "math-problem-solving-and-data-analysis-ratios-and-rates",
+      "stem": "A paint mixture uses 2 parts blue to 5 parts white. A second mixture uses 1 part blue to 3 parts white. The two mixtures are combined in equal total volumes. What fraction of the combined mixture is blue?"
+    },
+    {
+      "calculation": "18 7 + 2 *",
+      "difficulty": "introductory",
+      "explanation": "A rectangle has two sides of each length. Twice the sum of 18 and 7 is 50.",
+      "id": "psat-garden-border",
+      "key": 0,
+      "options": [
+        "50",
+        "25",
+        "43",
+        "126"
+      ],
+      "skill": "math-geometry-and-trigonometry-area-and-volume",
+      "stem": "A rectangular garden is 18 meters long and 7 meters wide. How many meters of border enclose the entire garden?"
+    },
+    {
+      "calculation": "180 124 -",
+      "difficulty": "introductory",
+      "explanation": "The two measures sum to 180 degrees. Subtracting 124 gives 56.",
+      "id": "psat-angle-turn",
+      "key": 0,
+      "options": [
+        "56",
+        "34",
+        "66",
+        "124"
+      ],
+      "skill": "math-geometry-and-trigonometry-lines-and-angles",
+      "stem": "Two adjacent angles make a straight angle. One measures 124 degrees. How many degrees is the other?"
+    },
+    {
+      "calculation": "15 8 * 2 /",
+      "difficulty": "intermediate",
+      "explanation": "Multiply the base and perpendicular height, then divide by two.",
+      "id": "psat-triangle-area",
+      "key": 3,
+      "options": [
+        "23",
+        "46",
+        "120",
+        "60"
+      ],
+      "skill": "math-geometry-and-trigonometry-area-and-volume",
+      "stem": "A triangle has a base of 15 centimeters and a perpendicular height of 8 centimeters. What is its area in square centimeters?"
+    },
+    {
+      "calculation": "9 9 * 12 12 * + sqrt",
+      "difficulty": "intermediate",
+      "explanation": "The diagonal is the hypotenuse. Its square is 81 + 144 = 225, so its length is 15.",
+      "id": "psat-right-diagonal",
+      "key": 3,
+      "options": [
+        "18",
+        "21",
+        "25",
+        "15"
+      ],
+      "skill": "math-geometry-and-trigonometry-right-triangles",
+      "stem": "A rectangular screen is 9 inches tall and 12 inches wide. What is the length of its diagonal in inches?"
+    },
+    {
+      "calculation": "16 4 / 3 *",
+      "difficulty": "intermediate",
+      "explanation": "The triangles are similar. A shadow four times as long corresponds to a pole four times as tall.",
+      "id": "psat-similar-shadows",
+      "key": 1,
+      "options": [
+        "8",
+        "12",
+        "16",
+        "20"
+      ],
+      "skill": "math-geometry-and-trigonometry-similar-triangles",
+      "stem": "At the same time of day, a 3-meter pole casts a 4-meter shadow and a flagpole casts a 16-meter shadow. How tall is the flagpole, in meters?"
+    },
+    {
+      "calculation": "144 75 * 360 /",
+      "difficulty": "advanced",
+      "explanation": "The arc is 75/360 of the full circumference. Multiplying by 144 gives 30 meters.",
+      "id": "psat-circle-arc",
+      "key": 0,
+      "options": [
+        "30",
+        "24",
+        "45",
+        "69"
+      ],
+      "skill": "math-geometry-and-trigonometry-circles",
+      "stem": "A circular track has circumference 144 meters. How many meters does a runner travel along an arc with central angle 75 degrees?"
+    },
+    {
+      "calculation": "120 8 5 * /",
+      "difficulty": "intermediate",
+      "explanation": "The base area is 40 square centimeters. Divide the volume by the base area to get 3 centimeters.",
+      "id": "psat-box-fill",
+      "key": 2,
+      "options": [
+        "4",
+        "8",
+        "3",
+        "15"
+      ],
+      "skill": "math-geometry-and-trigonometry-area-and-volume",
+      "stem": "A rectangular tank has a base 8 centimeters by 5 centimeters. It contains 120 cubic centimeters of water. What is the water depth in centimeters?"
+    },
+    {
+      "calculation": "180 10 - 20 - 3 2 + /",
+      "difficulty": "advanced",
+      "explanation": "Same-side interior angles sum to 180 degrees. Combining terms gives 5x + 30 = 180, so x = 30.",
+      "id": "psat-parallel-angles",
+      "key": 1,
+      "options": [
+        "34",
+        "30",
+        "36",
+        "50"
+      ],
+      "skill": "math-geometry-and-trigonometry-lines-and-angles",
+      "stem": "A transversal crosses two parallel lines. An interior angle on one side of the transversal measures 3x + 10 degrees. The interior angle on the same side at the other line measures 2x + 20 degrees. What is x?"
+    },
+    {
+      "calculation": "9 15 /",
+      "difficulty": "intermediate",
+      "explanation": "Sine is the opposite side divided by the hypotenuse. Nine over fifteen simplifies to 3/5.",
+      "id": "psat-right-sine",
+      "key": 0,
+      "options": [
+        "3/5",
+        "3/4",
+        "4/5",
+        "5/3"
+      ],
+      "skill": "math-geometry-and-trigonometry-right-triangle-trigonometry",
+      "stem": "For the acute angle θ in a right triangle, the opposite leg has length 9 and the hypotenuse has length 15. What is sin θ?"
+    },
+    {
+      "calculation": "12 9 * 4 3 * - 6 2 * 2 / -",
+      "difficulty": "advanced",
+      "explanation": "The original area is 108. The removed areas are 12 and 6, leaving 90.",
+      "id": "psat-composite-area",
+      "key": 1,
+      "options": [
+        "84",
+        "90",
+        "96",
+        "102"
+      ],
+      "skill": "math-geometry-and-trigonometry-area-and-volume",
+      "stem": "A 12-by-9 rectangular sheet has a 4-by-3 rectangle removed from one corner and a separate right triangle with legs 6 and 2 removed from another. What is the remaining area?"
+    },
+    {
+      "difficulty": "introductory",
+      "explanation": "The wall left pooled water on the road, and the drains addressed that consequence.",
+      "id": "psat-river-wall",
+      "key": 1,
+      "options": [
+        "The wall allowed water to enter the houses.",
+        "The town added drainage to address a side effect of a flood barrier.",
+        "The drains replaced a wall that had collapsed.",
+        "The town closed the road to protect the basin."
+      ],
+      "passage": "river-wall",
+      "skill": "reading-and-writing-information-and-ideas-central-ideas",
+      "stem": "Which choice best states the main idea?"
+    },
+    {
+      "difficulty": "introductory",
+      "explanation": "The text connects the separate cord to the already bent tooth.",
+      "id": "psat-brass-keys",
+      "key": 1,
+      "options": [
+        "He knew it was his newest key.",
+        "He worried that the other keys would worsen the damage.",
+        "He wanted someone else to identify the roof key.",
+        "He preferred wearing every key on a cord."
+      ],
+      "passage": "brass-keys",
+      "skill": "reading-and-writing-information-and-ideas-textual-evidence",
+      "stem": "Why did Omar use a separate cord?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "She matches the clocks for people who need a shared reference, despite the public clock's drift.",
+      "id": "psat-community-clock",
+      "key": 0,
+      "options": [
+        "Giving people the same time reference in both places.",
+        "Running both clocks on official time.",
+        "Persuading neighbors to meet inside her shop.",
+        "Keeping the public clock from being repaired."
+      ],
+      "passage": "community-clock",
+      "skill": "reading-and-writing-information-and-ideas-inferences",
+      "stem": "What does the owner most likely value here?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "The matched torn edges and continuous thread provide specific evidence of a shared original object.",
+      "id": "psat-torn-pattern",
+      "key": 2,
+      "options": [
+        "The same person wove every piece in both boxes.",
+        "The cloth was torn before it was woven.",
+        "The fragments likely belonged to the same cloth.",
+        "No other weaver used this border pattern."
+      ],
+      "passage": "torn-pattern",
+      "skill": "reading-and-writing-information-and-ideas-inferences",
+      "stem": "Which conclusion is best supported?"
+    },
+    {
+      "difficulty": "introductory",
+      "explanation": "Air can pass along the reed because its inside has an open space.",
+      "id": "psat-hollow-reed",
+      "key": 1,
+      "options": [
+        "Flexible at the ends",
+        "Empty inside",
+        "Rough outside",
+        "Heavier than air"
+      ],
+      "passage": "hollow-reed",
+      "skill": "reading-and-writing-craft-and-structure-words-in-context",
+      "stem": "What does “hollow” mean here?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "The remark describes the maps' added purpose of identifying hazards.",
+      "id": "psat-mountain-maps",
+      "key": 1,
+      "options": [
+        "It dates the first map of the ridge.",
+        "It sums up how the maps' purpose changed.",
+        "It explains how loose rock forms.",
+        "It disputes the locations of shelters."
+      ],
+      "passage": "mountain-maps",
+      "skill": "reading-and-writing-craft-and-structure-text-structure",
+      "stem": "What is the role of the guide's remark?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "The ordinary sounds give readers a reference point for the narrator's sudden focus on the envelope.",
+      "id": "psat-quiet-letter",
+      "key": 0,
+      "options": [
+        "To establish a routine that makes the change in attention noticeable.",
+        "To prove the post office becomes silent after the letter arrives.",
+        "To explain how the narrator learned to sort mail.",
+        "To identify where the letter was hidden."
+      ],
+      "passage": "quiet-letter",
+      "skill": "reading-and-writing-craft-and-structure-text-purpose",
+      "stem": "Why does the story begin with the ordinary sounds?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "Only the first mentions shipment size, while the second emphasizes continued operation after a failure.",
+      "id": "psat-two-freezers",
+      "key": 3,
+      "options": [
+        "The first wanted redundancy, while the second needed a larger shipment.",
+        "Both wanted shipments to come earlier.",
+        "Both replaced systems that had failed.",
+        "The first planned for bulk storage, while the second planned for equipment failure."
+      ],
+      "passage": "two-freezers",
+      "skill": "reading-and-writing-craft-and-structure-cross-text-connections",
+      "stem": "How do the goals differ?"
+    },
+    {
+      "difficulty": "introductory",
+      "explanation": "Outdoor rehearsal contrasts with the usual indoor location.",
+      "id": "psat-street-parade",
+      "key": 0,
+      "options": [
+        "However,",
+        "Therefore,",
+        "For instance,",
+        "In the same way,"
+      ],
+      "passage": "street-parade",
+      "skill": "reading-and-writing-expression-of-ideas-transitions",
+      "stem": "Which transition at the start of the second sentence emphasizes the break from the routine?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "The first choice makes the comparison and retains the shared ink condition.",
+      "id": "psat-paper-notes",
+      "key": 0,
+      "options": [
+        "With the same ink, the mark remained readable through more rinses on indigo paper than on cedar paper.",
+        "The class tested ordinary ink on two kinds of paper.",
+        "Cedar paper was used in a test involving water.",
+        "Each paper was first marked and then rinsed."
+      ],
+      "passage": "paper-notes",
+      "skill": "reading-and-writing-expression-of-ideas-rhetorical-synthesis",
+      "stem": "Which sentence meets that goal?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "The correct choice reports the measured difference within the stated trial conditions.",
+      "id": "psat-soil-goal",
+      "key": 2,
+      "options": [
+        "Bark is the best mulch for conserving water anywhere.",
+        "Gravel makes every garden bed dry out immediately.",
+        "In this trial, soil under bark stayed moist two days longer than soil under gravel.",
+        "Bark conserves moisture because it always cools the soil more."
+      ],
+      "passage": "soil-goal",
+      "skill": "reading-and-writing-expression-of-ideas-rhetorical-synthesis",
+      "stem": "Which choice accomplishes that goal?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "The observation shows an increase after a predicted decrease.",
+      "id": "psat-bird-sequence",
+      "key": 3,
+      "options": [
+        "As predicted,",
+        "To achieve that result,",
+        "In preparation for the move,",
+        "Contrary to that prediction,"
+      ],
+      "passage": "bird-sequence",
+      "skill": "reading-and-writing-expression-of-ideas-transitions",
+      "stem": "Which phrase before the second sentence would emphasize that it contradicted the prediction?"
+    },
+    {
+      "difficulty": "introductory",
+      "explanation": "The subject is the singular noun “set,” so the present-tense verb must be “belongs.”",
+      "id": "psat-ferry-parts",
+      "key": 2,
+      "options": [
+        "belong",
+        "are belonging",
+        "belongs",
+        "have belonged"
+      ],
+      "passage": "ferry-parts",
+      "skill": "reading-and-writing-standard-english-conventions-subject-verb-agreement",
+      "stem": "Which verb choice completes the text in standard English?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "A semicolon joins the two independent clauses. A comma alone would make a comma splice.",
+      "id": "psat-carpet-edges",
+      "key": 2,
+      "options": [
+        ",",
+        "— because and",
+        ";",
+        "and,"
+      ],
+      "passage": "carpet-edges",
+      "skill": "reading-and-writing-standard-english-conventions-sentence-boundaries",
+      "stem": "Which choice completes the second sentence in standard English?"
+    },
+    {
+      "difficulty": "introductory",
+      "explanation": "The signs belong to two gardens. A plural noun ending in s takes an apostrophe after that s.",
+      "id": "psat-garden-locations",
+      "key": 3,
+      "options": [
+        "garden’s",
+        "gardens",
+        "garden",
+        "gardens’"
+      ],
+      "passage": "garden-locations",
+      "skill": "reading-and-writing-standard-english-conventions-apostrophes",
+      "stem": "Which choice completes the text in standard English?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "“Written in faded ink” immediately follows “a receipt,” and the archivist remains the person who found it.",
+      "id": "psat-old-receipt",
+      "key": 1,
+      "options": [
+        "Written in faded ink, the archivist found the receipt in a drawer.",
+        "In the drawer, the archivist found a receipt written in faded ink.",
+        "Looking into a drawer, a receipt written in faded ink was found.",
+        "The receipt found an archivist in the drawer, having been written in faded ink."
+      ],
+      "passage": "old-receipt",
+      "skill": "reading-and-writing-standard-english-conventions-modifier-placement",
+      "stem": "Which sentence meets that goal in standard English?"
+    },
+    {
+      "calculation": "6 2 / 5 *",
+      "difficulty": "introductory",
+      "explanation": "Six centimeters is three times the given scale segment. Three times five kilometers is fifteen kilometers.",
+      "id": "psat-01",
+      "key": 2,
+      "options": [
+        "10 km",
+        "12 km",
+        "15 km",
+        "30 km"
+      ],
+      "skill": "math-problem-solving-and-data-analysis-ratios-and-rates",
+      "stem": "A map uses 2 centimeters to represent 5 kilometers. What distance does 6 centimeters represent?",
+      "unit": "km"
+    },
+    {
+      "difficulty": "introductory",
+      "explanation": "Calibration is the process of adjusting or checking a measuring instrument against a standard for accuracy.",
+      "id": "psat-02",
+      "key": 0,
+      "options": [
+        "Adjusted for accuracy",
+        "Moved to storage",
+        "Weighed",
+        "Replaced"
+      ],
+      "skill": "reading-and-writing-craft-and-structure-words-in-context",
+      "stem": "In 'The technician calibrated the scale before the trial,' what does calibrated most nearly mean?"
+    },
+    {
+      "calculation": "53 4 - 7 /",
+      "difficulty": "intermediate",
+      "explanation": "After removing 4, there are 49 counters for the groups. Giving seven to each produces 7 groups.",
+      "id": "psat-seed-sharing-remainder",
+      "key": 3,
+      "options": [
+        "49",
+        "11",
+        "53",
+        "7"
+      ],
+      "provenance": "deterministicTemplate",
+      "skill": "math-algebra-linear-equations",
+      "stem": "A classroom has 53 counters. After putting aside 4 for a demonstration, the teacher gives 7 counters to each group with none left over. How many groups are there?"
+    },
+    {
+      "calculation": "15 7 2 * +",
+      "difficulty": "intermediate",
+      "explanation": "The nearest and farthest points lie across a diameter. Add twice the radius to 15 centimeters.",
+      "id": "psat-seed-cycle-offset",
+      "key": 1,
+      "options": [
+        "22",
+        "29",
+        "15",
+        "37"
+      ],
+      "provenance": "deterministicTemplate",
+      "skill": "math-geometry-and-trigonometry-circles",
+      "stem": "A point on the edge of a horizontal wheel is 15 centimeters from a straight wall when the point is closest to the wall. The wheel's radius is 7 centimeters and its center stays fixed. How far from the wall is the point at its farthest position, in centimeters?"
+    }
+  ],
+  "version": 1
+}

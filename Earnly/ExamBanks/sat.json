@@ -1,0 +1,656 @@
+{
+  "exhibits": {},
+  "passages": {
+    "archive-route": "The archive usually requires appointments so staff can retrieve materials from a warehouse. Visitors can view digital scans of frequently requested blueprints on the website without an appointment.",
+    "copper-note": "Workshop notes: Bare copper plates dulled outdoors. Plates with wax stayed shiny over a month. Wax was the only intended difference. This was a single trial. The writer wants to describe the result without overstating the evidence.",
+    "eclipse-model": "A model platform turned freely but tilted under a camera. A version with a ring of ball bearings stayed level and still turned freely. When the bearings were removed from that version, the tilt returned.",
+    "glass-picture": "The family portrait had left a dark patch on the wall. Other pictures in the same room left lighter patches. Aya turned the portrait over and saw a dark backing sheet, worn smooth at the corners where it touched the wall.",
+    "map-ledger": "Handwritten notes in a ledger describe repairs to several gates. The ledger, together with the old survey maps, ___ in the town archive's climate-controlled room today.",
+    "market-schedules": "Vendors receive a map of the stalls when they arrive, and the market manager revises that map if the layout changes.",
+    "mesh-gallery": "At first an installation used fabric across the gallery entrance, blocking the visitor's view. The artist substituted widely spaced wire mesh. The new screen was porous enough to leave much of the room visible.",
+    "note-in-paint": "Mina was repainting an old desk. Between coats, she cut out paper to fit precisely over a penciled inscription on the underside. She coated the rest of the underside and slid the paper out after the paint dried.",
+    "orchard-plan": "Orchard crews once planted both slopes in a single afternoon. A new crew planted the upper slope and waited before planting the lower one. The lead grower said that if the first trees leaned after a storm, the crew would revise its staking method.",
+    "park-benches": "The metal arms on several park benches cooled quickly after sunset, but the seats stayed warm. A volunteer suggested repainting the backs. A maintenance worker proposed checking what was beneath each warm seat before making cosmetic changes.",
+    "press-plates": "A studio uses relief printing to demonstrate image reversal. The sample plate shows a letter R facing left ___ the print reveals why the plate had to be carved as a mirror image.",
+    "public-stairs": "Notes: A station opened a ramp in 2018 and a second entrance in 2021. Both improved access. The entrance shortened the walk from the bus stop. A student wants to identify the project that reduced that walking distance.",
+    "rainfall-method": "A team first estimated rainfall from water collected below a downspout. A crack in the gutter allowed an unknown amount of water to escape. The team placed an open gauge away from buildings.",
+    "train-windows": "A narrator remembers being able to name every bridge from a commuter train. Twenty years later, he rides the route again. He recognizes one bridge only after seeing its reflection in the river.",
+    "tuning-fork": "Text 1: A maker tests metal bowls in a silent room where the decay of a tone can be heard. Text 2: A performer tests the bowls over recorded street sounds because a tone inaudible there is of little use in her outdoor concerts.",
+    "tunnel-contractor": "After an inspection, a contractor prepared a new plan to deal with rising water in an unfinished tunnel. A writer wants to place a modifier next to the person responding to the problem."
+  },
+  "questions": [
+    {
+      "calculation": "45 9 - 4 /",
+      "difficulty": "advanced",
+      "explanation": "The booth can hold 36 additional pieces. Nine stands contribute 36, and each further stand would exceed the limit.",
+      "id": "sat-constraint-endpoint",
+      "key": 2,
+      "options": [
+        "8",
+        "10",
+        "9",
+        "11"
+      ],
+      "skill": "math-algebra-linear-inequalities",
+      "stem": "A craft fair booth can hold at most 45 pieces. There are already 9 ceramic bowls. For each of x display stands, exactly 4 more pieces are added. What is the maximum integer value of x?"
+    },
+    {
+      "calculation": "11 4 + 3 / 1 -",
+      "difficulty": "intermediate",
+      "explanation": "Adding 4 and dividing by 3 gives x < 5. Because the inequality is strict, the greatest integer solution is 4.",
+      "id": "sat-boundary-missing",
+      "key": 3,
+      "options": [
+        "5",
+        "6",
+        "7",
+        "4"
+      ],
+      "skill": "math-algebra-linear-inequalities",
+      "stem": "For the inequality 3x − 4 < 11, what is the greatest integer solution?"
+    },
+    {
+      "calculation": "56 26 - 7 4 - /",
+      "difficulty": "intermediate",
+      "explanation": "The difference in shipping is 30 dollars. A difference of 3 dollars per part offsets it after 10 parts.",
+      "id": "sat-equal-cost",
+      "key": 0,
+      "options": [
+        "10",
+        "8",
+        "12",
+        "15"
+      ],
+      "skill": "math-algebra-linear-equations",
+      "stem": "A workshop compares two suppliers. One charges 26 dollars to ship plus 7 dollars per part. The other charges 56 dollars to ship plus 4 dollars per part. For how many parts do the prices match?"
+    },
+    {
+      "calculation": "16 4 /",
+      "difficulty": "introductory",
+      "explanation": "At the x-axis, y is zero. Solving 4x = 16 gives x = 4.",
+      "id": "sat-horizontal-crossing",
+      "key": 1,
+      "options": [
+        "−4",
+        "4",
+        "12",
+        "16"
+      ],
+      "skill": "math-algebra-linear-functions",
+      "stem": "The line y = 4x − 16 crosses the x-axis at what value of x?"
+    },
+    {
+      "calculation": "-1 2 8 - 3 -1 - / /",
+      "difficulty": "advanced",
+      "explanation": "The given slope is (2 − 8)/(3 − (−1)) = −3/2. A perpendicular line has slope equal to its negative reciprocal, 2/3.",
+      "id": "sat-perpendicular-m",
+      "key": 3,
+      "options": [
+        "−2/3",
+        "3/2",
+        "−3/2",
+        "2/3"
+      ],
+      "skill": "math-algebra-linear-functions",
+      "stem": "A line with slope m is perpendicular to the line through (−1, 8) and (3, 2). What is m?"
+    },
+    {
+      "calculation": "11 2 *",
+      "difficulty": "advanced",
+      "explanation": "The two left sides are proportional. The lines coincide only if the second constant is also double the first, which gives 22.",
+      "id": "sat-dependent-system",
+      "key": 0,
+      "options": [
+        "22",
+        "11",
+        "17",
+        "33"
+      ],
+      "skill": "math-algebra-systems-of-equations",
+      "stem": "The system 3x − 2y = 11 and 6x − 4y = k has no solution for every integer k except one. What is that exceptional value?"
+    },
+    {
+      "calculation": "10 2 / 10 2 / *",
+      "difficulty": "advanced",
+      "explanation": "Completing the square gives (x − 5)² + c − 25 = 0. The squared term must equal zero for exactly one real solution, so c = 25.",
+      "id": "sat-discriminant-touch",
+      "key": 1,
+      "options": [
+        "5",
+        "25",
+        "10",
+        "100"
+      ],
+      "skill": "math-advanced-math-nonlinear-equations",
+      "stem": "For what value of c does x² − 10x + c = 0 have exactly one real solution?"
+    },
+    {
+      "calculation": "4 4 * 1 - 2 * 3 +",
+      "difficulty": "intermediate",
+      "explanation": "First compute f(4) = 15. Then g(15) = 30 + 3 = 33.",
+      "id": "sat-composition",
+      "key": 2,
+      "options": [
+        "29",
+        "31",
+        "33",
+        "120"
+      ],
+      "skill": "math-advanced-math-nonlinear-functions",
+      "stem": "For f(x) = x² − 1 and g(x) = 2x + 3, what is g(f(4))?"
+    },
+    {
+      "calculation": "-5",
+      "difficulty": "advanced",
+      "explanation": "The denominator is zero at −5. Cancelling the common factor elsewhere does not define the original expression at −5.",
+      "id": "sat-rational-restriction",
+      "key": 1,
+      "options": [
+        "0",
+        "−5",
+        "5",
+        "25"
+      ],
+      "skill": "math-advanced-math-nonlinear-equations",
+      "stem": "Exactly one real number cannot be used as an input for r(x) = (x² − 25)/(x + 5). What is that number?"
+    },
+    {
+      "calculation": "3 3 * 3 * 4 3 * - 8 +",
+      "difficulty": "intermediate",
+      "explanation": "By the remainder theorem, use x = 3. The result is 27 − 12 + 8 = 23.",
+      "id": "sat-remainder",
+      "key": 2,
+      "options": [
+        "11",
+        "17",
+        "23",
+        "35"
+      ],
+      "skill": "math-advanced-math-equivalent-expressions",
+      "stem": "What is the remainder when p(x) = x³ − 4x + 8 is divided by x − 3?"
+    },
+    {
+      "calculation": "4/3 4/3 *",
+      "difficulty": "introductory",
+      "explanation": "The negative exponent takes the reciprocal, then the exponent 2 squares it. The result is (4/3)².",
+      "id": "sat-negative-exponent",
+      "key": 0,
+      "options": [
+        "16/9",
+        "9/16",
+        "8/3",
+        "−9/16"
+      ],
+      "skill": "math-advanced-math-equivalent-expressions",
+      "stem": "What is the value of (3/4)⁻²?"
+    },
+    {
+      "calculation": "0 8 + 2 /",
+      "difficulty": "intermediate",
+      "explanation": "The parabola opens downward and has roots at 0 and 8. Its vertex is halfway between them at x = 4.",
+      "id": "sat-time-vertex",
+      "key": 2,
+      "options": [
+        "2",
+        "6",
+        "4",
+        "8"
+      ],
+      "skill": "math-advanced-math-nonlinear-functions",
+      "stem": "An arch is modeled by y = −2x² + 16x for 0 ≤ x ≤ 8. At what x-coordinate is the arch highest?"
+    },
+    {
+      "calculation": "576 6/5 /",
+      "difficulty": "intermediate",
+      "explanation": "This year's count is 1.2 times last year's count. Dividing 576 by 1.2 gives 480.",
+      "id": "sat-reverse-percent",
+      "key": 2,
+      "options": [
+        "460",
+        "500",
+        "480",
+        "680"
+      ],
+      "skill": "math-problem-solving-and-data-analysis-percentages",
+      "stem": "A publication received 576 submissions this year after a 20 percent increase over last year. How many submissions did it receive last year?"
+    },
+    {
+      "calculation": "3/4 2 60 * *",
+      "difficulty": "intermediate",
+      "explanation": "Two minutes is 120 seconds. Three quarters of 120 is 90 liters.",
+      "id": "sat-growth-units",
+      "key": 2,
+      "options": [
+        "45",
+        "75",
+        "90",
+        "120"
+      ],
+      "skill": "math-problem-solving-and-data-analysis-ratios-and-rates",
+      "stem": "Water flows at 0.75 liters per second. How many liters flow in two minutes at that constant rate?"
+    },
+    {
+      "calculation": "13 48 +",
+      "difficulty": "introductory",
+      "explanation": "The range is the largest value minus the smallest. Thus the largest is 13 + 48 = 61.",
+      "id": "sat-trimming-range",
+      "key": 3,
+      "options": [
+        "35",
+        "48",
+        "71",
+        "61"
+      ],
+      "skill": "math-problem-solving-and-data-analysis-statistics",
+      "stem": "The smallest value in a data set is 13 and its range is 48. What is the largest value?"
+    },
+    {
+      "calculation": "18 72 * 12 87 * + 30 /",
+      "difficulty": "advanced",
+      "explanation": "Weight the two means by the group sizes. The total is 18 × 72 + 12 × 87 = 2340, and 2340/30 = 78.",
+      "id": "sat-weighted-score",
+      "key": 0,
+      "options": [
+        "78",
+        "75",
+        "79",
+        "81"
+      ],
+      "skill": "math-problem-solving-and-data-analysis-statistics",
+      "stem": "Group A has 18 scores with mean 72 and Group B has 12 scores with mean 87. What is the mean of all 30 scores?"
+    },
+    {
+      "calculation": "3/7 4/6 *",
+      "difficulty": "advanced",
+      "explanation": "The first event has probability 3/7. If it happens, four of the six remaining tokens are bronze. The product is 2/7.",
+      "id": "sat-prob-without-replacement",
+      "key": 1,
+      "options": [
+        "1/7",
+        "2/7",
+        "12/49",
+        "4/7"
+      ],
+      "skill": "math-problem-solving-and-data-analysis-conditional-probability",
+      "stem": "There are 4 bronze and 3 silver tokens. Two are drawn at random without replacement. What is the probability that the first is silver and the second is bronze?"
+    },
+    {
+      "calculation": "48 4 +",
+      "difficulty": "intermediate",
+      "explanation": "A margin in percentage points is added directly to the estimate. The upper endpoint is 48 + 4 = 52.",
+      "id": "sat-margin-endpoint",
+      "key": 2,
+      "options": [
+        "44",
+        "49",
+        "52",
+        "56"
+      ],
+      "skill": "math-problem-solving-and-data-analysis-inference-from-samples",
+      "stem": "A survey estimates that 48 percent of residents favor a proposal, with a margin of error of 4 percentage points. What is the upper endpoint of the interval, as a whole number without the percent sign?"
+    },
+    {
+      "calculation": "1/2 1/2 * 1/2 *",
+      "difficulty": "advanced",
+      "explanation": "Sphere volume is proportional to the cube of the radius. The volume is multiplied by (1/2)³.",
+      "id": "sat-sphere-scale",
+      "key": 2,
+      "options": [
+        "1/2",
+        "1/4",
+        "1/8",
+        "1/16"
+      ],
+      "skill": "math-geometry-and-trigonometry-area-and-volume",
+      "stem": "A sphere's radius is halved. What fraction of the original volume is the new volume?"
+    },
+    {
+      "calculation": "81 36 / sqrt 10 *",
+      "difficulty": "intermediate",
+      "explanation": "The area ratio is 81/36 = 9/4. The length ratio is its positive square root, 3/2. Multiply 10 by 3/2.",
+      "id": "sat-rect-diagonal-scale",
+      "key": 2,
+      "options": [
+        "12",
+        "18",
+        "15",
+        "20"
+      ],
+      "skill": "math-geometry-and-trigonometry-similar-triangles",
+      "stem": "Two similar rectangles have areas 36 and 81 square centimeters. If the smaller rectangle has diagonal 10 centimeters, what is the larger diagonal in centimeters?"
+    },
+    {
+      "calculation": "18 72 / 360 *",
+      "difficulty": "intermediate",
+      "explanation": "The arc is one quarter of the circumference, so its angle is one quarter of 360 degrees.",
+      "id": "sat-arc-angle",
+      "key": 2,
+      "options": [
+        "36",
+        "54",
+        "90",
+        "180"
+      ],
+      "skill": "math-geometry-and-trigonometry-circles",
+      "stem": "An arc has length 18 meters on a circle of circumference 72 meters. What is the central angle in degrees for that arc?"
+    },
+    {
+      "calculation": "44 61 +",
+      "difficulty": "introductory",
+      "explanation": "The third interior angle is 75 degrees. Its adjacent exterior angle is 180 − 75 = 105 degrees.",
+      "id": "sat-angle-supplement",
+      "key": 3,
+      "options": [
+        "75",
+        "119",
+        "136",
+        "105"
+      ],
+      "skill": "math-geometry-and-trigonometry-lines-and-angles",
+      "stem": "A triangle has interior angles of 44 and 61 degrees at two vertices. At the third vertex, one side is extended. What is the measure in degrees of the adjacent exterior angle?"
+    },
+    {
+      "calculation": "-2 7 +",
+      "difficulty": "advanced",
+      "explanation": "The center is (5, −2) and the radius is 7. Its top point is seven units above the center at y = 5.",
+      "id": "sat-circle-center-distance",
+      "key": 0,
+      "options": [
+        "5",
+        "−9",
+        "2",
+        "9"
+      ],
+      "skill": "math-geometry-and-trigonometry-circles",
+      "stem": "The circle (x − 5)² + (y + 2)² = 49 is tangent to a horizontal line above its center. What is the y-coordinate of that line?"
+    },
+    {
+      "calculation": "12 13 /",
+      "difficulty": "advanced",
+      "explanation": "The leg adjacent to A is opposite B. Therefore sin B equals that leg divided by the hypotenuse, or 12/13.",
+      "id": "sat-complement-ratio",
+      "key": 2,
+      "options": [
+        "5/13",
+        "5/12",
+        "12/13",
+        "13/12"
+      ],
+      "skill": "math-geometry-and-trigonometry-right-triangle-trigonometry",
+      "stem": "In a right triangle, acute angles A and B are complementary. If sin A = 5/13 and the leg adjacent to A is 12 units long while the hypotenuse is 13 units long, what is sin B?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "The unexpected temperature difference prompted an investigation before a fix was chosen.",
+      "id": "sat-park-benches",
+      "key": 1,
+      "options": [
+        "Changing the paint successfully lowered the seats' temperature.",
+        "Uneven cooling led to a proposal to investigate how the benches were built.",
+        "The metal arms kept the benches warm after sunset.",
+        "The park replaced the benches because they cooled too quickly."
+      ],
+      "passage": "park-benches",
+      "skill": "reading-and-writing-information-and-ideas-central-ideas",
+      "stem": "Which choice best states the passage's main point?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "The contact and wear provide a direct clue about the one dark mark. The passage supplies no installation dates.",
+      "id": "sat-glass-picture",
+      "key": 0,
+      "options": [
+        "The backing may have transferred material to the wall.",
+        "The portrait was hung after all the other pictures.",
+        "The portrait blocked all light from entering the room.",
+        "Every other picture shared the same dark backing."
+      ],
+      "passage": "glass-picture",
+      "skill": "reading-and-writing-information-and-ideas-inferences",
+      "stem": "What hypothesis does the unusual patch most directly suggest?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "Removing the bearings changes the feature in question while using the same revised platform, and the tilt returns.",
+      "id": "sat-eclipse-model",
+      "key": 0,
+      "options": [
+        "Tilt returned after the bearings were removed from the revised model.",
+        "The first platform rotated freely without a camera.",
+        "Both models represented the same observatory.",
+        "Club members placed a camera on both models."
+      ],
+      "passage": "eclipse-model",
+      "skill": "reading-and-writing-information-and-ideas-textual-evidence",
+      "stem": "Which result most strongly supports the claim that the bearings prevented tilt?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "The precisely fitted paper kept the final coat off the writing while the surrounding surface was repainted.",
+      "id": "sat-note-in-paint",
+      "key": 0,
+      "options": [
+        "She wanted to preserve the inscription while finishing the rest of the desk.",
+        "She believed the inscription would keep all the paint from drying.",
+        "She was using the paper to copy the inscription.",
+        "She ran out of paint before reaching the inscription."
+      ],
+      "passage": "note-in-paint",
+      "skill": "reading-and-writing-information-and-ideas-inferences",
+      "stem": "What does Mina's action imply?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "Widely spaced wires create openings through which the visitor can see.",
+      "id": "sat-mesh-gallery",
+      "key": 0,
+      "options": [
+        "Full of openings",
+        "Excessively fragile",
+        "Highly reflective",
+        "Rough to the touch"
+      ],
+      "passage": "mesh-gallery",
+      "skill": "reading-and-writing-craft-and-structure-words-in-context",
+      "stem": "What does “porous” most nearly mean here?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "The pause gives the crew a chance to learn from the first planting and adjust the second.",
+      "id": "sat-orchard-plan",
+      "key": 2,
+      "options": [
+        "It establishes that the new technique already worked in many orchards.",
+        "It contrasts two species of tree.",
+        "It explains why the crew departed from the old schedule.",
+        "It identifies which slope was most damaged in a past storm."
+      ],
+      "passage": "orchard-plan",
+      "skill": "reading-and-writing-craft-and-structure-text-structure",
+      "stem": "What is the function of the grower's explanation?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "Silence removes interference, while street noise intentionally represents the performer's setting.",
+      "id": "sat-tuning-fork",
+      "key": 0,
+      "options": [
+        "One isolates the tone, while the other tests it under a condition relevant to its use.",
+        "One judges the bowls visually, while the other judges only pitch.",
+        "One says sound never fades, while the other says it fades instantly.",
+        "One uses many materials, while the other tests no physical objects."
+      ],
+      "passage": "tuning-fork",
+      "skill": "reading-and-writing-craft-and-structure-cross-text-connections",
+      "stem": "What is the main difference in the approaches?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "Easy past recognition contrasts with the effort required to recognize a bridge later.",
+      "id": "sat-train-windows",
+      "key": 3,
+      "options": [
+        "It establishes that the river has changed direction.",
+        "It shows all the bridges were replaced.",
+        "It explains why he became a train driver.",
+        "It shows how differently he experiences the same route now."
+      ],
+      "passage": "train-windows",
+      "skill": "reading-and-writing-craft-and-structure-text-purpose",
+      "stem": "Why mention the earlier ability to name the bridges?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "Only the second entrance is identified as shortening the bus-stop route.",
+      "id": "sat-public-stairs",
+      "key": 0,
+      "options": [
+        "The second entrance, added in 2021, shortened the route from the bus stop.",
+        "The station opened a ramp in 2018 to improve access.",
+        "The station began both projects only after adding a bus stop.",
+        "The new entrance and the ramp had the same effect on distance."
+      ],
+      "passage": "public-stairs",
+      "skill": "reading-and-writing-expression-of-ideas-rhetorical-synthesis",
+      "stem": "Which sentence best accomplishes the goal?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "The gauge bypasses the cracked gutter and its unknown losses.",
+      "id": "sat-rainfall-method",
+      "key": 1,
+      "options": [
+        "In support of the first estimate,",
+        "To avoid that uncertainty,",
+        "Even before the crack appeared,",
+        "Under the same leaky conditions,"
+      ],
+      "passage": "rainfall-method",
+      "skill": "reading-and-writing-expression-of-ideas-transitions",
+      "stem": "Which phrase at the start of the last sentence best introduces a response to the measurement problem?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "The sentence states the tested material, the contrast, and the limits of the observation.",
+      "id": "sat-copper-note",
+      "key": 3,
+      "options": [
+        "Wax prevents environmental damage to every metal indefinitely.",
+        "A single trial established how copper behaves in all outdoor locations.",
+        "Copper dulled regardless of whether the workshop applied wax.",
+        "In one month-long trial, the waxed copper stayed shiny while bare copper dulled."
+      ],
+      "passage": "copper-note",
+      "skill": "reading-and-writing-expression-of-ideas-rhetorical-synthesis",
+      "stem": "Which sentence meets that objective?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "The second sentence describes a limited case that operates differently from the ordinary procedure.",
+      "id": "sat-archive-route",
+      "key": 0,
+      "options": [
+        "For these blueprints, however,",
+        "As a necessary result,",
+        "During each appointment,",
+        "To postpone every request,"
+      ],
+      "passage": "archive-route",
+      "skill": "reading-and-writing-expression-of-ideas-transitions",
+      "stem": "Which phrase would most clearly introduce the scans as an exception?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "The subject is the singular “ledger.” The phrase beginning “together with” does not change its number.",
+      "id": "sat-map-ledger",
+      "key": 3,
+      "options": [
+        "are stored",
+        "were stored",
+        "have been stored",
+        "is stored"
+      ],
+      "passage": "map-ledger",
+      "skill": "reading-and-writing-standard-english-conventions-subject-verb-agreement",
+      "stem": "Which choice completes the passage in standard English?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "A comma with “and” correctly joins the two independent clauses.",
+      "id": "sat-press-plates",
+      "key": 0,
+      "options": [
+        ", and",
+        ",",
+        " and,",
+        "; and because"
+      ],
+      "passage": "press-plates",
+      "skill": "reading-and-writing-standard-english-conventions-sentence-boundaries",
+      "stem": "Which choice completes the sentence in standard English?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "Only the first choice follows the opening modifier with the contractor, who did the preparing.",
+      "id": "sat-tunnel-contractor",
+      "key": 3,
+      "options": [
+        "Preparing a response to rising water, the revised plan was drafted.",
+        "Preparing a response to rising water, the tunnel required a new plan.",
+        "Preparing a response to rising water, the equipment purchase was delayed.",
+        "Preparing a response to rising water, the contractor drafted a revised plan."
+      ],
+      "passage": "tunnel-contractor",
+      "skill": "reading-and-writing-standard-english-conventions-modifier-placement",
+      "stem": "Which sentence accomplishes that goal?"
+    },
+    {
+      "difficulty": "introductory",
+      "explanation": "The correct revision explicitly names the stall map and preserves the condition about a changed layout.",
+      "id": "sat-market-schedules",
+      "key": 2,
+      "options": [
+        "They update it if it changes.",
+        "The manager updates the vendors when they arrive.",
+        "The manager updates the stall map if the layout changes.",
+        "The manager immediately replaces the stalls after assigning numbers."
+      ],
+      "passage": "market-schedules",
+      "skill": "reading-and-writing-standard-english-conventions-pronoun-clarity",
+      "stem": "Which revision clearly names the item the manager updates and preserves the condition for updating it?"
+    },
+    {
+      "calculation": "720 30 / 720 45 / -",
+      "difficulty": "intermediate",
+      "explanation": "The slower cart travels for 24 seconds and the faster cart for 16. They finish together, so the slower cart starts 8 seconds earlier.",
+      "id": "sat-seed-sound-delay",
+      "key": 2,
+      "options": [
+        "16",
+        "24",
+        "8",
+        "40"
+      ],
+      "provenance": "deterministicTemplate",
+      "skill": "math-algebra-linear-equations",
+      "stem": "Two test carts travel the same 720-meter route. One travels at 30 meters per second and the other at 45 meters per second. Both arrive together. How many seconds earlier did the slower cart start?"
+    },
+    {
+      "calculation": "24 12 * 8 8 * + 32 / 12 8 + 2 / -",
+      "difficulty": "intermediate",
+      "explanation": "The correctly weighted mean is 11. Averaging only the two distinct readings gives 10, which is 1 lower.",
+      "id": "sat-seed-group-bias",
+      "key": 2,
+      "options": [
+        "4",
+        "2",
+        "1",
+        "5"
+      ],
+      "provenance": "deterministicTemplate",
+      "skill": "math-problem-solving-and-data-analysis-statistics",
+      "stem": "An instrument records 24 readings of 12 and 8 readings of 8. An analyst averages the two distinct readings instead of all observations. By how much is the analyst's mean below the correct mean?"
+    }
+  ],
+  "version": 1
+}

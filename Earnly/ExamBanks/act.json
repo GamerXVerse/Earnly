@@ -1,0 +1,1148 @@
+{
+  "exhibits": {
+    "insulation-readings": {
+      "columns": [
+        "Wrapping",
+        "Temperature (°C)"
+      ],
+      "format": "barChart",
+      "rows": [
+        [
+          "None",
+          "42"
+        ],
+        [
+          "Cotton",
+          "49"
+        ],
+        [
+          "Foam",
+          "54"
+        ],
+        [
+          "Paper",
+          "46"
+        ]
+      ],
+      "title": "Water temperature after 15 minutes"
+    },
+    "pendulum-table": {
+      "columns": [
+        "Length (cm)",
+        "Time (s)"
+      ],
+      "format": "table",
+      "rows": [
+        [
+          "16",
+          "8"
+        ],
+        [
+          "36",
+          "12"
+        ],
+        [
+          "64",
+          "16"
+        ]
+      ],
+      "title": "Ten-swing trial averages"
+    },
+    "runoff": {
+      "columns": [
+        "Elapsed time (min)",
+        "Bare tray (mL)",
+        "Covered tray (mL)"
+      ],
+      "format": "table",
+      "rows": [
+        [
+          "1",
+          "45",
+          "17"
+        ],
+        [
+          "5",
+          "63",
+          "53"
+        ],
+        [
+          "10",
+          "64",
+          "64"
+        ],
+        [
+          "15",
+          "64",
+          "64"
+        ]
+      ],
+      "title": "Cumulative runoff"
+    }
+  },
+  "passages": {
+    "cart-predictions": "Two models predict the travel distance of a spring cart for 1, 2, and 3 equal turns of its winding knob. Model C predicts distances of 10, 20, and 30 cm. Model D predicts 10, 30, and 60 cm. Three trials at two turns gave 19, 20, and 21 cm. No tests were run at one or three turns.",
+    "clock-tower": "A local historian argues that the town bell was intended primarily as a fire signal. She points to instructions on how to ring it during emergencies. An archivist replies with a record of a paid employee winding the tower clock and ringing the same bell at noon every day for several decades.",
+    "coal-tram": "A museum sign describes an old coal tram for first-time visitors. [1] The tram transported a load of coal that weighed two tons in weight. [2] It moved slowly along a steep hillside. [3] A cable lowered the tram while a brake kept its speed steady.",
+    "courtyard-views": "Text 1: A planner argues that a school courtyard needs a broad unplanted center so classes can meet there together. The design nonetheless places shade trees near seating at the edge. Text 2: A groundskeeper proposes trees throughout the courtyard because crossing students avoid the unshaded center on hot days. She also wants a small paved zone for outdoor meetings.",
+    "echo-room": "Sound designer Kez measured echoes in two rooms of the same size. She listened for sounds that lingered in a tiled chamber, then walked into a chamber lined with fiber. The tiled room reverberated after each clap, filling pauses between sounds. In the lined room claps seemed to stop almost immediately.",
+    "festival-captions": "The first draft of the festival map labeled stages with numbers. [1] Some visitors could find the right number but could not tell which way to turn at crowded corners. [2] The next draft put an arrow and the name of a nearby storefront beside each turn. [3] Volunteers handed out the maps at the main entrance.",
+    "insulation": "Students wrapped identical containers holding equal volumes of water at 60°C. The room stayed at 21°C. In this model experiment only the wrapping material changed. Every temperature in the table was measured 15 minutes after wrapping.",
+    "night-kiln": "At the ceramics studio, a kiln cools through the night. [1] The instructors let the kiln cool before opening its lid because abrupt temperature changes can crack pottery. [2] Early on Tuesday, having carried a stack of trays from the storeroom, the worktables were cleared by Sima. [3] She set out samples including bowls, tiles, and cups.",
+    "paper-lantern": "A neighborhood museum needed a way to display a delicate paper lantern. [1] Conservators built a broad cradle that touched the lantern at several reinforced seams. [2] At first they tried suspending it by its handle, but the upper rim began to bend. [3] The cradle spread the load and kept the rim straight. [4] The lantern was then exhibited for three months.",
+    "pendulum": "A class recorded the time for ten complete swings of a model pendulum at three lengths. The bob mass, release angle, and timer were held constant. Times shown are the mean of five trials per length.",
+    "ramp-restoration": "The volunteers repaired a wheelchair ramp at the riverside pavilion. [1] Each of the boards were inspected for rot. [2] After replacing the damaged boards, the volunteers sanded the surface. [3] By Friday the ramp’s edges were smooth, the handrail still needed a final coat. [4] The crew returned Saturday to finish the work.",
+    "reflector-test": "Two students tested whether two reflective materials return different amounts of light. Both sheets were the same size and were tilted at the same angle. A light meter faced each sheet. The lamp was closer to sheet R than to sheet S.",
+    "runoff-models": "A demonstration poured equal amounts of water onto identical trays of soil. A mesh covered one tray. Model A predicts that the mesh mainly delays runoff, so after enough time both trays should yield about the same total. Model B predicts that the mesh reduces the final runoff total. Collection continued until no more water drained from either tray.",
+    "seed-letter": "A student organization drafted an invitation for a school seed exchange. It told families to bring labeled packets of seeds to the school gym by 10 a.m. Volunteers would help families trade packets. The writer wanted the directions to sound warm and remain specific.",
+    "tide-road": "A municipal report describes a low road to a fishing pier. The road was built with a single shoulder on the landward side. During stronger tides, water entered through a gap near the parking lot and spread along that shoulder before reaching the center of the road. Residents proposed raising the entire road, but the engineers first suggested closing the gap and measuring water depth during two more spring tides.",
+    "unmailed-letter": "Ben placed his letter in the outgoing slot, took two steps toward the street, and turned back. The attendant had not yet collected the mail. He slid his hand through the flap and retrieved the letter. At a table across the hall he added a single sentence: ‘Show me how to sharpen the blade when you come.’ The earlier paragraphs described nothing but the price of a replacement plane.",
+    "wheel-surface": "A student wanted to test whether surface type affects how far a model car rolls. A ramp of fixed height sent the same car onto a flat track covered with felt, wood, or rubber. The student released the car from rest at a marked line and measured from the foot of the ramp to where it stopped.",
+    "woven-bench": "From the doorway, Delia could see a pale strand running through the cane seat of her brother's chair. She had taught him to weave using split reed soaked in rainwater. He had insisted on replacing one wet strand with a dry one. She expected it to snap. Instead, it had taken a gentle curve at each crossing and was still holding after years of use. When he asked whether she could match the rest of the chair exactly, Delia set aside the new reed she had brought and went looking for one dry strand."
+  },
+  "questions": [
+    {
+      "calculation": "-18 27 -",
+      "difficulty": "introductory",
+      "explanation": "The original position is −18. Descending another 27 gives −18 − 27 = −45.",
+      "id": "act-signed-change",
+      "key": 2,
+      "options": [
+        "−9",
+        "9",
+        "−45",
+        "45"
+      ],
+      "skill": "mathematics-number-and-quantity-signed-numbers",
+      "stem": "A submarine descends 27 meters from a depth of 18 meters below sea level. Using sea level as 0, what is its final position in meters?"
+    },
+    {
+      "calculation": "9 3 / 100 *",
+      "difficulty": "introductory",
+      "explanation": "The coefficients have ratio 3 and the powers of ten have ratio 100. Their product is 300.",
+      "id": "act-scientific-place",
+      "key": 3,
+      "options": [
+        "3",
+        "30",
+        "3000",
+        "300"
+      ],
+      "skill": "mathematics-number-and-quantity-scientific-notation",
+      "stem": "How many times as large as 3 × 10⁴ is 9 × 10⁶?"
+    },
+    {
+      "calculation": "144 sqrt 25 sqrt - 9 sqrt +",
+      "difficulty": "intermediate",
+      "explanation": "The three principal square roots are 12, 5, and 3. Combining them gives 10.",
+      "id": "act-radical-length",
+      "key": 3,
+      "options": [
+        "4",
+        "8",
+        "14",
+        "10"
+      ],
+      "skill": "mathematics-number-and-quantity-radicals",
+      "stem": "What is the value of √144 − √25 + √9?"
+    },
+    {
+      "calculation": "7/4 3/5 *",
+      "difficulty": "intermediate",
+      "explanation": "Multiplying both sides by 3/5 gives 7/4 × 3/5 = 21/20.",
+      "id": "act-rational-mix",
+      "key": 1,
+      "options": [
+        "5/12",
+        "21/20",
+        "20/21",
+        "35/12"
+      ],
+      "skill": "mathematics-number-and-quantity-fraction-operations",
+      "stem": "What number divided by 3/5 equals 7/4?"
+    },
+    {
+      "calculation": "7 5 + 2 / 7 5 - 2 / +",
+      "difficulty": "advanced",
+      "explanation": "The two cases are 2x − 7 = 5 and 2x − 7 = −5. They give x = 6 and x = 1, whose sum is 7.",
+      "id": "act-absolute-branches",
+      "key": 2,
+      "options": [
+        "1",
+        "6",
+        "7",
+        "12"
+      ],
+      "skill": "mathematics-algebra-absolute-value-equations",
+      "stem": "What is the sum of the real solutions of |2x − 7| = 5?"
+    },
+    {
+      "calculation": "18 4 1 - / 4 *",
+      "difficulty": "intermediate",
+      "explanation": "Writing the smaller number as s gives 4s − s = 18. Then s = 6 and the larger number is 24.",
+      "id": "act-proportion-with-difference",
+      "key": 3,
+      "options": [
+        "6",
+        "18",
+        "72",
+        "24"
+      ],
+      "skill": "mathematics-algebra-linear-equations",
+      "stem": "Two numbers have a difference of 18. The larger number is 4 times the smaller. What is the larger number?"
+    },
+    {
+      "calculation": "1/2 4 *",
+      "difficulty": "intermediate",
+      "explanation": "Factoring gives (2x − 1)(x − 4). The roots are 1/2 and 4, and their product is 2.",
+      "id": "act-roots-product",
+      "key": 3,
+      "options": [
+        "−2",
+        "4",
+        "9/2",
+        "2"
+      ],
+      "skill": "mathematics-algebra-quadratic-equations",
+      "stem": "What is the product of the solutions to 2x² − 9x + 4 = 0?"
+    },
+    {
+      "calculation": "17 4 +",
+      "difficulty": "advanced",
+      "explanation": "Adding the two equations cancels y and leaves 3x = 21.",
+      "id": "act-row-combination",
+      "key": 2,
+      "options": [
+        "7",
+        "13",
+        "21",
+        "51"
+      ],
+      "skill": "mathematics-algebra-systems-of-equations",
+      "stem": "If 2x + y = 17 and x − y = 4, what is 3x?"
+    },
+    {
+      "calculation": "12 8 * 16 /",
+      "difficulty": "intermediate",
+      "explanation": "The shipment holds 96 items. Holding 16 items per box requires 96 ÷ 16 = 6 boxes.",
+      "id": "act-inverse-proportion",
+      "key": 0,
+      "options": [
+        "6",
+        "8",
+        "12",
+        "24"
+      ],
+      "skill": "mathematics-algebra-modeling-equations",
+      "stem": "For a fixed shipment, the number of boxes needed varies inversely with the number of items each box holds, with no boxes partially filled. Twelve boxes hold 8 items each. How many boxes are needed if each holds 16?"
+    },
+    {
+      "calculation": "-6 8 1 - 5 * +",
+      "difficulty": "intermediate",
+      "explanation": "There are seven additions after the first term. Add 7 × 5 to −6 to get 29.",
+      "id": "act-sequence-term",
+      "key": 3,
+      "options": [
+        "24",
+        "34",
+        "40",
+        "29"
+      ],
+      "skill": "mathematics-functions-sequences",
+      "stem": "The first term of an arithmetic sequence is −6 and the common difference is 5. What is its eighth term?"
+    },
+    {
+      "calculation": "13 5 * 2 - 3 /",
+      "difficulty": "advanced",
+      "explanation": "Find the input whose output is 13. Then 3x + 2 = 65 and 3x = 63, so x = 21.",
+      "id": "act-inverse-input",
+      "key": 2,
+      "options": [
+        "23",
+        "41",
+        "21",
+        "13"
+      ],
+      "skill": "mathematics-functions-inverse-functions",
+      "stem": "Let f(x) = (3x + 2)/5. What is f⁻¹(13)?"
+    },
+    {
+      "calculation": "12 27 20 - 2 * +",
+      "difficulty": "intermediate",
+      "explanation": "The first 20 cost 12 dollars. The remaining 7 cost 14 dollars, for a total of 26.",
+      "id": "act-piecewise-day",
+      "key": 0,
+      "options": [
+        "26",
+        "14",
+        "54",
+        "66"
+      ],
+      "skill": "mathematics-functions-piecewise-functions",
+      "stem": "A print shop charges 12 dollars for up to 20 posters and 2 dollars per poster beyond 20. What is the charge in dollars for 27 posters?"
+    },
+    {
+      "calculation": "0 3 -",
+      "difficulty": "intermediate",
+      "explanation": "The only place where the squared term is zero is x = −3. Everywhere else that term is positive.",
+      "id": "act-minimum-shift",
+      "key": 1,
+      "options": [
+        "3",
+        "−3",
+        "−7",
+        "7"
+      ],
+      "skill": "mathematics-functions-function-transformations",
+      "stem": "If p(x) = (x + 3)² − 7, what is the x-coordinate at which p reaches its minimum?"
+    },
+    {
+      "calculation": "200 11/10 * 11/10 *",
+      "difficulty": "advanced",
+      "explanation": "The second year's growth applies to the first year's balance. Multiply 200 by 11/10 twice.",
+      "id": "act-two-factor-growth",
+      "key": 2,
+      "options": [
+        "220",
+        "240",
+        "242",
+        "244"
+      ],
+      "skill": "mathematics-functions-exponential-functions",
+      "stem": "An account grows by 10 percent at the end of each year. If it begins with 200 dollars and there are no deposits or withdrawals, how many dollars does it contain after two years?"
+    },
+    {
+      "calculation": "128 2 /",
+      "difficulty": "introductory",
+      "explanation": "An inscribed angle measures half of its intercepted arc.",
+      "id": "act-inscribed-angle",
+      "key": 0,
+      "options": [
+        "64",
+        "32",
+        "128",
+        "256"
+      ],
+      "skill": "mathematics-geometry-circle-angles",
+      "stem": "An angle with its vertex on a circle intercepts an arc of 128 degrees. What is the measure of that angle in degrees?"
+    },
+    {
+      "calculation": " -7 1 + 2 /",
+      "difficulty": "introductory",
+      "explanation": "The midpoint's x-coordinate is the average of −7 and 1.",
+      "id": "act-midpoint-x",
+      "key": 3,
+      "options": [
+        "−4",
+        "3",
+        "4",
+        "−3"
+      ],
+      "skill": "mathematics-geometry-coordinate-geometry",
+      "stem": "What is the x-coordinate of the midpoint of the segment from (−7, 3) to (1, 9)?"
+    },
+    {
+      "calculation": "8 2 - 8 2 - * 7 -1 - 7 -1 - * + sqrt",
+      "difficulty": "intermediate",
+      "explanation": "The horizontal and vertical changes are 6 and 8. Their squares add to 100, whose square root is 10.",
+      "id": "act-translation-distance",
+      "key": 2,
+      "options": [
+        "8",
+        "14",
+        "10",
+        "100"
+      ],
+      "skill": "mathematics-geometry-coordinate-geometry",
+      "stem": "Point (2, −1) is translated to (8, 7). What distance does it move?"
+    },
+    {
+      "calculation": "5 2 - 180 * 90 - 110 - 120 - 125 -",
+      "difficulty": "intermediate",
+      "explanation": "A pentagon can be divided into three triangles for an interior sum of 540 degrees. The four known angles total 445, leaving 95.",
+      "id": "act-polygon-interior",
+      "key": 0,
+      "options": [
+        "95",
+        "85",
+        "105",
+        "115"
+      ],
+      "skill": "mathematics-geometry-polygon-angle-sums",
+      "stem": "An irregular pentagon has four interior angles measuring 90, 110, 120, and 125 degrees. What is the fifth angle's measure in degrees?"
+    },
+    {
+      "calculation": "3 5 * 5 8 * + 3 8 * + 2 *",
+      "difficulty": "advanced",
+      "explanation": "The three distinct face areas are 15, 40, and 24. Each occurs twice, so double their sum.",
+      "id": "act-prism-surface",
+      "key": 3,
+      "options": [
+        "79",
+        "120",
+        "240",
+        "158"
+      ],
+      "skill": "mathematics-geometry-area-and-volume",
+      "stem": "A closed rectangular box has side lengths 3, 5, and 8 centimeters. How many square centimeters of paper are needed to cover all six faces exactly, with no overlap?"
+    },
+    {
+      "calculation": "8",
+      "difficulty": "introductory",
+      "explanation": "The new value is still the largest. The middle (third) value stays at 8.",
+      "id": "act-median-replace",
+      "key": 3,
+      "options": [
+        "11",
+        "12",
+        "30",
+        "8"
+      ],
+      "skill": "mathematics-statistics-and-probability-measures-of-center",
+      "stem": "The scores 4, 5, 8, 11, and 12 are listed in order. If 12 is replaced with 30, what is the new median?"
+    },
+    {
+      "calculation": "1/2 2/6 *",
+      "difficulty": "intermediate",
+      "explanation": "Tails has probability 1/2 and two of the six faces are above 4. Independence gives (1/2)(2/6) = 1/6.",
+      "id": "act-independent-draws",
+      "key": 2,
+      "options": [
+        "1/3",
+        "1/2",
+        "1/6",
+        "2/3"
+      ],
+      "skill": "mathematics-statistics-and-probability-independent-events",
+      "stem": "A fair coin and a fair six-sided number cube labeled 1 through 6 are tossed independently. What is the probability of tails and a number greater than 4?"
+    },
+    {
+      "calculation": "1 6/9 6/9 * -",
+      "difficulty": "intermediate",
+      "explanation": "The complement is two unmarked tags, with probability (2/3)² = 4/9. Subtract from 1.",
+      "id": "act-complement-event",
+      "key": 1,
+      "options": [
+        "4/9",
+        "5/9",
+        "1/3",
+        "2/3"
+      ],
+      "skill": "mathematics-statistics-and-probability-probability-complements",
+      "stem": "A bag holds 9 identical-looking tags, 3 of which are marked. If a tag is drawn and replaced before a second draw, what is the probability of at least one marked tag in the two draws?"
+    },
+    {
+      "calculation": "7 7 1 - *",
+      "difficulty": "advanced",
+      "explanation": "There are seven choices for chair and six remaining choices for recorder. Since the roles differ, multiply 7 × 6.",
+      "id": "act-ordered-select",
+      "key": 0,
+      "options": [
+        "42",
+        "14",
+        "21",
+        "49"
+      ],
+      "skill": "mathematics-statistics-and-probability-counting",
+      "stem": "A club has 7 members. It will choose a chair and a recorder, and the roles must go to different people. How many assignments are possible?"
+    },
+    {
+      "calculation": "8 5 * 60 /",
+      "difficulty": "intermediate",
+      "explanation": "The run takes 40 minutes. Dividing by 60 minutes per hour gives 2/3.",
+      "id": "act-minutes-rate",
+      "key": 1,
+      "options": [
+        "1/8",
+        "2/3",
+        "3/5",
+        "5/8"
+      ],
+      "skill": "mathematics-integrating-essential-skills-unit-conversions",
+      "stem": "A runner maintains a pace of 8 minutes per mile for 5 miles. What fraction of an hour does the run take?"
+    },
+    {
+      "calculation": "36 3/4 2/3 * /",
+      "difficulty": "advanced",
+      "explanation": "After both purchases she retains (3/4)(2/3) = 1/2 of the original amount. So the original amount was 72 dollars.",
+      "id": "act-combined-spending",
+      "key": 3,
+      "options": [
+        "48",
+        "54",
+        "84",
+        "72"
+      ],
+      "skill": "mathematics-integrating-essential-skills-multistep-modeling",
+      "stem": "Mara spends one quarter of her money, then spends one third of what remains. She has 36 dollars left. How many dollars did she have at the start?"
+    },
+    {
+      "calculation": "4 1000 * 120 / floor",
+      "difficulty": "intermediate",
+      "explanation": "Four liters is 4000 milliliters. Thirty-three smoothies use 3960 milliliters, leaving too little for a 34th.",
+      "id": "act-stock-usage",
+      "key": 2,
+      "options": [
+        "30",
+        "34",
+        "33",
+        "48"
+      ],
+      "skill": "mathematics-integrating-essential-skills-rates-and-quantities",
+      "stem": "A café has 4 full 1-liter cartons and uses 120 milliliters per smoothie. What is the maximum number of whole smoothies it can make?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "The singular subject ‘each’ takes the singular verb ‘was.’ The passage recounts past events.",
+      "id": "act-ramp-agreement",
+      "key": 3,
+      "options": [
+        "have been inspected",
+        "were being inspected",
+        "are inspected",
+        "was inspected"
+      ],
+      "passage": "ramp-restoration",
+      "skill": "english-conventions-of-standard-english-agreement",
+      "stem": "Which replacement for ‘were inspected’ in sentence [1] is correct?"
+    },
+    {
+      "difficulty": "introductory",
+      "explanation": "The introductory phrase modifies the subject immediately after it, ‘the volunteers.’",
+      "id": "act-ramp-modifier",
+      "key": 0,
+      "options": [
+        "The volunteers",
+        "The damaged boards",
+        "The ramp",
+        "The surface"
+      ],
+      "passage": "ramp-restoration",
+      "skill": "english-conventions-of-standard-english-modifier-placement",
+      "stem": "As written, who or what performed the action in the introductory phrase of sentence [2]?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "Adding the coordinating conjunction ‘but’ after the comma correctly joins the two independent clauses.",
+      "id": "act-ramp-join",
+      "key": 0,
+      "options": [
+        "smooth, but the handrail",
+        "smooth, the handrail",
+        "smooth but, the handrail",
+        "smooth however the handrail"
+      ],
+      "passage": "ramp-restoration",
+      "skill": "english-conventions-of-standard-english-sentence-boundaries",
+      "stem": "Which revision fixes the clause boundary in sentence [3]?"
+    },
+    {
+      "difficulty": "introductory",
+      "explanation": "The instructors open the lid of the kiln after that same kiln cools.",
+      "id": "act-kiln-pronoun",
+      "key": 1,
+      "options": [
+        "The studio",
+        "The kiln",
+        "A pot",
+        "An instructor"
+      ],
+      "passage": "night-kiln",
+      "skill": "english-conventions-of-standard-english-pronoun-reference",
+      "stem": "What does ‘its’ refer to in sentence [1]?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "Sima carried the trays, so she must be the subject modified by the introductory phrase.",
+      "id": "act-kiln-dangler",
+      "key": 3,
+      "options": [
+        "Early on Tuesday, having carried trays from the storeroom, the worktables could be cleared.",
+        "Early on Tuesday, having carried trays from the storeroom, the samples were put out.",
+        "Early on Tuesday, having carried trays from the storeroom, quick clearing of the worktables occurred.",
+        "Early on Tuesday, having carried trays from the storeroom, Sima cleared the worktables."
+      ],
+      "passage": "night-kiln",
+      "skill": "english-conventions-of-standard-english-modifier-placement",
+      "stem": "Which revision of sentence [2] corrects its opening modifier?"
+    },
+    {
+      "difficulty": "introductory",
+      "explanation": "The first option separates the three list elements without placing a comma directly after ‘and.’",
+      "id": "act-kiln-list",
+      "key": 3,
+      "options": [
+        "bowls tiles, and cups",
+        "bowls, tiles and, cups",
+        "bowls, tiles, and, cups",
+        "bowls, tiles, and cups"
+      ],
+      "passage": "night-kiln",
+      "skill": "english-conventions-of-standard-english-punctuation-in-a-series",
+      "stem": "Which rendering of the list in sentence [3] uses commas correctly?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "The unsuccessful suspension explains why the cradle was needed. Putting it before the cradle introduces the problem before its solution.",
+      "id": "act-lantern-order",
+      "key": 1,
+      "options": [
+        "After sentence [3]",
+        "Before sentence [1]",
+        "After sentence [4]",
+        "At its current position"
+      ],
+      "passage": "paper-lantern",
+      "skill": "english-production-of-writing-organization",
+      "stem": "Where should sentence [2] be placed for the clearest account of the problem and solution?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "The added sentence describes the location and construction of the supports, directly developing the account of the cradle.",
+      "id": "act-lantern-support",
+      "key": 1,
+      "options": [
+        "The museum displayed the lantern beside a watercolor.",
+        "Three padded supports carried its weight along the stronger lower seams.",
+        "A photograph of the entrance hung in the lobby.",
+        "Visitors were asked to leave bags at the desk."
+      ],
+      "passage": "paper-lantern",
+      "skill": "english-production-of-writing-topic-development",
+      "stem": "Which sentence could follow sentence [3] to explain more specifically how the cradle held the lantern?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "The sentence ties the outcome of the exhibit to the new method of support.",
+      "id": "act-lantern-end",
+      "key": 2,
+      "options": [
+        "The museum has several rooms and offers tours.",
+        "The handle remained at the top where it had always been.",
+        "Once supported from below, the lantern remained on display without bending during the three-month exhibit.",
+        "The exhibit began with a general description of paper."
+      ],
+      "passage": "paper-lantern",
+      "skill": "english-production-of-writing-introductions-and-conclusions",
+      "stem": "Which replacement for [4] closes with the display design's practical result?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "Finding a stage unaided is direct evidence about the usefulness of the revised directions.",
+      "id": "act-map-purpose",
+      "key": 3,
+      "options": [
+        "The second map used the same brand of paper.",
+        "Several festival volunteers owned bicycles.",
+        "The storefront changed its display window in spring.",
+        "In a walk-through, more visitors found the correct stage without asking for help."
+      ],
+      "passage": "festival-captions",
+      "skill": "english-production-of-writing-relevance",
+      "stem": "Which additional detail would best support the claim that the revisions made the map easier to use?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "Arrows and storefront names help travelers orient themselves at the turns, addressing the directional problem.",
+      "id": "act-map-shift",
+      "key": 1,
+      "options": [
+        "Before any visitors got lost,",
+        "To give walkers clearer directions,",
+        "Regardless of where the stages were,",
+        "To save paper at the entrance,"
+      ],
+      "passage": "festival-captions",
+      "skill": "english-production-of-writing-transitions-and-cohesion",
+      "stem": "Which introductory phrase for sentence [2] best connects the revision to the problem in [1]?"
+    },
+    {
+      "difficulty": "introductory",
+      "explanation": "‘Two tons’ already states a weight. The concise version keeps both the cargo and the amount.",
+      "id": "act-tram-concise",
+      "key": 2,
+      "options": [
+        "The tram carried two tons in weight of coal by weight.",
+        "The tram transported a load of coal with a weight of two tons in weight.",
+        "The tram carried two tons of coal.",
+        "The tram carried a load of coal of an unspecified weight."
+      ],
+      "passage": "coal-tram",
+      "skill": "english-knowledge-of-language-conciseness",
+      "stem": "Which version of sentence [1] preserves its information with the least redundancy?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "Maintaining a constant speed conveys the same role of the brake without adding a change of speed or path.",
+      "id": "act-tram-verb",
+      "key": 3,
+      "options": [
+        "stopped it immediately",
+        "made it speed up evenly",
+        "moved it to a second cable",
+        "maintained a constant speed"
+      ],
+      "passage": "coal-tram",
+      "skill": "english-knowledge-of-language-precision",
+      "stem": "Which replacement for ‘kept its speed steady’ most precisely retains the meaning in sentence [3]?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "The first choice gives the concrete instructions in cordial, direct language.",
+      "id": "act-exchange-tone",
+      "key": 0,
+      "options": [
+        "Please bring labeled seed packets to the school gym by 10 a.m. Our volunteers will help you find new seeds to try.",
+        "Participants are hereby compelled to surrender botanical inventory in the venue.",
+        "Come whenever, with anything you feel like swapping.",
+        "The seeding of future endeavors calls for enthusiastic engagement."
+      ],
+      "passage": "seed-letter",
+      "skill": "english-knowledge-of-language-style-and-tone",
+      "stem": "Which sentence would fit the writer's intended tone and directions?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "The exchange is for clearly labeled seed packets. The other choices broaden or change what families are expected to bring.",
+      "id": "act-exchange-specific",
+      "key": 2,
+      "options": [
+        "bring containers of any garden material",
+        "bring whichever plants you can carry",
+        "bring a few labeled seed packets to trade",
+        "bring gifts for the gym volunteers"
+      ],
+      "passage": "seed-letter",
+      "skill": "english-knowledge-of-language-precision",
+      "stem": "Which revision would make ‘bring a few things to trade’ more precise while preserving the event's purpose?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "Her brother asks for a close match. The long-lasting dry strand is the chair's distinctive feature, so she sets the new reed aside.",
+      "id": "act-bench-motive",
+      "key": 3,
+      "options": [
+        "She concludes that all wet reed always breaks.",
+        "She intends to disguise damage to the doorway.",
+        "She plans to dismantle every chair her brother made.",
+        "She recognizes the existing strand as a feature worth reproducing."
+      ],
+      "passage": "woven-bench",
+      "skill": "reading-key-ideas-and-details-inference",
+      "stem": "Why does Delia look for a dry strand at the end?"
+    },
+    {
+      "difficulty": "introductory",
+      "explanation": "The passage directly reports a gentle curve at each crossing and continued support after years of use.",
+      "id": "act-bench-result",
+      "key": 2,
+      "options": [
+        "It snapped before the chair was used.",
+        "It discolored all of the neighboring strands.",
+        "It curved at the crossings and held for years.",
+        "It was removed and soaked again."
+      ],
+      "passage": "woven-bench",
+      "skill": "reading-key-ideas-and-details-textual-evidence",
+      "stem": "What happened to the dry strand originally woven into the seat?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "The report describes a specific entry point. Closing it and measuring later tides tests that cause before committing to a larger project.",
+      "id": "act-tide-reason",
+      "key": 0,
+      "options": [
+        "They want to see whether blocking the apparent entry point addresses the flooding.",
+        "They believe the tide never reaches the parking lot.",
+        "They have already raised the entire landward shoulder.",
+        "They want to route water from the shoulder into the lot."
+      ],
+      "passage": "tide-road",
+      "skill": "reading-key-ideas-and-details-central-ideas",
+      "stem": "Why do the engineers favor closing the gap before raising the road?"
+    },
+    {
+      "difficulty": "introductory",
+      "explanation": "The described path goes from the gap along the road's single landward shoulder, then into the center of the road.",
+      "id": "act-tide-sequence",
+      "key": 3,
+      "options": [
+        "Through the middle of the pier",
+        "Under the parking lot",
+        "Along two seaward shoulders",
+        "Along the landward shoulder"
+      ],
+      "passage": "tide-road",
+      "skill": "reading-key-ideas-and-details-textual-evidence",
+      "stem": "Where does the text say the water spread just after entering at the gap?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "The contrast between price-only paragraphs and ‘when you come’ shows a new request for interaction and help.",
+      "id": "act-letter-shift",
+      "key": 3,
+      "options": [
+        "It confirms that the replacement price was the only thing Ben wanted.",
+        "It reveals that the letter was delivered before he could change it.",
+        "It shows that the attendant had suggested buying a new blade.",
+        "It changes a purely practical purchase letter into an invitation for personal instruction."
+      ],
+      "passage": "unmailed-letter",
+      "skill": "reading-craft-and-structure-narrative-structure",
+      "stem": "What does the final sentence reveal about the effect of Ben's addition?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "The precise short distance makes the change of mind occur almost as soon as he sends the letter.",
+      "id": "act-letter-pacing",
+      "key": 3,
+      "options": [
+        "It locates the table exactly two steps from the street.",
+        "It establishes that the attendant was walking beside him.",
+        "It proves that retrieving outgoing mail was part of his job.",
+        "It makes his reconsideration feel immediate."
+      ],
+      "passage": "unmailed-letter",
+      "skill": "reading-craft-and-structure-text-function",
+      "stem": "Why does the author describe Ben taking only two steps before turning back?"
+    },
+    {
+      "difficulty": "introductory",
+      "explanation": "A clap in the tiled room persists and fills pauses. That persistence is an echo.",
+      "id": "act-echo-context",
+      "key": 3,
+      "options": [
+        "Changed shape",
+        "Opened widely",
+        "Became dark",
+        "Continued echoing"
+      ],
+      "passage": "echo-room",
+      "skill": "reading-craft-and-structure-words-in-context",
+      "stem": "In the passage, ‘reverberated’ most nearly means what?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "The rooms have the same size but different linings and different echo patterns.",
+      "id": "act-echo-order",
+      "key": 1,
+      "options": [
+        "It traces a set of changes within one room across a year.",
+        "It compares two similar rooms that have different surface treatments.",
+        "It lists the steps for making fiber lining.",
+        "It argues that neither room can reflect sound."
+      ],
+      "passage": "echo-room",
+      "skill": "reading-craft-and-structure-text-structure",
+      "stem": "How does the passage organize its explanation?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "Both designs retain at least some shade and a place for meetings, even though the authors disagree about the space each should occupy.",
+      "id": "act-courtyard-common",
+      "key": 1,
+      "options": [
+        "Trees should cover every part of the courtyard.",
+        "The courtyard should provide space for outdoor meetings and some shade.",
+        "Students should avoid using the courtyard during class.",
+        "All outdoor meeting spaces should be heavily planted."
+      ],
+      "passage": "courtyard-views",
+      "skill": "reading-integration-of-knowledge-and-ideas-comparing-perspectives",
+      "stem": "Which idea would both writers most likely endorse?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "The planner wants group space in the center. The groundskeeper emphasizes crossing students' exposure to sun there.",
+      "id": "act-courtyard-difference",
+      "key": 1,
+      "options": [
+        "One thinks trees cast shade, while the other believes they do not.",
+        "One prioritizes a broad gathering area, while the other prioritizes shade along everyday paths.",
+        "One prefers indoor meetings, while the other eliminates meeting space.",
+        "One writes about a school, while the other describes a private house."
+      ],
+      "passage": "courtyard-views",
+      "skill": "reading-integration-of-knowledge-and-ideas-comparing-perspectives",
+      "stem": "What causes the largest difference between the proposed tree placements?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "Regular paid noon ringing establishes an important alternative function. It does not erase the documented emergency use.",
+      "id": "act-bell-argument",
+      "key": 3,
+      "options": [
+        "It proves the town never experienced a fire.",
+        "It shows that no instructions for signaling existed.",
+        "It confirms that the bell was capable of producing only one signal.",
+        "It provides a documented routine use that challenges the claim of primary emergency use."
+      ],
+      "passage": "clock-tower",
+      "skill": "reading-integration-of-knowledge-and-ideas-evidence-and-claims",
+      "stem": "What effect does the archivist's evidence have on the historian's claim?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "A contemporaneous purchase document stating the expected use directly addresses intended purpose.",
+      "id": "act-bell-more-evidence",
+      "key": 1,
+      "options": [
+        "A photograph of the replacement clock hands",
+        "The document approving its purchase and describing its expected use",
+        "A list of employees hired long after both uses began",
+        "A record of repairs to a road near the tower"
+      ],
+      "passage": "clock-tower",
+      "skill": "reading-integration-of-knowledge-and-ideas-evidence-and-claims",
+      "stem": "What additional source would most directly help determine the bell's original purpose?"
+    },
+    {
+      "difficulty": "introductory",
+      "exhibit": "insulation-readings",
+      "explanation": "The foam container was still at 54°C, higher than the other three final readings.",
+      "id": "act-insulation-best",
+      "key": 0,
+      "options": [
+        "Foam",
+        "Cotton",
+        "Paper",
+        "No wrapping"
+      ],
+      "passage": "insulation",
+      "skill": "science-interpretation-of-data-reading-graphs",
+      "stem": "Which wrapping yielded the highest temperature after 15 minutes?"
+    },
+    {
+      "difficulty": "intermediate",
+      "exhibit": "insulation-readings",
+      "explanation": "Starting temperatures were equal. The drops were 60 − 42 = 18°C and 60 − 49 = 11°C. Their difference is 7°C.",
+      "id": "act-insulation-fall",
+      "key": 1,
+      "options": [
+        "11°C",
+        "7°C",
+        "18°C",
+        "49°C"
+      ],
+      "passage": "insulation",
+      "skill": "science-interpretation-of-data-comparing-data",
+      "stem": "How much greater was the temperature drop without wrapping than with cotton?"
+    },
+    {
+      "difficulty": "intermediate",
+      "exhibit": "pendulum-table",
+      "explanation": "The table gives 12 seconds for 10 complete swings. Dividing by 10 gives 1.2 seconds per swing.",
+      "id": "act-pendulum-average",
+      "key": 1,
+      "options": [
+        "0.83 s",
+        "1.2 s",
+        "3.6 s",
+        "12 s"
+      ],
+      "passage": "pendulum",
+      "skill": "science-interpretation-of-data-reading-tables",
+      "stem": "At 36 cm, what was the mean time per swing?"
+    },
+    {
+      "difficulty": "advanced",
+      "exhibit": "pendulum-table",
+      "explanation": "The ratio of times is 16/8 = 2, while the ratio of lengths is 64/16 = 4.",
+      "id": "act-pendulum-nonlinear",
+      "key": 1,
+      "options": [
+        "It quadrupled along with the length.",
+        "It doubled while the length quadrupled.",
+        "It increased by the same number of units as length.",
+        "It was unchanged at the longer length."
+      ],
+      "passage": "pendulum",
+      "skill": "science-interpretation-of-data-interpreting-relationships",
+      "stem": "When the length increased from 16 cm to 64 cm, how did the mean time for ten swings change?"
+    },
+    {
+      "difficulty": "introductory",
+      "explanation": "Only the surface covering changes among the trials. The other listed conditions remain fixed.",
+      "id": "act-wheel-variable",
+      "key": 2,
+      "options": [
+        "The car's mass",
+        "The starting mark on the ramp",
+        "The covering on the flat track",
+        "The way distance was measured"
+      ],
+      "passage": "wheel-surface",
+      "skill": "science-scientific-investigation-experimental-variables",
+      "stem": "Which variable did the student intentionally vary?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "Repeated measurements under identical conditions reveal within-surface variability without adding a confounding change.",
+      "id": "act-wheel-repeat",
+      "key": 1,
+      "options": [
+        "Change the ramp height for each surface but test each once.",
+        "Repeat releases from the same mark on each surface and compare the spread of distances.",
+        "Test one more surface without repeating the first three.",
+        "Use a different car for each trial and take only the shortest distance."
+      ],
+      "passage": "wheel-surface",
+      "skill": "science-scientific-investigation-reliability-and-controls",
+      "stem": "Which procedure would best reveal whether the observed distances are consistent within each surface type?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "The original trials changed both material and lamp distance. Holding distance fixed allows a better comparison of the material itself.",
+      "id": "act-reflector-confound",
+      "key": 3,
+      "options": [
+        "Use a brighter lamp for sheet R only.",
+        "Change sheet angle together with material type.",
+        "Remove the light meter and look from different angles.",
+        "Hold lamp distance constant for both sheets and repeat the readings."
+      ],
+      "passage": "reflector-test",
+      "skill": "science-scientific-investigation-confounding-variables",
+      "stem": "Which revision best isolates the effect of material type?"
+    },
+    {
+      "difficulty": "introductory",
+      "explanation": "The light meter reports the result being compared. Size, distance, and angle are settings of the setup.",
+      "id": "act-reflector-measure",
+      "key": 3,
+      "options": [
+        "The sheet size",
+        "The lamp position",
+        "The sheet angle",
+        "The light meter reading"
+      ],
+      "passage": "reflector-test",
+      "skill": "science-scientific-investigation-experimental-variables",
+      "stem": "What measurement is the experimental outcome?"
+    },
+    {
+      "difficulty": "advanced",
+      "exhibit": "runoff",
+      "explanation": "The models disagree about final totals. The equal final volumes support the delay prediction over the reduction prediction.",
+      "id": "act-runoff-conclusion",
+      "key": 1,
+      "options": [
+        "The mesh-covered tray released 17 mL by one minute.",
+        "The final runoff was equal from both trays.",
+        "The uncovered tray released water by five minutes.",
+        "The trays held identical soil."
+      ],
+      "passage": "runoff-models",
+      "skill": "science-evaluating-scientific-arguments-and-models-with-evidence-comparing-models",
+      "stem": "Which observation best distinguishes the two models?"
+    },
+    {
+      "difficulty": "advanced",
+      "exhibit": "runoff",
+      "explanation": "Only the first result has a smaller final volume in the covered tray, as Model B predicts.",
+      "id": "act-runoff-reversal",
+      "key": 3,
+      "options": [
+        "The covered tray reaches 64 mL later than the bare tray.",
+        "Both trays drain 64 mL and stop.",
+        "The covered tray is behind at one minute and catches up by minute ten.",
+        "Runoff stops at 45 mL in the covered tray and 64 mL in the bare tray."
+      ],
+      "passage": "runoff-models",
+      "skill": "science-evaluating-scientific-arguments-and-models-with-evidence-evaluating-evidence",
+      "stem": "Which different result would favor Model B under the same conditions?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "All observations were at two turns and cluster around 20 cm, the prediction of Model C at that setting.",
+      "id": "act-cart-match",
+      "key": 0,
+      "options": [
+        "Model C at two turns",
+        "Model D at two turns",
+        "Model C at three turns",
+        "Model D at one turn"
+      ],
+      "passage": "cart-predictions",
+      "skill": "science-evaluating-scientific-arguments-and-models-with-evidence-evaluating-models",
+      "stem": "Which prediction agrees better with the measurements that were actually made?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "Three turns is untested and has a large predicted gap, unlike one turn where the models make the same prediction.",
+      "id": "act-cart-next",
+      "key": 2,
+      "options": [
+        "Test once at one turn, where both models predict 10 cm.",
+        "Compare the weight of two identical winding knobs.",
+        "Repeat the measurement at three turns, where the predictions differ by 30 cm.",
+        "Replace the knob and discard the original measurements."
+      ],
+      "passage": "cart-predictions",
+      "skill": "science-evaluating-scientific-arguments-and-models-with-evidence-testing-predictions",
+      "stem": "Which next test would most clearly distinguish the models using an untested setting?"
+    },
+    {
+      "calculation": "3 5 + 3 4 + 5 + /",
+      "difficulty": "intermediate",
+      "explanation": "Eight of the twelve tiles are red or green, and 8/12 reduces to 2/3.",
+      "id": "act-01",
+      "key": 3,
+      "options": [
+        "1/4",
+        "1/3",
+        "1/2",
+        "2/3"
+      ],
+      "skill": "mathematics-statistics-and-probability-probability-complements",
+      "stem": "A box holds 3 red, 4 blue, and 5 green tiles. What is the probability of drawing a tile that is not blue?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "The experiment changes the amount of light. That makes light exposure the independent variable.",
+      "id": "act-02",
+      "key": 1,
+      "options": [
+        "Water",
+        "Light",
+        "Plant species",
+        "Soil type"
+      ],
+      "skill": "science-scientific-investigation-experimental-variables",
+      "stem": "Three identical plants receive different amounts of light and the same amount of water. Which variable did the experimenter deliberately change?"
+    },
+    {
+      "calculation": "3/12 7/18 +",
+      "difficulty": "intermediate",
+      "explanation": "Use denominator 36. The two numerators become 9 and 14, giving 23/36.",
+      "id": "act-seed-frequency-sum",
+      "key": 2,
+      "options": [
+        "10/30",
+        "21/216",
+        "23/36",
+        "27/36"
+      ],
+      "provenance": "deterministicTemplate",
+      "skill": "mathematics-number-and-quantity-fraction-operations",
+      "stem": "A signal is on for 3/12 of a minute, off for an interval, then on again for 7/18 of a minute. What fraction of a minute is it on in total?"
+    },
+    {
+      "calculation": "87 20 / floor 2 * 1 +",
+      "difficulty": "intermediate",
+      "explanation": "There are 4 full sets and seven leftover pages. The full sets use 8 labels, and the leftover pages use one.",
+      "id": "act-seed-batch-capacity",
+      "key": 1,
+      "options": [
+        "5",
+        "9",
+        "8",
+        "10"
+      ],
+      "provenance": "deterministicTemplate",
+      "skill": "mathematics-integrating-essential-skills-rates-and-quantities",
+      "stem": "A scanner processes 87 pages. It files each page in a full set of 20 and stores the remaining pages separately. If each full set needs two labels and the remaining pages need one label in total, how many labels are used?"
+    }
+  ],
+  "version": 1
+}
