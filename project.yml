@@ -23,7 +23,7 @@ targets:
     platform: iOS
     sources:
       - path: Earnly
-        excludes: [Core, Data, Domain, Infrastructure, Services]
+        excludes: [Core, Data, Domain, ExamBanks, Infrastructure, Services]
     dependencies:
       - package: EarnlySystems
         product: EarnlySystems

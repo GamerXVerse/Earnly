@@ -1,0 +1,615 @@
+{
+  "exams": {
+    "act": {
+      "file": "act",
+      "skills": {
+        "english-conventions-of-standard-english-agreement": {
+          "domain": "Conventions of Standard English",
+          "section": "English",
+          "skill": "Agreement"
+        },
+        "english-conventions-of-standard-english-modifier-placement": {
+          "domain": "Conventions of Standard English",
+          "section": "English",
+          "skill": "Modifier placement"
+        },
+        "english-conventions-of-standard-english-pronoun-reference": {
+          "domain": "Conventions of Standard English",
+          "section": "English",
+          "skill": "Pronoun reference"
+        },
+        "english-conventions-of-standard-english-punctuation-in-a-series": {
+          "domain": "Conventions of Standard English",
+          "section": "English",
+          "skill": "Punctuation in a series"
+        },
+        "english-conventions-of-standard-english-sentence-boundaries": {
+          "domain": "Conventions of Standard English",
+          "section": "English",
+          "skill": "Sentence boundaries"
+        },
+        "english-knowledge-of-language-conciseness": {
+          "domain": "Knowledge of Language",
+          "section": "English",
+          "skill": "Conciseness"
+        },
+        "english-knowledge-of-language-precision": {
+          "domain": "Knowledge of Language",
+          "section": "English",
+          "skill": "Precision"
+        },
+        "english-knowledge-of-language-style-and-tone": {
+          "domain": "Knowledge of Language",
+          "section": "English",
+          "skill": "Style and tone"
+        },
+        "english-production-of-writing-introductions-and-conclusions": {
+          "domain": "Production of Writing",
+          "section": "English",
+          "skill": "Introductions and conclusions"
+        },
+        "english-production-of-writing-organization": {
+          "domain": "Production of Writing",
+          "section": "English",
+          "skill": "Organization"
+        },
+        "english-production-of-writing-relevance": {
+          "domain": "Production of Writing",
+          "section": "English",
+          "skill": "Relevance"
+        },
+        "english-production-of-writing-topic-development": {
+          "domain": "Production of Writing",
+          "section": "English",
+          "skill": "Topic development"
+        },
+        "english-production-of-writing-transitions-and-cohesion": {
+          "domain": "Production of Writing",
+          "section": "English",
+          "skill": "Transitions and cohesion"
+        },
+        "mathematics-algebra-absolute-value-equations": {
+          "domain": "Algebra",
+          "section": "Mathematics",
+          "skill": "Absolute value equations"
+        },
+        "mathematics-algebra-linear-equations": {
+          "domain": "Algebra",
+          "section": "Mathematics",
+          "skill": "Linear equations"
+        },
+        "mathematics-algebra-modeling-equations": {
+          "domain": "Algebra",
+          "section": "Mathematics",
+          "skill": "Modeling equations"
+        },
+        "mathematics-algebra-quadratic-equations": {
+          "domain": "Algebra",
+          "section": "Mathematics",
+          "skill": "Quadratic equations"
+        },
+        "mathematics-algebra-systems-of-equations": {
+          "domain": "Algebra",
+          "section": "Mathematics",
+          "skill": "Systems of equations"
+        },
+        "mathematics-functions-exponential-functions": {
+          "domain": "Functions",
+          "section": "Mathematics",
+          "skill": "Exponential functions"
+        },
+        "mathematics-functions-function-transformations": {
+          "domain": "Functions",
+          "section": "Mathematics",
+          "skill": "Function transformations"
+        },
+        "mathematics-functions-inverse-functions": {
+          "domain": "Functions",
+          "section": "Mathematics",
+          "skill": "Inverse functions"
+        },
+        "mathematics-functions-piecewise-functions": {
+          "domain": "Functions",
+          "section": "Mathematics",
+          "skill": "Piecewise functions"
+        },
+        "mathematics-functions-sequences": {
+          "domain": "Functions",
+          "section": "Mathematics",
+          "skill": "Sequences"
+        },
+        "mathematics-geometry-area-and-volume": {
+          "domain": "Geometry",
+          "section": "Mathematics",
+          "skill": "Area and volume"
+        },
+        "mathematics-geometry-circle-angles": {
+          "domain": "Geometry",
+          "section": "Mathematics",
+          "skill": "Circle angles"
+        },
+        "mathematics-geometry-coordinate-geometry": {
+          "domain": "Geometry",
+          "section": "Mathematics",
+          "skill": "Coordinate geometry"
+        },
+        "mathematics-geometry-polygon-angle-sums": {
+          "domain": "Geometry",
+          "section": "Mathematics",
+          "skill": "Polygon angle sums"
+        },
+        "mathematics-integrating-essential-skills-multistep-modeling": {
+          "domain": "Integrating Essential Skills",
+          "section": "Mathematics",
+          "skill": "Multistep modeling"
+        },
+        "mathematics-integrating-essential-skills-rates-and-quantities": {
+          "domain": "Integrating Essential Skills",
+          "section": "Mathematics",
+          "skill": "Rates and quantities"
+        },
+        "mathematics-integrating-essential-skills-unit-conversions": {
+          "domain": "Integrating Essential Skills",
+          "section": "Mathematics",
+          "skill": "Unit conversions"
+        },
+        "mathematics-number-and-quantity-fraction-operations": {
+          "domain": "Number and Quantity",
+          "section": "Mathematics",
+          "skill": "Fraction operations"
+        },
+        "mathematics-number-and-quantity-radicals": {
+          "domain": "Number and Quantity",
+          "section": "Mathematics",
+          "skill": "Radicals"
+        },
+        "mathematics-number-and-quantity-scientific-notation": {
+          "domain": "Number and Quantity",
+          "section": "Mathematics",
+          "skill": "Scientific notation"
+        },
+        "mathematics-number-and-quantity-signed-numbers": {
+          "domain": "Number and Quantity",
+          "section": "Mathematics",
+          "skill": "Signed numbers"
+        },
+        "mathematics-statistics-and-probability-counting": {
+          "domain": "Statistics and Probability",
+          "section": "Mathematics",
+          "skill": "Counting"
+        },
+        "mathematics-statistics-and-probability-independent-events": {
+          "domain": "Statistics and Probability",
+          "section": "Mathematics",
+          "skill": "Independent events"
+        },
+        "mathematics-statistics-and-probability-measures-of-center": {
+          "domain": "Statistics and Probability",
+          "section": "Mathematics",
+          "skill": "Measures of center"
+        },
+        "mathematics-statistics-and-probability-probability-complements": {
+          "domain": "Statistics and Probability",
+          "section": "Mathematics",
+          "skill": "Probability complements"
+        },
+        "reading-craft-and-structure-narrative-structure": {
+          "domain": "Craft and Structure",
+          "section": "Reading",
+          "skill": "Narrative structure"
+        },
+        "reading-craft-and-structure-text-function": {
+          "domain": "Craft and Structure",
+          "section": "Reading",
+          "skill": "Text function"
+        },
+        "reading-craft-and-structure-text-structure": {
+          "domain": "Craft and Structure",
+          "section": "Reading",
+          "skill": "Text structure"
+        },
+        "reading-craft-and-structure-words-in-context": {
+          "domain": "Craft and Structure",
+          "section": "Reading",
+          "skill": "Words in context"
+        },
+        "reading-integration-of-knowledge-and-ideas-comparing-perspectives": {
+          "domain": "Integration of Knowledge and Ideas",
+          "section": "Reading",
+          "skill": "Comparing perspectives"
+        },
+        "reading-integration-of-knowledge-and-ideas-evidence-and-claims": {
+          "domain": "Integration of Knowledge and Ideas",
+          "section": "Reading",
+          "skill": "Evidence and claims"
+        },
+        "reading-key-ideas-and-details-central-ideas": {
+          "domain": "Key Ideas and Details",
+          "section": "Reading",
+          "skill": "Central ideas"
+        },
+        "reading-key-ideas-and-details-inference": {
+          "domain": "Key Ideas and Details",
+          "section": "Reading",
+          "skill": "Inference"
+        },
+        "reading-key-ideas-and-details-textual-evidence": {
+          "domain": "Key Ideas and Details",
+          "section": "Reading",
+          "skill": "Textual evidence"
+        },
+        "science-evaluating-scientific-arguments-and-models-with-evidence-comparing-models": {
+          "domain": "Evaluating Scientific Arguments and Models with Evidence",
+          "section": "Science",
+          "skill": "Comparing models"
+        },
+        "science-evaluating-scientific-arguments-and-models-with-evidence-evaluating-evidence": {
+          "domain": "Evaluating Scientific Arguments and Models with Evidence",
+          "section": "Science",
+          "skill": "Evaluating evidence"
+        },
+        "science-evaluating-scientific-arguments-and-models-with-evidence-evaluating-models": {
+          "domain": "Evaluating Scientific Arguments and Models with Evidence",
+          "section": "Science",
+          "skill": "Evaluating models"
+        },
+        "science-evaluating-scientific-arguments-and-models-with-evidence-testing-predictions": {
+          "domain": "Evaluating Scientific Arguments and Models with Evidence",
+          "section": "Science",
+          "skill": "Testing predictions"
+        },
+        "science-interpretation-of-data-comparing-data": {
+          "domain": "Interpretation of Data",
+          "section": "Science",
+          "skill": "Comparing data"
+        },
+        "science-interpretation-of-data-interpreting-relationships": {
+          "domain": "Interpretation of Data",
+          "section": "Science",
+          "skill": "Interpreting relationships"
+        },
+        "science-interpretation-of-data-reading-graphs": {
+          "domain": "Interpretation of Data",
+          "section": "Science",
+          "skill": "Reading graphs"
+        },
+        "science-interpretation-of-data-reading-tables": {
+          "domain": "Interpretation of Data",
+          "section": "Science",
+          "skill": "Reading tables"
+        },
+        "science-scientific-investigation-confounding-variables": {
+          "domain": "Scientific Investigation",
+          "section": "Science",
+          "skill": "Confounding variables"
+        },
+        "science-scientific-investigation-experimental-variables": {
+          "domain": "Scientific Investigation",
+          "section": "Science",
+          "skill": "Experimental variables"
+        },
+        "science-scientific-investigation-reliability-and-controls": {
+          "domain": "Scientific Investigation",
+          "section": "Science",
+          "skill": "Reliability and controls"
+        }
+      }
+    },
+    "psat": {
+      "file": "psat",
+      "skills": {
+        "math-advanced-math-equivalent-expressions": {
+          "domain": "Advanced Math",
+          "section": "Math",
+          "skill": "Equivalent expressions"
+        },
+        "math-advanced-math-nonlinear-equations": {
+          "domain": "Advanced Math",
+          "section": "Math",
+          "skill": "Nonlinear equations"
+        },
+        "math-advanced-math-nonlinear-functions": {
+          "domain": "Advanced Math",
+          "section": "Math",
+          "skill": "Nonlinear functions"
+        },
+        "math-algebra-linear-equations": {
+          "domain": "Algebra",
+          "section": "Math",
+          "skill": "Linear equations"
+        },
+        "math-algebra-linear-functions": {
+          "domain": "Algebra",
+          "section": "Math",
+          "skill": "Linear functions"
+        },
+        "math-algebra-linear-inequalities": {
+          "domain": "Algebra",
+          "section": "Math",
+          "skill": "Linear inequalities"
+        },
+        "math-algebra-systems-of-equations": {
+          "domain": "Algebra",
+          "section": "Math",
+          "skill": "Systems of equations"
+        },
+        "math-geometry-and-trigonometry-area-and-volume": {
+          "domain": "Geometry and Trigonometry",
+          "section": "Math",
+          "skill": "Area and volume"
+        },
+        "math-geometry-and-trigonometry-circles": {
+          "domain": "Geometry and Trigonometry",
+          "section": "Math",
+          "skill": "Circles"
+        },
+        "math-geometry-and-trigonometry-lines-and-angles": {
+          "domain": "Geometry and Trigonometry",
+          "section": "Math",
+          "skill": "Lines and angles"
+        },
+        "math-geometry-and-trigonometry-right-triangle-trigonometry": {
+          "domain": "Geometry and Trigonometry",
+          "section": "Math",
+          "skill": "Right triangle trigonometry"
+        },
+        "math-geometry-and-trigonometry-right-triangles": {
+          "domain": "Geometry and Trigonometry",
+          "section": "Math",
+          "skill": "Right triangles"
+        },
+        "math-geometry-and-trigonometry-similar-triangles": {
+          "domain": "Geometry and Trigonometry",
+          "section": "Math",
+          "skill": "Similar triangles"
+        },
+        "math-problem-solving-and-data-analysis-inference-from-samples": {
+          "domain": "Problem-Solving and Data Analysis",
+          "section": "Math",
+          "skill": "Inference from samples"
+        },
+        "math-problem-solving-and-data-analysis-percentages": {
+          "domain": "Problem-Solving and Data Analysis",
+          "section": "Math",
+          "skill": "Percentages"
+        },
+        "math-problem-solving-and-data-analysis-probability": {
+          "domain": "Problem-Solving and Data Analysis",
+          "section": "Math",
+          "skill": "Probability"
+        },
+        "math-problem-solving-and-data-analysis-ratios-and-rates": {
+          "domain": "Problem-Solving and Data Analysis",
+          "section": "Math",
+          "skill": "Ratios and rates"
+        },
+        "math-problem-solving-and-data-analysis-statistics": {
+          "domain": "Problem-Solving and Data Analysis",
+          "section": "Math",
+          "skill": "Statistics"
+        },
+        "reading-and-writing-craft-and-structure-cross-text-connections": {
+          "domain": "Craft and Structure",
+          "section": "Reading and Writing",
+          "skill": "Cross-text connections"
+        },
+        "reading-and-writing-craft-and-structure-text-purpose": {
+          "domain": "Craft and Structure",
+          "section": "Reading and Writing",
+          "skill": "Text purpose"
+        },
+        "reading-and-writing-craft-and-structure-text-structure": {
+          "domain": "Craft and Structure",
+          "section": "Reading and Writing",
+          "skill": "Text structure"
+        },
+        "reading-and-writing-craft-and-structure-words-in-context": {
+          "domain": "Craft and Structure",
+          "section": "Reading and Writing",
+          "skill": "Words in context"
+        },
+        "reading-and-writing-expression-of-ideas-rhetorical-synthesis": {
+          "domain": "Expression of Ideas",
+          "section": "Reading and Writing",
+          "skill": "Rhetorical synthesis"
+        },
+        "reading-and-writing-expression-of-ideas-transitions": {
+          "domain": "Expression of Ideas",
+          "section": "Reading and Writing",
+          "skill": "Transitions"
+        },
+        "reading-and-writing-information-and-ideas-central-ideas": {
+          "domain": "Information and Ideas",
+          "section": "Reading and Writing",
+          "skill": "Central ideas"
+        },
+        "reading-and-writing-information-and-ideas-inferences": {
+          "domain": "Information and Ideas",
+          "section": "Reading and Writing",
+          "skill": "Inferences"
+        },
+        "reading-and-writing-information-and-ideas-textual-evidence": {
+          "domain": "Information and Ideas",
+          "section": "Reading and Writing",
+          "skill": "Textual evidence"
+        },
+        "reading-and-writing-standard-english-conventions-apostrophes": {
+          "domain": "Standard English Conventions",
+          "section": "Reading and Writing",
+          "skill": "Apostrophes"
+        },
+        "reading-and-writing-standard-english-conventions-modifier-placement": {
+          "domain": "Standard English Conventions",
+          "section": "Reading and Writing",
+          "skill": "Modifier placement"
+        },
+        "reading-and-writing-standard-english-conventions-sentence-boundaries": {
+          "domain": "Standard English Conventions",
+          "section": "Reading and Writing",
+          "skill": "Sentence boundaries"
+        },
+        "reading-and-writing-standard-english-conventions-subject-verb-agreement": {
+          "domain": "Standard English Conventions",
+          "section": "Reading and Writing",
+          "skill": "Subject-verb agreement"
+        }
+      }
+    },
+    "sat": {
+      "file": "sat",
+      "skills": {
+        "math-advanced-math-equivalent-expressions": {
+          "domain": "Advanced Math",
+          "section": "Math",
+          "skill": "Equivalent expressions"
+        },
+        "math-advanced-math-nonlinear-equations": {
+          "domain": "Advanced Math",
+          "section": "Math",
+          "skill": "Nonlinear equations"
+        },
+        "math-advanced-math-nonlinear-functions": {
+          "domain": "Advanced Math",
+          "section": "Math",
+          "skill": "Nonlinear functions"
+        },
+        "math-algebra-linear-equations": {
+          "domain": "Algebra",
+          "section": "Math",
+          "skill": "Linear equations"
+        },
+        "math-algebra-linear-functions": {
+          "domain": "Algebra",
+          "section": "Math",
+          "skill": "Linear functions"
+        },
+        "math-algebra-linear-inequalities": {
+          "domain": "Algebra",
+          "section": "Math",
+          "skill": "Linear inequalities"
+        },
+        "math-algebra-systems-of-equations": {
+          "domain": "Algebra",
+          "section": "Math",
+          "skill": "Systems of equations"
+        },
+        "math-geometry-and-trigonometry-area-and-volume": {
+          "domain": "Geometry and Trigonometry",
+          "section": "Math",
+          "skill": "Area and volume"
+        },
+        "math-geometry-and-trigonometry-circles": {
+          "domain": "Geometry and Trigonometry",
+          "section": "Math",
+          "skill": "Circles"
+        },
+        "math-geometry-and-trigonometry-lines-and-angles": {
+          "domain": "Geometry and Trigonometry",
+          "section": "Math",
+          "skill": "Lines and angles"
+        },
+        "math-geometry-and-trigonometry-right-triangle-trigonometry": {
+          "domain": "Geometry and Trigonometry",
+          "section": "Math",
+          "skill": "Right triangle trigonometry"
+        },
+        "math-geometry-and-trigonometry-similar-triangles": {
+          "domain": "Geometry and Trigonometry",
+          "section": "Math",
+          "skill": "Similar triangles"
+        },
+        "math-problem-solving-and-data-analysis-conditional-probability": {
+          "domain": "Problem-Solving and Data Analysis",
+          "section": "Math",
+          "skill": "Conditional probability"
+        },
+        "math-problem-solving-and-data-analysis-inference-from-samples": {
+          "domain": "Problem-Solving and Data Analysis",
+          "section": "Math",
+          "skill": "Inference from samples"
+        },
+        "math-problem-solving-and-data-analysis-percentages": {
+          "domain": "Problem-Solving and Data Analysis",
+          "section": "Math",
+          "skill": "Percentages"
+        },
+        "math-problem-solving-and-data-analysis-ratios-and-rates": {
+          "domain": "Problem-Solving and Data Analysis",
+          "section": "Math",
+          "skill": "Ratios and rates"
+        },
+        "math-problem-solving-and-data-analysis-statistics": {
+          "domain": "Problem-Solving and Data Analysis",
+          "section": "Math",
+          "skill": "Statistics"
+        },
+        "reading-and-writing-craft-and-structure-cross-text-connections": {
+          "domain": "Craft and Structure",
+          "section": "Reading and Writing",
+          "skill": "Cross-text connections"
+        },
+        "reading-and-writing-craft-and-structure-text-purpose": {
+          "domain": "Craft and Structure",
+          "section": "Reading and Writing",
+          "skill": "Text purpose"
+        },
+        "reading-and-writing-craft-and-structure-text-structure": {
+          "domain": "Craft and Structure",
+          "section": "Reading and Writing",
+          "skill": "Text structure"
+        },
+        "reading-and-writing-craft-and-structure-words-in-context": {
+          "domain": "Craft and Structure",
+          "section": "Reading and Writing",
+          "skill": "Words in context"
+        },
+        "reading-and-writing-expression-of-ideas-rhetorical-synthesis": {
+          "domain": "Expression of Ideas",
+          "section": "Reading and Writing",
+          "skill": "Rhetorical synthesis"
+        },
+        "reading-and-writing-expression-of-ideas-transitions": {
+          "domain": "Expression of Ideas",
+          "section": "Reading and Writing",
+          "skill": "Transitions"
+        },
+        "reading-and-writing-information-and-ideas-central-ideas": {
+          "domain": "Information and Ideas",
+          "section": "Reading and Writing",
+          "skill": "Central ideas"
+        },
+        "reading-and-writing-information-and-ideas-inferences": {
+          "domain": "Information and Ideas",
+          "section": "Reading and Writing",
+          "skill": "Inferences"
+        },
+        "reading-and-writing-information-and-ideas-textual-evidence": {
+          "domain": "Information and Ideas",
+          "section": "Reading and Writing",
+          "skill": "Textual evidence"
+        },
+        "reading-and-writing-standard-english-conventions-modifier-placement": {
+          "domain": "Standard English Conventions",
+          "section": "Reading and Writing",
+          "skill": "Modifier placement"
+        },
+        "reading-and-writing-standard-english-conventions-pronoun-clarity": {
+          "domain": "Standard English Conventions",
+          "section": "Reading and Writing",
+          "skill": "Pronoun clarity"
+        },
+        "reading-and-writing-standard-english-conventions-sentence-boundaries": {
+          "domain": "Standard English Conventions",
+          "section": "Reading and Writing",
+          "skill": "Sentence boundaries"
+        },
+        "reading-and-writing-standard-english-conventions-subject-verb-agreement": {
+          "domain": "Standard English Conventions",
+          "section": "Reading and Writing",
+          "skill": "Subject-verb agreement"
+        }
+      }
+    }
+  },
+  "schemaVersion": 1
+}

@@ -11,8 +11,10 @@ let package = Package(
             path: "Earnly",
             exclude: ["Assets.xcassets", "DesignSystem", "Integration", "Navigation", "Presentation",
                       "ContentView.swift", "EarnlyApp.swift"],
-            sources: ["Core", "Domain", "Data", "Services", "Infrastructure"]
+            sources: ["Core", "Domain", "Data", "Services", "Infrastructure"],
+            resources: [.process("ExamBanks")]
         ),
+        .executableTarget(name: "ValidateQuestionBank", dependencies: ["EarnlySystems"], path: "tools/ValidateQuestionBank"),
         .testTarget(
             name: "EarnlySystemsTests",
             dependencies: ["EarnlySystems"],

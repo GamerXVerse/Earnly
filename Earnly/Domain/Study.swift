@@ -6,6 +6,35 @@ public enum ExamType: Codable, Hashable, Sendable {
     case psat
     case act
     case ap(subjectCode: String)
+
+    public var title: String {
+        switch self {
+        case .sat: "SAT"
+        case .psat: "PSAT/NMSQT"
+        case .act: "ACT"
+        case .ap(let code): "AP \(code)"
+        }
+    }
+
+    public var bankCode: String {
+        switch self {
+        case .sat: "sat"
+        case .psat: "psat"
+        case .act: "act"
+        case .ap(let code): "ap:\(code)"
+        }
+    }
+
+    init?(bankCode: String) {
+        switch bankCode {
+        case "sat": self = .sat
+        case "psat": self = .psat
+        case "act": self = .act
+        default:
+            guard bankCode.range(of: "^ap:[a-z0-9]+(-[a-z0-9]+)*$", options: .regularExpression) != nil else { return nil }
+            self = .ap(subjectCode: String(bankCode.dropFirst(3)))
+        }
+    }
 }
 
 /// An empty set means the learner has yet to choose an exam.
@@ -99,11 +128,19 @@ public struct EarnlyQuestion: Codable, Equatable, Identifiable, Sendable {
     public let explanation: String
     public let satMetadata: SATMetadata?
     public let passage: String?
+    public let content: QuestionContent?
+    public let exhibit: QuestionExhibit?
+
+    public var curriculum: CurriculumTag? {
+        if let content { return content.curriculum }
+        return satMetadata.map { .init(section: $0.section.rawValue, domain: $0.domain.rawValue, skill: $0.skill) }
+    }
 
     public init(
         id: String, exam: ExamType, topic: String, difficulty: QuestionDifficulty,
         stem: String, options: [AnswerOption], correctAnswerID: AnswerOption.ID, explanation: String,
-        satMetadata: SATMetadata? = nil, passage: String? = nil
+        satMetadata: SATMetadata? = nil, passage: String? = nil,
+        content: QuestionContent? = nil, exhibit: QuestionExhibit? = nil
     ) {
         self.id = id
         self.exam = exam
@@ -115,6 +152,8 @@ public struct EarnlyQuestion: Codable, Equatable, Identifiable, Sendable {
         self.explanation = explanation
         self.satMetadata = satMetadata
         self.passage = passage
+        self.content = content
+        self.exhibit = exhibit
     }
 
     var isValid: Bool {
@@ -122,5 +161,7 @@ public struct EarnlyQuestion: Codable, Equatable, Identifiable, Sendable {
             && Set(options.map(\.id)).count == options.count
             && options.contains { $0.id == correctAnswerID }
             && (satMetadata == nil || isValidSATItem)
+            && (content == nil || content?.curriculum.isValid == true)
+            && (exhibit == nil || exhibit?.isValid == true)
     }
 }
