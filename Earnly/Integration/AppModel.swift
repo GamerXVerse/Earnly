@@ -1,3 +1,4 @@
+import EarnlySystems
 import Foundation
 import Observation
 
@@ -28,6 +29,65 @@ final class AppModel {
     private(set) var reconciliationsInProgress = 0
     private(set) var rewardInFlight: Set<UUID> = []
     private(set) var rewardFailure: ServiceFailure?
+
+    enum SATPrefetchState { case idle, loading, ready, fallback }
+    private(set) var satPrefetchState: SATPrefetchState = .idle
+    private(set) var isChangingSATConsent = false
+    private(set) var satConsentError: String?
+    @ObservationIgnored private var satPrefetch: Task<Void, Never>?
+    @ObservationIgnored private var nextSATPrefetch = Date.distantPast
+
+    var satAIAvailable: Bool { (service as? NativeScreenTimeService)?.groqClient != nil }
+    var satConsentEnabled: Bool { snapshot?.productionDashboard?.satConsentEnabled == true }
+    var satPerformance: [SATPerformance] { snapshot?.productionDashboard?.satPerformance ?? [] }
+
+    func setSATConsent(_ enabled: Bool) async {
+        guard let native = service as? NativeScreenTimeService, !isChangingSATConsent,
+              !enabled || satAIAvailable else { return }
+        isChangingSATConsent = true
+        satConsentError = nil
+        defer { isChangingSATConsent = false }
+        if !enabled {
+            satPrefetch?.cancel()
+            satPrefetchState = .idle
+        }
+        do {
+            try await native.practiceSystem.setSATConsent(enabled)
+            await refreshSnapshot()
+            if enabled {
+                nextSATPrefetch = .distantPast
+                prefetchSATPractice()
+            }
+        } catch {
+            satConsentError = "Earnly couldn't save your AI practice setting."
+        }
+    }
+
+    func prefetchSATPractice() {
+        guard satConsentEnabled, satPrefetch == nil, Date() >= nextSATPrefetch,
+              let native = service as? NativeScreenTimeService, let client = native.groqClient else { return }
+        satPrefetch = Task {
+            defer { satPrefetch = nil }
+            guard let plan = await native.practiceSystem.satGenerationPlan(), !Task.isCancelled else { return }
+            satPrefetchState = .loading
+            var wait: TimeInterval = 90
+            do {
+                let candidates = try await client.generate(recipes: plan.recipes)
+                try Task.checkCancellation()
+                let added = try await native.practiceSystem.cacheSATCandidates(candidates, for: plan)
+                guard !Task.isCancelled else { return }
+                satPrefetchState = added > 0 ? .ready : .fallback
+            } catch {
+                guard !Task.isCancelled else { return }
+                if case GroqPracticeClient.Failure.rejected(429, let retryAfter) = error,
+                   let retryAfter, retryAfter.isFinite {
+                    wait = min(86400, max(wait, retryAfter))
+                }
+                satPrefetchState = .fallback
+            }
+            nextSATPrefetch = Date().addingTimeInterval(wait)
+        }
+    }
 
     var profile: PreviewStudyProfile
     private(set) var hasCompletedOnboarding: Bool

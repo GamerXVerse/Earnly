@@ -1,6 +1,10 @@
-// Optional team selection for local development. Xcode Cloud supplies its signing team.
-#include? "Signing.local.xcconfig"
-
 // Runtime metadata for the host and extensions that use the shared container.
 EARNLY_HOST_BUNDLE_ID = com.earnly-testing-secure.app
 EARNLY_APP_GROUP_ID = group.com.earnly-testing-secure.app
+
+
+// Existing builds use Family Controls and App Groups. Configured AI builds opt into App Attest.
+EARNLY_HOST_ENTITLEMENTS = EarnlyExtensions/FamilyControlsAppGroup.entitlements
+
+// Optional local team and AI endpoint configuration. Xcode Cloud supplies its signing team.
+#include? "Signing.local.xcconfig"

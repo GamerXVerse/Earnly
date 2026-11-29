@@ -112,6 +112,8 @@ public struct DashboardSnapshot: Equatable, Sendable {
     public let canStartPractice: Bool
     public let canResumePractice: Bool
     public let recentRewards: [RewardTransaction]
+    public var satPerformance: [SATPerformance] = []
+    public var satConsentEnabled = false
     public internal(set) var restrictionStatus: DashboardRestrictionStatus
 
     public var remainingAllowanceSeconds: Int? { nil }

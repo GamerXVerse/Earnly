@@ -10,6 +10,8 @@ struct LocalState: Codable, Equatable, Sendable {
     var sessions: [UUID: PracticeSession] = [:]
     var ledger = RewardLedger()
     var practiceSessionID: UUID?
+    var satConsentID: UUID?
+    var satCandidates: [SATMathCandidate]?
 
     var incompleteSession: PracticeSession? {
         let id = practiceSessionID ?? lifecycle.stage.activeSessionID
@@ -48,7 +50,7 @@ struct LocalState: Codable, Equatable, Sendable {
     }
 
     enum CodingKeys: String, CodingKey {
-        case version, profile, policy, selection, lifecycle, sessions, ledger, practiceSessionID
+        case version, profile, policy, selection, lifecycle, sessions, ledger, practiceSessionID, satConsentID, satCandidates
     }
 
     var isValid: Bool {

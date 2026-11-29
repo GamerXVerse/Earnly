@@ -24,6 +24,9 @@ extension NativeScreenTimeService: DevelopmentDataResetting {
 final class NativeScreenTimeService: ScreenTimeServicing {
     let isSimulated = false
     private let engine: AppleScreenTimeEngine
+    let groqClient = GroqPracticeClient()
+
+    var practiceSystem: EarnlySystem { engine.system }
     private var draft: (id: UUID, selection: FamilyActivitySelection)?
 
     init(engine: AppleScreenTimeEngine) {
@@ -136,6 +139,13 @@ final class NativeScreenTimeService: ScreenTimeServicing {
             Self.practice(try await engine.submitAnswer(
                 sessionID: sessionID, questionID: questionID, answerID: answerID
             ))
+        }
+    }
+
+    func submitAnswer(sessionID: UUID, questionID: String, answerID: String, responseSeconds: TimeInterval) async throws -> PracticeSnapshot {
+        try await translated {
+            Self.practice(try await engine.system.submitAnswer(sessionID: sessionID, questionID: questionID,
+                                                               answerID: answerID, responseSeconds: responseSeconds))
         }
     }
 
@@ -272,9 +282,11 @@ final class NativeScreenTimeService: ScreenTimeServicing {
             id: session.id,
             questions: session.questions.map { question in
                 PracticeQuestion(
-                    id: question.id, label: question.topic, stem: question.stem,
+                    id: question.id, label: question.topic,
+                    stem: [question.passage, question.stem].compactMap { $0 }.joined(separator: "\n\n"),
                     options: question.options.map { PracticeOption(id: $0.id, text: $0.text) },
-                    correctAnswerID: question.correctAnswerID, explanation: question.explanation
+                    correctAnswerID: question.correctAnswerID, explanation: question.explanation,
+                    provenance: question.satMetadata?.provenance
                 )
             },
             attempts: session.attempts.map {

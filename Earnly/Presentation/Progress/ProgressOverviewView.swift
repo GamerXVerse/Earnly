@@ -1,3 +1,4 @@
+import EarnlySystems
 import SwiftUI
 import Charts
 
@@ -7,13 +8,14 @@ struct ProgressOverviewView: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        ProgressContent(state: model.dashboardState)
+        ProgressContent(state: model.dashboardState, satPerformance: model.satPerformance)
     }
 }
 
 /// Presentation-only so every state can be previewed without a service.
 struct ProgressContent: View {
     let state: DashboardViewState
+    var satPerformance: [SATPerformance] = []
 
     private struct DayTotal: Identifiable {
         let day: Date
@@ -84,6 +86,8 @@ struct ProgressContent: View {
                 }
             }
 
+            if !satPerformance.isEmpty { satBreakdown }
+
             if days.count > 1 { chart }
 
             EarnlyDivider()
@@ -109,6 +113,25 @@ struct ProgressContent: View {
                     .accessibilityValue("Earned \(DurationFormat.spoken(seconds: entry.rewardSeconds)). \(entry.correct) of \(entry.total) correct.")
                     EarnlyDivider()
                 }
+            }
+        }
+    }
+
+    private var satBreakdown: some View {
+        VStack(alignment: .leading, spacing: EarnlySpacing.sm) {
+            EarnlySectionHeader("SAT accuracy by domain")
+            ForEach(satPerformance.filter { $0.skill == nil }, id: \.domain) { domain in
+                DisclosureGroup {
+                    ForEach(satPerformance.filter { $0.domain == domain.domain && $0.skill != nil }, id: \.skill) { skill in
+                        Text("\(skill.skill ?? "") · \(skill.correct) of \(skill.answered) correct")
+                            .font(EarnlyFont.secondary)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                } label: {
+                    Text("\(domain.domain.rawValue) · \(domain.correct) of \(domain.answered) correct")
+                        .font(EarnlyFont.body)
+                }
+                .padding(.vertical, EarnlySpacing.xs)
             }
         }
     }

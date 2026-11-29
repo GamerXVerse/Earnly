@@ -46,6 +46,7 @@
 		8007B3158FC4C57F7E3E3A74 /* PreviewStudyProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0CB06C283C7843C6C1A9EA2 /* PreviewStudyProfile.swift */; };
 		85009DF9ACE35E6D2D3D48FA /* ScreenTimeService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6A1152547E0852C2D8FFB11 /* ScreenTimeService.swift */; };
 		883A95AE620FAD57822903AE /* DevelopmentScreenTimeService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C983AE783028477B43D093E /* DevelopmentScreenTimeService.swift */; };
+		8A0886F8C8AC53F2ACFC9B78 /* SATPersonalizationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD573EED7D230EA1B2E818BB /* SATPersonalizationTests.swift */; };
 		8A472D014ECE81F1695B3F9C /* EarnlyActivityMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA95668C1DA95EA683C64997 /* EarnlyActivityMonitor.swift */; };
 		9391D2E96D8A2BD9CC09C7BF /* EarnlyProgressBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9D3E2036CD080F49881A0FB /* EarnlyProgressBar.swift */; };
 		95CE030404B62F0462428736 /* IntroStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0E8F5BE36C68B85337310D /* IntroStep.swift */; };
@@ -67,6 +68,7 @@
 		E21EB22AB1B5CA50AC17CADB /* LifecycleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDBCE4039099EFB005329DF9 /* LifecycleTests.swift */; };
 		E797657DC9B6F769588A805D /* SelectionStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DCB242DC960520C282499D5 /* SelectionStep.swift */; };
 		E7BDE089530E2473D859AFAF /* PracticeHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF27BBC08EE1D661380600A8 /* PracticeHomeView.swift */; };
+		B7C0D08C98022CF6E31774BC /* GroqPracticeClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8C680BDA88F131E50FDBBA3 /* GroqPracticeClient.swift */; };
 		EDDEA1B2B9FED82CDB10C5B5 /* HowItWorksStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E8DC1B69ECD556B6E140D76 /* HowItWorksStep.swift */; };
 		F15E6911EC0114FCB3AD1635 /* DashboardPresentationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31AA7CED4CB93BA154AEC5CC /* DashboardPresentationTests.swift */; };
 		F477AD7B53437ABB33808D06 /* TodayDashboardContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5869775CC40908C8D6E0F56D /* TodayDashboardContent.swift */; };
@@ -173,6 +175,7 @@
 		9E3E94CD2E3403C728C6F852 /* DashboardPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardPresentation.swift; sourceTree = "<group>"; };
 		A0EAEA59796982C62C668848 /* OnboardingFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingFlowView.swift; sourceTree = "<group>"; };
 		A6A0878AA12FC5D273716A3E /* EarnlyShieldAction.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = EarnlyShieldAction.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		AD573EED7D230EA1B2E818BB /* SATPersonalizationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SATPersonalizationTests.swift; sourceTree = "<group>"; };
 		AE04521239F018FFC83AC94D /* EarnlyWordmark.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EarnlyWordmark.swift; sourceTree = "<group>"; };
 		B5A93DA9AA83754B6480055C /* AllowancePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AllowancePicker.swift; sourceTree = "<group>"; };
 		B6A1152547E0852C2D8FFB11 /* ScreenTimeService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenTimeService.swift; sourceTree = "<group>"; };
@@ -184,6 +187,7 @@
 		CA3E2CDEF7C75421DDB2570B /* AppRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRouter.swift; sourceTree = "<group>"; };
 		CA95668C1DA95EA683C64997 /* EarnlyActivityMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EarnlyActivityMonitor.swift; sourceTree = "<group>"; };
 		CDC1A63D422668CF078A66BF /* earnly-integration */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "earnly-integration"; path = .; sourceTree = SOURCE_ROOT; };
+		D8C680BDA88F131E50FDBBA3 /* GroqPracticeClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GroqPracticeClient.swift; sourceTree = "<group>"; };
 		D10C63CA86BA5ACF7EB24593 /* NativeScreenTimeService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeScreenTimeService.swift; sourceTree = "<group>"; };
 		D96CA69E7FD197FF00D77AAD /* NavigationAndPracticeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationAndPracticeTests.swift; sourceTree = "<group>"; };
 		E0947345DAD1EACC03D03670 /* AuthorizationPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthorizationPanel.swift; sourceTree = "<group>"; };
@@ -283,6 +287,7 @@
 				0CF593D58B5C03450480B9B9 /* AppModel.swift */,
 				9E3E94CD2E3403C728C6F852 /* DashboardPresentation.swift */,
 				4C983AE783028477B43D093E /* DevelopmentScreenTimeService.swift */,
+				D8C680BDA88F131E50FDBBA3 /* GroqPracticeClient.swift */,
 				D10C63CA86BA5ACF7EB24593 /* NativeScreenTimeService.swift */,
 				0AD56098473D357D91F1F99C /* PracticeFlowModel.swift */,
 				82DE438260CB7758884EA1FC /* ScreenTimeModels.swift */,
@@ -348,6 +353,7 @@
 			isa = PBXGroup;
 			children = (
 				1EEBDEB68EADAF9C60B35221 /* PolicyAndPracticeTests.swift */,
+				AD573EED7D230EA1B2E818BB /* SATPersonalizationTests.swift */,
 			);
 			path = Domain;
 			sourceTree = "<group>";
@@ -782,6 +788,7 @@
 				373ECA7257350CC4DB7AA8CA /* EarnlyTypography.swift in Sources */,
 				13085110AAAC69C1BAA6ADDA /* EarnlyWordmark.swift in Sources */,
 				7BA126C000BA6806AE9CA896 /* ExamSelectionStep.swift in Sources */,
+				B7C0D08C98022CF6E31774BC /* GroqPracticeClient.swift in Sources */,
 				EDDEA1B2B9FED82CDB10C5B5 /* HowItWorksStep.swift in Sources */,
 				95CE030404B62F0462428736 /* IntroStep.swift in Sources */,
 				0182B4608C3200E4A7C7877E /* MainTabView.swift in Sources */,
@@ -826,6 +833,7 @@
 				6EFB377A5417F2CE44B9EED8 /* NavigationAndPracticeTests.swift in Sources */,
 				7A49DD549C1C468BBC1A4B1D /* PersistenceTests.swift in Sources */,
 				7C6B9C86D36CE9A25BA7B01E /* PolicyAndPracticeTests.swift in Sources */,
+				8A0886F8C8AC53F2ACFC9B78 /* SATPersonalizationTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -902,8 +910,9 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = EarnlyExtensions/FamilyControlsAppGroup.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = "$(EARNLY_HOST_ENTITLEMENTS)";
 				CODE_SIGN_IDENTITY = "$(inherited)";
+				EARNLY_APP_ATTEST_ENVIRONMENT = production;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Config/Earnly-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Earnly;
@@ -1027,8 +1036,9 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = EarnlyExtensions/FamilyControlsAppGroup.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = "$(EARNLY_HOST_ENTITLEMENTS)";
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				EARNLY_APP_ATTEST_ENVIRONMENT = development;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Config/Earnly-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = Earnly;

@@ -35,13 +35,16 @@ targets:
         embed: true
     settings:
       configs:
+        Debug:
+          EARNLY_APP_ATTEST_ENVIRONMENT: development
         Release:
+          EARNLY_APP_ATTEST_ENVIRONMENT: production
           CODE_SIGN_IDENTITY: "$(inherited)"
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.earnly-testing-secure.app
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_FILE: Config/Earnly-Info.plist
-        "CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]": EarnlyExtensions/FamilyControlsAppGroup.entitlements
+        "CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]": "$(EARNLY_HOST_ENTITLEMENTS)"
         SUPPORTS_MACCATALYST: NO
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.education
         INFOPLIST_KEY_CFBundleDisplayName: Earnly

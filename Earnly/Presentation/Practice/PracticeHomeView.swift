@@ -5,6 +5,7 @@ import SwiftUI
 struct PracticeHomeView: View {
     @Environment(AppModel.self) private var model
     @Environment(AppRouter.self) private var router
+    @State private var isConfirmingSATConsent = false
 
     var body: some View {
         let state = model.dashboardState
@@ -39,6 +40,16 @@ struct PracticeHomeView: View {
                                 .frame(minHeight: EarnlyGeometry.minTouchTarget)
                         }
                         Text(model.profile.examSummary).font(EarnlyFont.body).foregroundStyle(EarnlyColor.ink)
+                        if model.profile.selectedExams.isEmpty || model.profile.selectedExams.contains(.sat) {
+                            Text("Earnly publishes its own SAT-style practice questions.")
+                                .font(EarnlyFont.caption).foregroundStyle(EarnlyColor.inkSecondary)
+                        }
+                    }
+
+                    if model.satConsentEnabled || (model.satAIAvailable
+                        && (model.profile.selectedExams.isEmpty || model.profile.selectedExams.contains(.sat))) {
+                        EarnlyDivider()
+                        personalization
                     }
 
                     if model.isSimulated {
@@ -52,6 +63,40 @@ struct PracticeHomeView: View {
             }
             .background(EarnlyColor.canvas)
             .toolbar(.hidden, for: .navigationBar)
+            .task(id: model.satConsentEnabled) { model.prefetchSATPractice() }
+        }
+    }
+
+    private var personalization: some View {
+        VStack(alignment: .leading, spacing: EarnlySpacing.sm) {
+            Toggle("AI-personalized SAT practice", isOn: Binding(
+                get: { model.satConsentEnabled },
+                set: { enabled in
+                    if enabled { isConfirmingSATConsent = true }
+                    else { Task { await model.setSATConsent(false) } }
+                }
+            ))
+            .disabled(model.isChangingSATConsent)
+            .confirmationDialog("Allow AI-personalized practice?", isPresented: $isConfirmingSATConsent, titleVisibility: .visible) {
+                Button("I’m 18 or older and agree") { Task { await model.setSATConsent(true) } }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("Earnly sends selected SAT math topics and difficulty levels to Groq. Answers and practice history stay on this device. You can turn this off at any time.")
+            }
+            Text("Groq-hosted AI practice is optional and available to adults. You can always practice from the offline bank.")
+                .font(EarnlyFont.secondary).foregroundStyle(EarnlyColor.inkSecondary)
+            if let error = model.satConsentError {
+                Text(error).font(EarnlyFont.secondary).foregroundStyle(EarnlyColor.inkSecondary)
+            }
+            if model.satConsentEnabled && !model.satAIAvailable {
+                Text("This build uses the offline practice bank.")
+            } else if model.satConsentEnabled {
+                switch model.satPrefetchState {
+                case .loading: ProgressView("Preparing questions for a future session")
+                case .fallback: Text("Online questions are unavailable. You can practice with the offline bank.")
+                case .idle, .ready: EmptyView()
+                }
+            }
         }
     }
 

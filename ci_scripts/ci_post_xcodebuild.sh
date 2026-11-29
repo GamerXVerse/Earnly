@@ -7,6 +7,7 @@ set -eu
 
 exec /usr/bin/python3 - "$CI_ARCHIVE_PATH" <<'PYTHON'
 import plistlib
+import re
 import sys
 from pathlib import Path
 
@@ -45,6 +46,10 @@ extensions = (
 )
 try:
     host = read_bundle(app, "Earnly")
+    forbidden = re.compile(rb"GROQ_API_KEY|gsk_[A-Za-z0-9_-]{32,}")
+    for artifact in app.rglob("*"):
+        if artifact.is_file() and forbidden.search(artifact.read_bytes()):
+            raise ValueError(f"{artifact.name}: Groq credential marker found in app contents")
     for suffix, display_name, point, principal_class in extensions:
         target = f"Earnly{suffix}"
         bundle = app / "PlugIns" / f"{target}.appex"
@@ -69,5 +74,5 @@ try:
 except (OSError, plistlib.InvalidFileException, ValueError) as error:
     sys.exit(f"Archive metadata validation failed: {error}")
 
-print("Archive metadata validated for Earnly and its three Screen Time extensions.")
+print("Archive metadata and Groq credential exclusion validated for Earnly and its three Screen Time extensions.")
 PYTHON

@@ -4,5 +4,7 @@
 <dict>
 	<key>EarnlyAppGroupIdentifier</key>
 	<string>$(EARNLY_APP_GROUP_ID)</string>
+	<key>EarnlyPracticeBackendURL</key>
+	<string>$(EARNLY_PRACTICE_BACKEND_URL)</string>
 </dict>
 </plist>

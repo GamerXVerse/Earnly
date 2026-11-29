@@ -94,6 +94,12 @@ struct PracticeQuestion: Equatable, Identifiable {
     let options: [PracticeOption]
     let correctAnswerID: String
     let explanation: String
+
+    var isAIGenerated: Bool {
+        // The native mapper supplies this from persisted provenance.
+        provenance == .groqTemplate
+    }
+    var provenance: SATProvenance? = nil
 }
 
 struct PracticeAttempt: Equatable {

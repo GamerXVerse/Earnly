@@ -10,6 +10,7 @@ final class PracticeFlowModel {
     enum Phase: Equatable { case loading, failed(ServiceFailure), answering, submitted, completed }
 
     @ObservationIgnored private let app: AppModel
+    @ObservationIgnored private var questionOpenedAt = ContinuousClock.now
     private(set) var phase: Phase = .loading
     private(set) var session: PracticeSnapshot?
     private(set) var selectedAnswerID: String?
@@ -42,7 +43,9 @@ final class PracticeFlowModel {
             let started = try await app.service.startPractice()
             session = started
             await app.refreshSnapshot()
+            questionOpenedAt = .now
             phase = started.isComplete ? .completed : .answering
+            app.prefetchSATPractice()
         } catch let failure as ServiceFailure {
             phase = .failed(failure)
         } catch {
@@ -60,7 +63,10 @@ final class PracticeFlowModel {
         isSubmitting = true
         defer { isSubmitting = false }
         do {
-            let updated = try await app.service.submitAnswer(sessionID: session.id, questionID: question.id, answerID: answer)
+            let elapsed = questionOpenedAt.duration(to: .now).components
+            let seconds = Double(elapsed.seconds) + Double(elapsed.attoseconds) / 1e18
+            let updated = try await app.service.submitAnswer(sessionID: session.id, questionID: question.id,
+                                                             answerID: answer, responseSeconds: seconds)
             self.session = updated
             lastAttempt = updated.attempts.first { $0.questionID == question.id }
             feedbackQuestion = question
@@ -82,7 +88,9 @@ final class PracticeFlowModel {
         if session.isComplete {
             phase = .completed
             await app.completeReward(sessionID: session.id)
+            app.prefetchSATPractice()
         } else {
+            questionOpenedAt = .now
             phase = .answering
         }
     }

@@ -19,6 +19,7 @@ public struct QuestionAttempt: Codable, Equatable, Identifiable, Sendable {
     public let answerID: AnswerOption.ID
     public let isCorrect: Bool
     public let submittedAt: Date
+    public let responseSeconds: TimeInterval?
 }
 
 /// Captures the exact question set and reward terms in effect when practice begins.
@@ -46,7 +47,7 @@ public struct PracticeSession: Codable, Equatable, Identifiable, Sendable {
         rewardMinutes = policy.rewardedMinutes
     }
 
-    mutating func submit(questionID: EarnlyQuestion.ID, answerID: AnswerOption.ID, at date: Date) throws {
+    mutating func submit(questionID: EarnlyQuestion.ID, answerID: AnswerOption.ID, at date: Date, responseSeconds: TimeInterval? = nil) throws {
         if let previous = attempts.first(where: { $0.questionID == questionID }) {
             guard previous.answerID == answerID else { throw PracticeError.alreadyAnswered }
             return
@@ -57,8 +58,9 @@ public struct PracticeSession: Codable, Equatable, Identifiable, Sendable {
         }
         guard question.options.contains(where: { $0.id == answerID }) else { throw PracticeError.unknownAnswer }
         guard date >= (attempts.last?.submittedAt ?? startedAt) else { throw PracticeError.invalidTimestamp }
+        guard responseSeconds.map({ $0.isFinite && $0 >= 0 }) != false else { throw PracticeError.invalidTimestamp }
         attempts.append(.init(questionID: questionID, answerID: answerID,
-                              isCorrect: answerID == question.correctAnswerID, submittedAt: date))
+                              isCorrect: answerID == question.correctAnswerID, submittedAt: date, responseSeconds: responseSeconds))
         if attempts.count == questions.count { completedAt = date }
     }
 
@@ -72,7 +74,7 @@ public struct PracticeSession: Codable, Equatable, Identifiable, Sendable {
         replay.completedAt = nil
         do {
             for attempt in attempts {
-                try replay.submit(questionID: attempt.questionID, answerID: attempt.answerID, at: attempt.submittedAt)
+                try replay.submit(questionID: attempt.questionID, answerID: attempt.answerID, at: attempt.submittedAt, responseSeconds: attempt.responseSeconds)
             }
         } catch {
             return false

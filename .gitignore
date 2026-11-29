@@ -6,3 +6,7 @@ xcuserdata/
 Config/Signing.local.xcconfig
 .swiftpm/
 .build/
+
+backend/node_modules/
+backend/.vercel/
+backend/.env*

@@ -97,10 +97,13 @@ public struct EarnlyQuestion: Codable, Equatable, Identifiable, Sendable {
     public let options: [AnswerOption]
     public let correctAnswerID: AnswerOption.ID
     public let explanation: String
+    public let satMetadata: SATMetadata?
+    public let passage: String?
 
     public init(
         id: String, exam: ExamType, topic: String, difficulty: QuestionDifficulty,
-        stem: String, options: [AnswerOption], correctAnswerID: AnswerOption.ID, explanation: String
+        stem: String, options: [AnswerOption], correctAnswerID: AnswerOption.ID, explanation: String,
+        satMetadata: SATMetadata? = nil, passage: String? = nil
     ) {
         self.id = id
         self.exam = exam
@@ -110,11 +113,14 @@ public struct EarnlyQuestion: Codable, Equatable, Identifiable, Sendable {
         self.options = options
         self.correctAnswerID = correctAnswerID
         self.explanation = explanation
+        self.satMetadata = satMetadata
+        self.passage = passage
     }
 
     var isValid: Bool {
         !id.isEmpty && !stem.isEmpty && options.count >= 2
             && Set(options.map(\.id)).count == options.count
             && options.contains { $0.id == correctAnswerID }
+            && (satMetadata == nil || isValidSATItem)
     }
 }

@@ -10,7 +10,7 @@ public actor EarnlySystem: PracticeSessionManaging, RewardManaging, ProfilePersi
 
     public init(
         fileURL: URL,
-        questions: any QuestionProviding = DemoQuestions(),
+        questions: any QuestionProviding = SATCatalog(),
         provenance: DataProvenance,
         now: @escaping @Sendable () -> Date = Date.init
     ) throws {
@@ -76,6 +76,8 @@ public actor EarnlySystem: PracticeSessionManaging, RewardManaging, ProfilePersi
             canStartPractice: state.incompleteSession == nil && (try? practiceQuestions(policy: state.policy)) != nil,
             canResumePractice: state.incompleteSession != nil,
             recentRewards: Array(rewards.prefix(20)),
+            satPerformance: practiceHistory.performance,
+            satConsentEnabled: state.satConsentID != nil,
             restrictionStatus: dashboardRestrictionStatus()
         )
     }
@@ -399,15 +401,65 @@ public actor EarnlySystem: PracticeSessionManaging, RewardManaging, ProfilePersi
         return selected
     }
 
+    private var practiceHistory: SATPracticeHistory {
+        SATPracticeHistory(sessions: Array(state.sessions.values))
+    }
+
+    public func setSATConsent(_ enabled: Bool) throws {
+        guard enabled != (state.satConsentID != nil) else { return }
+        var next = state
+        next.satConsentID = enabled ? UUID() : nil
+        next.satCandidates = nil
+        try commit(next)
+    }
+
+    public func satGenerationPlan() -> SATGenerationPlan? {
+        guard let consentID = state.satConsentID,
+              state.profile.exams.isEmpty || state.profile.exams.contains(.sat),
+              (state.satCandidates?.count ?? 0) < 3 else { return nil }
+        return .init(consentID: consentID, recipes: practiceHistory.recipeTargets(preferred: state.profile.preferredDifficulty))
+    }
+
+    @discardableResult
+    public func cacheSATCandidates(_ candidates: [SATMathCandidate], for plan: SATGenerationPlan) throws -> Int {
+        guard state.satConsentID == plan.consentID, candidates.count == plan.recipes.count,
+              Set(candidates.map(\.recipe)) == Set(plan.recipes),
+              candidates.allSatisfy({ $0.validatedQuestion != nil }) else { return 0 }
+        var next = state
+        var cached = state.satCandidates ?? []
+        var stems = Set(state.sessions.values.flatMap(\.questions).map(\.stem))
+        stems.formUnion(cached.compactMap { $0.validatedQuestion?.stem })
+        let initialCount = cached.count
+        for candidate in candidates where cached.count < 9 && plan.recipes.contains(candidate.recipe) {
+            guard let item = candidate.validatedQuestion, stems.insert(item.stem).inserted else { continue }
+            cached.append(candidate)
+        }
+        guard cached.count > initialCount else { return 0 }
+        next.satCandidates = cached
+        try commit(next)
+        return cached.count - initialCount
+    }
+
     public func resumePractice() -> PracticeSession? { state.incompleteSession }
 
     public func startPractice() throws -> PracticeSession {
         if let session = state.incompleteSession { return session }
-        let session = try PracticeSession(id: UUID(), startedAt: now(),
-                                          questions: practiceQuestions(policy: state.policy), policy: state.policy)
+        let local = try practiceQuestions(policy: state.policy)
+        let selected: [EarnlyQuestion]
+        if questions is SATCatalog {
+            let pool = try questions.questions(for: state.profile, count: Int.max)
+            let cached = state.satConsentID == nil || !pool.contains(where: { $0.exam == .sat })
+                ? [] : (state.satCandidates ?? []).compactMap(\.validatedQuestion)
+            selected = practiceHistory.select(from: pool, cached: cached, count: state.policy.requiredQuestions,
+                                              preferred: state.profile.preferredDifficulty)
+        } else {
+            selected = local
+        }
+        let session = try PracticeSession(id: UUID(), startedAt: now(), questions: selected, policy: state.policy)
         var next = state
         next.sessions[session.id] = session
         next.practiceSessionID = session.id
+        next.satCandidates?.removeAll { candidate in selected.contains { $0.id == candidate.validatedQuestion?.id } }
         if case let .restricted(cycle) = state.lifecycle.stage {
             next.lifecycle.stage = .practicing(cycle, sessionID: session.id)
         }
@@ -421,6 +473,10 @@ public actor EarnlySystem: PracticeSessionManaging, RewardManaging, ProfilePersi
     }
 
     public func submitAnswer(sessionID: UUID, questionID: String, answerID: String) throws -> PracticeSession {
+        try submitAnswer(sessionID: sessionID, questionID: questionID, answerID: answerID, responseSeconds: nil)
+    }
+
+    public func submitAnswer(sessionID: UUID, questionID: String, answerID: String, responseSeconds: TimeInterval?) throws -> PracticeSession {
         var session = try session(id: sessionID)
         if session.isComplete {
             try session.submit(questionID: questionID, answerID: answerID, at: now())
@@ -428,7 +484,7 @@ public actor EarnlySystem: PracticeSessionManaging, RewardManaging, ProfilePersi
         }
         guard state.incompleteSession?.id == sessionID else { throw LifecycleError.invalidTransition }
         let submittedAt = max(session.attempts.last?.submittedAt ?? session.startedAt, now())
-        try session.submit(questionID: questionID, answerID: answerID, at: submittedAt)
+        try session.submit(questionID: questionID, answerID: answerID, at: submittedAt, responseSeconds: responseSeconds)
         var next = state
         next.sessions[sessionID] = session
         if session.isComplete {

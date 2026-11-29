@@ -114,6 +114,7 @@ protocol ScreenTimeServicing: AnyObject {
 
     func startPractice() async throws -> PracticeSnapshot
     func submitAnswer(sessionID: UUID, questionID: String, answerID: String) async throws -> PracticeSnapshot
+    func submitAnswer(sessionID: UUID, questionID: String, answerID: String, responseSeconds: TimeInterval) async throws -> PracticeSnapshot
     /// Idempotent per session: a repeat never creates another credit.
     func grantReward(sessionID: UUID) async throws -> ServiceSnapshot
     func retryPendingOperation() async throws -> ServiceSnapshot
@@ -129,6 +130,10 @@ protocol DevelopmentDataResetting {
 #endif
 
 extension ScreenTimeServicing {
+    func submitAnswer(sessionID: UUID, questionID: String, answerID: String, responseSeconds: TimeInterval) async throws -> PracticeSnapshot {
+        try await submitAnswer(sessionID: sessionID, questionID: questionID, answerID: answerID)
+    }
+
     func dashboardSnapshot() async -> DashboardSnapshot? { nil }
 
     func loadStudyProfile() async -> PreviewStudyProfile? { nil }

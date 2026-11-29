@@ -69,6 +69,10 @@ struct PracticeSessionView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: EarnlySpacing.lg) {
                         Text(question.label).earnlyOverline().foregroundStyle(EarnlyColor.brandText)
+                        if question.isAIGenerated {
+                            Text("Unofficial · AI-generated SAT-style practice")
+                                .font(EarnlyFont.caption).foregroundStyle(EarnlyColor.inkSecondary)
+                        }
                         QuestionStem(text: question.stem)
                         AnswerList(flow: flow)
                         if flow.phase == .submitted, let attempt = flow.lastAttempt {
