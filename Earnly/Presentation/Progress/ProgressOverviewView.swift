@@ -8,14 +8,14 @@ struct ProgressOverviewView: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        ProgressContent(state: model.dashboardState, satPerformance: model.satPerformance)
+        ProgressContent(state: model.dashboardState, examPerformance: model.examPerformance)
     }
 }
 
 /// Presentation-only so every state can be previewed without a service.
 struct ProgressContent: View {
     let state: DashboardViewState
-    var satPerformance: [SATPerformance] = []
+    var examPerformance: [ExamPerformance] = []
 
     private struct DayTotal: Identifiable {
         let day: Date
@@ -86,7 +86,7 @@ struct ProgressContent: View {
                 }
             }
 
-            if !satPerformance.isEmpty { satBreakdown }
+            if !examPerformance.isEmpty { examBreakdown }
 
             if days.count > 1 { chart }
 
@@ -117,18 +117,20 @@ struct ProgressContent: View {
         }
     }
 
-    private var satBreakdown: some View {
+    private var examBreakdown: some View {
         VStack(alignment: .leading, spacing: EarnlySpacing.sm) {
-            EarnlySectionHeader("SAT accuracy by domain")
-            ForEach(satPerformance.filter { $0.skill == nil }, id: \.domain) { domain in
+            EarnlySectionHeader("Accuracy by exam and domain")
+            ForEach(examPerformance.filter { $0.skill == nil }) { domain in
                 DisclosureGroup {
-                    ForEach(satPerformance.filter { $0.domain == domain.domain && $0.skill != nil }, id: \.skill) { skill in
+                    ForEach(examPerformance.filter {
+                        $0.exam == domain.exam && $0.section == domain.section && $0.domain == domain.domain && $0.skill != nil
+                    }) { skill in
                         Text("\(skill.skill ?? "") · \(skill.correct) of \(skill.answered) correct")
                             .font(EarnlyFont.secondary)
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
                 } label: {
-                    Text("\(domain.domain.rawValue) · \(domain.correct) of \(domain.answered) correct")
+                    Text("\(domain.exam.title) · \(domain.section) · \(domain.domain) · \(domain.correct) of \(domain.answered) correct")
                         .font(EarnlyFont.body)
                 }
                 .padding(.vertical, EarnlySpacing.xs)

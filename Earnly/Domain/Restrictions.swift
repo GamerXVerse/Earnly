@@ -113,6 +113,7 @@ public struct DashboardSnapshot: Equatable, Sendable {
     public let canResumePractice: Bool
     public let recentRewards: [RewardTransaction]
     public var satPerformance: [SATPerformance] = []
+    public var examPerformance: [ExamPerformance] = []
     public var satConsentEnabled = false
     public internal(set) var restrictionStatus: DashboardRestrictionStatus
 

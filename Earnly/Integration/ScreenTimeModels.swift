@@ -100,6 +100,8 @@ struct PracticeQuestion: Equatable, Identifiable {
         provenance == .groqTemplate
     }
     var provenance: SATProvenance? = nil
+    var passage: String? = nil
+    var exhibit: QuestionExhibit? = nil
 }
 
 struct PracticeAttempt: Equatable {

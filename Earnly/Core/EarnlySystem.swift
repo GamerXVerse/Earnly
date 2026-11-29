@@ -10,7 +10,7 @@ public actor EarnlySystem: PracticeSessionManaging, RewardManaging, ProfilePersi
 
     public init(
         fileURL: URL,
-        questions: any QuestionProviding = SATCatalog(),
+        questions: any QuestionProviding = ExamBank(),
         provenance: DataProvenance,
         now: @escaping @Sendable () -> Date = Date.init
     ) throws {
@@ -46,6 +46,10 @@ public actor EarnlySystem: PracticeSessionManaging, RewardManaging, ProfilePersi
         }
         let active: UsageCycle?
         if case let .available(cycle) = lifecycle.displayState { active = cycle } else { active = nil }
+        let exams = Set(state.sessions.values.flatMap { $0.questions.map(\.exam) })
+        let performance = exams.sorted { $0.bankCode < $1.bankCode }.flatMap { exam in
+            practiceHistory(for: exam).performance(exam: exam)
+        }
 
         return DashboardSnapshot(
             authorization: lifecycle.authorization,
@@ -76,7 +80,11 @@ public actor EarnlySystem: PracticeSessionManaging, RewardManaging, ProfilePersi
             canStartPractice: state.incompleteSession == nil && (try? practiceQuestions(policy: state.policy)) != nil,
             canResumePractice: state.incompleteSession != nil,
             recentRewards: Array(rewards.prefix(20)),
-            satPerformance: practiceHistory.performance,
+            satPerformance: performance.compactMap { row in
+                guard row.exam == .sat, let domain = SATDomain(rawValue: row.domain) else { return nil }
+                return .init(domain: domain, skill: row.skill, answered: row.answered, correct: row.correct)
+            },
+            examPerformance: performance,
             satConsentEnabled: state.satConsentID != nil,
             restrictionStatus: dashboardRestrictionStatus()
         )
@@ -391,7 +399,19 @@ public actor EarnlySystem: PracticeSessionManaging, RewardManaging, ProfilePersi
 
     private func practiceQuestions(policy: ScreenTimePolicy, profile: StudyProfile? = nil) throws -> [EarnlyQuestion] {
         let required = policy.requiredQuestions
-        let selected = Array(try questions.questions(for: profile ?? state.profile, count: required).prefix(required))
+        let profile = profile ?? state.profile
+        let selected: [EarnlyQuestion]
+        if let bank = questions as? ExamBank {
+            let pools = bank.practicePools(for: profile)
+            let smallest = pools.map { $0.questions.count }.min() ?? 0
+            guard smallest >= required else {
+                throw PracticeError.insufficientQuestions(required: required, available: smallest)
+            }
+            let next = pools.min { practiceOrder($0.exam) < practiceOrder($1.exam) }
+            selected = Array((next?.questions ?? []).prefix(required))
+        } else {
+            selected = Array(try questions.questions(for: profile, count: required).prefix(required))
+        }
         guard selected.count == required else {
             throw PracticeError.insufficientQuestions(required: required, available: selected.count)
         }
@@ -401,8 +421,13 @@ public actor EarnlySystem: PracticeSessionManaging, RewardManaging, ProfilePersi
         return selected
     }
 
-    private var practiceHistory: SATPracticeHistory {
-        SATPracticeHistory(sessions: Array(state.sessions.values))
+    private func practiceOrder(_ exam: ExamType) -> (Date, Int, String) {
+        let sessions = state.sessions.values.filter { $0.questions.contains { $0.exam == exam } }
+        return (sessions.map(\.startedAt).max() ?? .distantPast, sessions.count, exam.bankCode)
+    }
+
+    private func practiceHistory(for exam: ExamType) -> PracticeHistory {
+        PracticeHistory(sessions: Array(state.sessions.values), exam: exam)
     }
 
     public func setSATConsent(_ enabled: Bool) throws {
@@ -417,7 +442,7 @@ public actor EarnlySystem: PracticeSessionManaging, RewardManaging, ProfilePersi
         guard let consentID = state.satConsentID,
               state.profile.exams.isEmpty || state.profile.exams.contains(.sat),
               (state.satCandidates?.count ?? 0) < 3 else { return nil }
-        return .init(consentID: consentID, recipes: practiceHistory.recipeTargets(preferred: state.profile.preferredDifficulty))
+        return .init(consentID: consentID, recipes: practiceHistory(for: .sat).recipeTargets(preferred: state.profile.preferredDifficulty))
     }
 
     @discardableResult
@@ -446,12 +471,13 @@ public actor EarnlySystem: PracticeSessionManaging, RewardManaging, ProfilePersi
         if let session = state.incompleteSession { return session }
         let local = try practiceQuestions(policy: state.policy)
         let selected: [EarnlyQuestion]
-        if questions is SATCatalog {
-            let pool = try questions.questions(for: state.profile, count: Int.max)
-            let cached = state.satConsentID == nil || !pool.contains(where: { $0.exam == .sat })
-                ? [] : (state.satCandidates ?? []).compactMap(\.validatedQuestion)
-            selected = practiceHistory.select(from: pool, cached: cached, count: state.policy.requiredQuestions,
-                                              preferred: state.profile.preferredDifficulty)
+        if let bank = questions as? ExamBank, let exam = local.first?.exam,
+           let pool = bank.practicePools(for: state.profile).first(where: { $0.exam == exam })?.questions {
+            let satSelected = state.profile.exams.isEmpty || state.profile.exams.contains(.sat)
+            let cached = exam == .sat && satSelected && state.satConsentID != nil
+                ? (state.satCandidates ?? []).compactMap(\.validatedQuestion) : []
+            selected = practiceHistory(for: exam).select(from: pool, cached: cached, count: state.policy.requiredQuestions,
+                                                         preferred: state.profile.preferredDifficulty)
         } else {
             selected = local
         }

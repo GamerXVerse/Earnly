@@ -10,7 +10,7 @@ enum PreviewExam: String, CaseIterable, Identifiable, Hashable {
     var title: String {
         switch self {
         case .sat: return "SAT"
-        case .psat: return "PSAT"
+        case .psat: return "PSAT/NMSQT"
         case .act: return "ACT"
         case .ap: return "AP"
         }
@@ -20,7 +20,7 @@ enum PreviewExam: String, CaseIterable, Identifiable, Hashable {
         switch self {
         case .sat: return "Math, Reading & Writing"
         case .psat: return "Math, Reading & Writing"
-        case .act: return "English, Math, Reading, Science"
+        case .act: return "English, Math, Reading, Science (optional on the ACT)"
         case .ap: return "Choose individual exams"
         }
     }
@@ -66,6 +66,7 @@ final class PreviewStudyProfile {
     func toggle(_ subject: PreviewAPSubject) {
         if selectedAPSubjects.contains(subject) {
             selectedAPSubjects.remove(subject)
+            if selectedAPSubjects.isEmpty { selectedExams.remove(.ap) }
         } else {
             selectedAPSubjects.insert(subject)
             selectedExams.insert(.ap)
@@ -73,7 +74,7 @@ final class PreviewStudyProfile {
     }
 
     var hasConcreteExam: Bool {
-        !selectedExams.subtracting([.ap]).isEmpty || !selectedAPSubjects.isEmpty
+        !selectedExams.subtracting([.ap]).isEmpty
     }
 
     /// Ordered selections for display.

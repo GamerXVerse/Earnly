@@ -277,18 +277,19 @@ final class NativeScreenTimeService: ScreenTimeServicing {
         }
     }
 
+    static func practiceQuestion(_ question: EarnlyQuestion) -> PracticeQuestion {
+        PracticeQuestion(
+            id: question.id, label: "\(question.exam.title) · \(question.topic)",
+            stem: question.stem, options: question.options.map { PracticeOption(id: $0.id, text: $0.text) },
+            correctAnswerID: question.correctAnswerID, explanation: question.explanation,
+            provenance: question.satMetadata?.provenance, passage: question.passage, exhibit: question.exhibit
+        )
+    }
+
     private static func practice(_ session: PracticeSession) -> PracticeSnapshot {
         PracticeSnapshot(
             id: session.id,
-            questions: session.questions.map { question in
-                PracticeQuestion(
-                    id: question.id, label: question.topic,
-                    stem: [question.passage, question.stem].compactMap { $0 }.joined(separator: "\n\n"),
-                    options: question.options.map { PracticeOption(id: $0.id, text: $0.text) },
-                    correctAnswerID: question.correctAnswerID, explanation: question.explanation,
-                    provenance: question.satMetadata?.provenance
-                )
-            },
+            questions: session.questions.map(practiceQuestion),
             attempts: session.attempts.map {
                 PracticeAttempt(questionID: $0.questionID, answerID: $0.answerID, isCorrect: $0.isCorrect)
             },

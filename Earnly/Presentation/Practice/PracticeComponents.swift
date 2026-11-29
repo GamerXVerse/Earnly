@@ -1,4 +1,45 @@
+import Charts
+import EarnlySystems
 import SwiftUI
+
+struct PracticeExhibit: View {
+    let exhibit: QuestionExhibit
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: EarnlySpacing.sm) {
+            Text(exhibit.title).font(EarnlyFont.bodyEmphasis)
+            if exhibit.format == .barChart {
+                Chart(exhibit.rows.indices, id: \.self) { index in
+                    let row = exhibit.rows[index]
+                    if let value = Double(row[1]) {
+                        BarMark(x: .value(exhibit.columns[0], row[0]), y: .value(exhibit.columns[1], value))
+                            .foregroundStyle(EarnlyColor.brand)
+                    }
+                }
+                .frame(height: 160)
+                .accessibilityHidden(true)
+            }
+            ScrollView(.horizontal) {
+                Grid(alignment: .leading, horizontalSpacing: EarnlySpacing.md, verticalSpacing: EarnlySpacing.xs) {
+                    GridRow {
+                        ForEach(exhibit.columns.indices, id: \.self) { Text(exhibit.columns[$0]).bold() }
+                    }
+                    Divider()
+                    ForEach(exhibit.rows.indices, id: \.self) { index in
+                        GridRow {
+                            ForEach(exhibit.columns.indices, id: \.self) { Text(exhibit.rows[index][$0]) }
+                        }
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(zip(exhibit.columns, exhibit.rows[index]).map { "\($0), \($1)" }.joined(separator: ". "))
+                    }
+                }
+                .font(EarnlyFont.secondary)
+                .fixedSize(horizontal: true, vertical: false)
+            }
+        }
+        .accessibilityIdentifier("practice.exhibit")
+    }
+}
 
 /// Question text with reading-friendly size and line spacing.
 struct QuestionStem: View {

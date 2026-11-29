@@ -73,6 +73,13 @@ struct PracticeSessionView: View {
                             Text("Unofficial · AI-generated SAT-style practice")
                                 .font(EarnlyFont.caption).foregroundStyle(EarnlyColor.inkSecondary)
                         }
+                        if let passage = question.passage {
+                            Text(passage)
+                                .font(EarnlyFont.reading).lineSpacing(5)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .accessibilityIdentifier("practice.passage")
+                        }
+                        if let exhibit = question.exhibit { PracticeExhibit(exhibit: exhibit) }
                         QuestionStem(text: question.stem)
                         AnswerList(flow: flow)
                         if flow.phase == .submitted, let attempt = flow.lastAttempt {

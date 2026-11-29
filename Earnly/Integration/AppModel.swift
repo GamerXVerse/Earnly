@@ -39,7 +39,7 @@ final class AppModel {
 
     var satAIAvailable: Bool { (service as? NativeScreenTimeService)?.groqClient != nil }
     var satConsentEnabled: Bool { snapshot?.productionDashboard?.satConsentEnabled == true }
-    var satPerformance: [SATPerformance] { snapshot?.productionDashboard?.satPerformance ?? [] }
+    var examPerformance: [ExamPerformance] { snapshot?.productionDashboard?.examPerformance ?? [] }
 
     func setSATConsent(_ enabled: Bool) async {
         guard let native = service as? NativeScreenTimeService, !isChangingSATConsent,
@@ -357,6 +357,7 @@ final class AppModel {
     }
 
     func toggleAPSubject(_ subject: PreviewAPSubject) {
+        guard profile.selectedAPSubjects.contains(subject) else { return }
         profile.toggle(subject)
         persistProfile()
     }

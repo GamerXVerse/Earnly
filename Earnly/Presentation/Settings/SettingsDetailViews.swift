@@ -14,14 +14,15 @@ struct ExamPreferencesView: View {
                 }
             }
             Section {
-                ForEach(PreviewAPSubject.allCases) { subject in
-                    checkRow(subject.rawValue, subtitle: nil, selected: model.profile.selectedAPSubjects.contains(subject)) {
+                ForEach(PreviewAPSubject.allCases.filter(model.profile.selectedAPSubjects.contains)) { subject in
+                    checkRow(subject.rawValue, subtitle: "Remove saved preference", selected: true) {
                         model.toggleAPSubject(subject)
                     }
                 }
             } header: {
                 Text("AP exams")
             } footer: {
+                Text("AP practice is coming in a future update.")
                 if let failure = model.studyProfileFailure { Text(failure.userMessage) }
             }
         }
