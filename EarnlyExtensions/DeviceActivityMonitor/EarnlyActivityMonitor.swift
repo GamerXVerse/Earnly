@@ -39,8 +39,14 @@ final class EarnlyActivityMonitor: DeviceActivityMonitor {
 
     private func notificationID(for activity: DeviceActivityName) -> String { activity.rawValue + ".warning" }
 
+    override func intervalDidStart(for activity: DeviceActivityName) {
+        super.intervalDidStart(for: activity)
+        completeCallback { try $0.intervalStarted(activity: activity.rawValue) }
+    }
+
     override func intervalDidEnd(for activity: DeviceActivityName) {
         super.intervalDidEnd(for: activity)
+        logger.debug("Received interval end callback")
         completeCallback { try $0.intervalEnded(activity: activity.rawValue) }
     }
 

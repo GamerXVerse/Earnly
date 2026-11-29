@@ -114,13 +114,13 @@ final class NativeScreenTimeIntegrationTests: XCTestCase {
                        .insufficientQuestions(required: 10, available: 2))
     }
 
-    func testInterruptedMonitoringOffersSettingsEvenWithPendingReward() {
+    func testInterruptedMonitoringOffersRetryEvenWithPendingReward() {
         var snapshot = ServiceSnapshot.fresh(provenance: .observed)
         snapshot.authorization = .approved
         snapshot.stage = .failed(.monitoringInterrupted)
         snapshot.pendingReward = PendingReward(sessionID: UUID(), minutes: 10, releaseFailed: false)
         let presentation = DashboardPresentation.make(from: snapshot)
         XCTAssertEqual(presentation.state, .monitoringFailed)
-        XCTAssertEqual(presentation.primary?.action, .reviewMonitoring)
+        XCTAssertEqual(presentation.primary?.action, .retryOperation)
     }
 }

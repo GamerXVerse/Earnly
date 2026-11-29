@@ -1,3 +1,4 @@
+import FamilyControls
 import SwiftUI
 
 /// Application shell: onboarding until complete, then the main tabs.
@@ -22,6 +23,14 @@ struct ContentView: View {
         .disabled(model.isResettingDevelopmentData)
         #endif
         .task { await activate() }
+        .onReceive(AuthorizationCenter.shared.$authorizationStatus.dropFirst()) { _ in
+            guard !model.isSimulated else { return }
+            Task { await activate() }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
+            guard scenePhase == .active else { return }
+            Task { await activate() }
+        }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { Task { await activate() } }
         }

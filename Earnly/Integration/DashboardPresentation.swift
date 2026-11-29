@@ -82,8 +82,8 @@ struct DashboardPresentation: Equatable {
 
         if s.stage == .failed(.monitoringInterrupted) {
             return .init(state: .monitoringFailed, title: "Monitoring was interrupted",
-                         detail: "Turn off restrictions in Settings, then choose your activities again. Earned rewards are kept.",
-                         tone: .warning, primary: (.reviewMonitoring, "Review monitoring"))
+                         detail: "Earnly will try to restore monitoring. Your selected apps and earned time are saved.",
+                         tone: .warning, primary: (.retryOperation, "Try again"))
         }
 
         if s.stage == .selectionRequired || s.stage == .unconfigured || s.selection == nil {

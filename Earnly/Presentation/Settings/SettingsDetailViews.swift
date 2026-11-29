@@ -198,7 +198,9 @@ struct MonitoringControlsView: View {
 
     private var canDisable: Bool {
         if case .applying = model.change { return false }
-        return model.snapshot?.selection != nil || model.snapshot?.stage == .failed(.cleanupPending)
+        guard let snapshot = model.snapshot else { return false }
+        return snapshot.stage == .failed(.cleanupPending)
+            || (snapshot.policy.isEnabled && (snapshot.selection != nil || snapshot.cycleID != nil))
     }
 
     @ViewBuilder

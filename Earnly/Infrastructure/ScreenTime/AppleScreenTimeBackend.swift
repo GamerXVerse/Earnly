@@ -97,7 +97,7 @@ struct AppleScreenTimeBackend: ScreenTimeBackend {
             try DeviceActivityCenter().startMonitoring(
                 .init(registration.name), during: schedule, events: [.init(registration.eventName): event]
             )
-            Self.logger.notice("Registered an allowance with a \(registration.minutes, privacy: .public)-minute usage threshold")
+            Self.logger.notice("Registered a one-shot allowance window")
         } catch let error as DeviceActivityCenter.MonitoringError {
             let reason: String
             switch error {
@@ -134,6 +134,30 @@ struct AppleScreenTimeBackend: ScreenTimeBackend {
         guard !obsolete.isEmpty else { return }
         center.stopMonitoring(obsolete)
         guard !center.activities.contains(where: obsolete.contains) else { throw ScreenTimeServiceError.monitoringFailed }
+    }
+
+    func ensureCheckpoint() throws {
+        let center = DeviceActivityCenter()
+        let name = DeviceActivityName(GenerationScreenTime.checkpointActivity)
+        let schedule = DeviceActivitySchedule(
+            intervalStart: DateComponents(hour: 0, minute: 0, second: 0),
+            intervalEnd: DateComponents(hour: 23, minute: 59, second: 59),
+            repeats: true
+        )
+        if let current = center.schedule(for: name), center.activities.contains(name),
+           current.repeats, current.intervalStart == schedule.intervalStart,
+           current.intervalEnd == schedule.intervalEnd, center.events(for: name).isEmpty { return }
+        try center.startMonitoring(name, during: schedule, events: [:])
+        guard center.activities.contains(name) else { throw ScreenTimeServiceError.monitoringFailed }
+        Self.logger.notice("Registered the recurring restriction checkpoint")
+    }
+
+    func stopCheckpoint() throws {
+        let center = DeviceActivityCenter()
+        let name = DeviceActivityName(GenerationScreenTime.checkpointActivity)
+        guard center.activities.contains(name) else { return }
+        center.stopMonitoring([name])
+        guard !center.activities.contains(name) else { throw ScreenTimeServiceError.monitoringFailed }
     }
 
     func apply(_ record: StoredActivitySelection, excludingHost: HostShieldExclusion?) throws {

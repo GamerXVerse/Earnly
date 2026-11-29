@@ -17,11 +17,13 @@ public struct RewardTransaction: Codable, Equatable, Identifiable, Sendable {
     // Missing counters are legacy whole-credit records.
     var allocatedMinutes: Int?
     var consumedMinutes: Int?
+    var unconfirmedAllocatedMinutes: Int?
 
     public var allocatedSeconds: Int { committedMinutes * 60 }
     public var earnedSeconds: Int { earnedMinutes * 60 }
 
     var committedMinutes: Int { allocatedMinutes ?? (activatedAt == nil ? 0 : earnedMinutes) }
+    var confirmedAllocatedMinutes: Int { committedMinutes - (unconfirmedAllocatedMinutes ?? 0) }
     var verifiedMinutes: Int { consumedMinutes ?? (thresholdReachedAt == nil ? 0 : earnedMinutes) }
 
     public var consumedAtLeastMinutes: Int? {
@@ -55,8 +57,9 @@ public struct RewardLedger: Codable, Equatable, Sendable {
             let (sum, overflow) = total.addingReportingOverflow(transaction.earnedMinutes)
             guard transaction.earnedMinutes > 0, !overflow, sum <= Int.max / 60,
                   (0...transaction.earnedMinutes).contains(transaction.committedMinutes),
-                  (0...transaction.committedMinutes).contains(transaction.verifiedMinutes),
-                  (transaction.committedMinutes > 0) == (transaction.activatedAt != nil),
+                  (0...transaction.committedMinutes).contains(transaction.unconfirmedAllocatedMinutes ?? 0),
+                  (0...transaction.confirmedAllocatedMinutes).contains(transaction.verifiedMinutes),
+                  (transaction.confirmedAllocatedMinutes > 0) == (transaction.activatedAt != nil),
                   (transaction.verifiedMinutes > 0) == (transaction.thresholdReachedAt != nil)
             else { return false }
             total = sum
@@ -95,14 +98,18 @@ extension RewardLedger {
                           rewardSessionID: first.sessionID, rewardSlices: slices)
     }
 
-    mutating func allocate(_ cycle: UsageCycle, at date: Date) throws {
+    mutating func allocate(_ cycle: UsageCycle, at date: Date, confirmed: Bool = true) throws {
         for slice in cycle.slices {
             guard var credit = transactions[slice.sessionID],
                   slice.minutes <= credit.earnedMinutes - credit.committedMinutes else {
                 throw LifecycleError.missingCredit
             }
             credit.allocatedMinutes = credit.committedMinutes + slice.minutes
-            credit.activatedAt = credit.activatedAt ?? max(credit.earnedAt, date)
+            if confirmed {
+                credit.activatedAt = credit.activatedAt ?? max(credit.earnedAt, date)
+            } else {
+                credit.unconfirmedAllocatedMinutes = (credit.unconfirmedAllocatedMinutes ?? 0) + slice.minutes
+            }
             transactions[slice.sessionID] = credit
         }
     }
@@ -110,7 +117,7 @@ extension RewardLedger {
     mutating func recordThreshold(_ cycle: UsageCycle, at date: Date) throws {
         for slice in cycle.slices {
             guard var credit = transactions[slice.sessionID], let activatedAt = credit.activatedAt,
-                  slice.minutes <= credit.committedMinutes - credit.verifiedMinutes else {
+                  slice.minutes <= credit.confirmedAllocatedMinutes - credit.verifiedMinutes else {
                 throw LifecycleError.missingCredit
             }
             credit.consumedMinutes = credit.verifiedMinutes + slice.minutes

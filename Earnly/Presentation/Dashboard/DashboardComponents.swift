@@ -124,7 +124,7 @@ extension DashboardViewState.RestrictionStatus {
         case .checking: return "Checking status"
         case .settingUp: return "Confirming with iOS"
         case .unlockedMonitoring: return "Monitoring"
-        case .restricted: return "Usage limit reached"
+        case .restricted: return "Selected apps are restricted"
         case .activatingEarnedTime: return "Earned time pending"
         case .monitoringPaused: return "Not monitoring"
         case .authorizationRequired: return "Screen Time is off"

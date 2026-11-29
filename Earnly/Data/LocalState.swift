@@ -103,6 +103,14 @@ struct LocalState: Codable, Equatable, Sendable {
             }
         }
 
+        if let closure = lifecycle.unverifiedClosure {
+            guard lifecycle.stage.cycle?.id == closure else { return false }
+            switch lifecycle.stage {
+            case .restricted, .practicing, .pending: break
+            default: return false
+            }
+        }
+
         switch lifecycle.stage {
         case .unconfigured:
             return true
@@ -113,12 +121,14 @@ struct LocalState: Codable, Equatable, Sendable {
             return true
         case let .available(cycle):
             return cycle.slices.allSatisfy { (ledger.transactions[$0.sessionID]?.committedMinutes ?? 0) >= $0.minutes }
-        case let .shielding(cycle), let .restricted(cycle):
+        case let .shielding(cycle):
             return thresholdRecorded(cycle)
+        case let .restricted(cycle):
+            return canPractice(after: cycle)
         case let .practicing(cycle, sessionID):
-            return thresholdRecorded(cycle) && sessions[sessionID]?.isComplete == false
+            return canPractice(after: cycle) && sessions[sessionID]?.isComplete == false
         case let .pending(cycle, sessionID):
-            return thresholdRecorded(cycle) && ledger.transactions[sessionID] != nil
+            return canPractice(after: cycle) && ledger.transactions[sessionID] != nil
         }
     }
 
@@ -137,6 +147,13 @@ struct LocalState: Codable, Equatable, Sendable {
             remaining -= slice.minutes
         }
         return remaining == 0
+    }
+
+    private func canPractice(after cycle: UsageCycle) -> Bool {
+        let debited = cycle.slices.allSatisfy {
+            (ledger.transactions[$0.sessionID]?.committedMinutes ?? 0) >= $0.minutes
+        }
+        return thresholdRecorded(cycle) || (lifecycle.unverifiedClosure == cycle.id && debited)
     }
 
     private func thresholdRecorded(_ cycle: UsageCycle) -> Bool {

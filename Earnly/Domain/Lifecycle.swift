@@ -34,6 +34,7 @@ struct Lifecycle: Codable, Equatable, Sendable {
     var authorization: AuthorizationState = .notDetermined
     var failure: RestrictionFailure?
     var lastThreshold: UsageCycle?
+    var unverifiedClosure: UUID?
     var needsSelectionRefresh = false
     var needsShieldReconciliation = false
 

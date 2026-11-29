@@ -100,10 +100,16 @@ public actor EarnlySystem: PracticeSessionManaging, RewardManaging, ProfilePersi
     public func currentCycle() -> UsageCycle? { state.lifecycle.stage.cycle }
 
     func isAwaitingAuthorizationRefresh() -> Bool { awaitingAuthorizationRefresh }
+    func needsSelectionRefresh() -> Bool { state.lifecycle.needsSelectionRefresh }
 
-    func renewUnreleasedReservation(_ registration: MonitoringRegistration) throws -> Bool {
-        guard let cycle = state.reservation, cycle.id == registration.cycleID, !registration.releaseRequested,
-              state.lifecycle.authorization == .approved, !state.lifecycle.needsSelectionRefresh else { return false }
+    func renewUnreleasedAllowance(_ registration: MonitoringRegistration) throws -> Bool {
+        guard let cycle = state.lifecycle.stage.cycle, cycle.id == registration.cycleID,
+              !registration.releaseRequested, state.lifecycle.authorization == .approved,
+              !state.lifecycle.needsSelectionRefresh else { return false }
+        switch state.lifecycle.stage {
+        case .installing, .releasing: break
+        default: return false
+        }
         var next = state
         next.lifecycle.stage = .installing(cycle.renewed())
         next.lifecycle.failure = nil
@@ -111,25 +117,32 @@ public actor EarnlySystem: PracticeSessionManaging, RewardManaging, ProfilePersi
         return true
     }
 
-    func replaceInterruptedAllowance(using registration: MonitoringRegistration?) throws {
-        guard state.lifecycle.failure == .monitoringInterrupted, state.lifecycle.authorization == .approved,
-              !state.lifecycle.needsSelectionRefresh, state.bankedMinutes > 0 else {
-            throw LifecycleError.configurationLocked
-        }
-        if let registration, try renewUnreleasedReservation(registration) { return }
+    /// Called after the restriction is restored. A potentially exposed allowance is closed
+    /// without a usage receipt. Its allocation cannot be issued a second time.
+    func closeInterruptedAllowance(cycleID: UUID) throws {
+        guard let cycle = state.lifecycle.stage.cycle, cycle.id == cycleID,
+              state.policy.isEnabled, state.lifecycle.authorization == .approved,
+              !state.lifecycle.needsSelectionRefresh else { return }
         var next = state
-        if state.reservation != nil {
-            // An interrupted release without a matching receipt cannot authorize double use.
-            guard let registration, registration.cycleID == state.reservation?.id,
-                  registration.releaseRequested else { throw LifecycleError.configurationLocked }
-            try closeRetiredRegistration(registration, in: &next)
+        switch state.lifecycle.stage {
+        case .installing, .releasing:
+            try next.ledger.allocate(cycle, at: now(), confirmed: false)
+        case .available:
+            break
+        default: return
         }
-        guard let cycle = next.ledger.reserve(upTo: min(next.policy.rewardedMinutes, 23 * 60)) else {
-            throw LifecycleError.configurationLocked
-        }
-        next.lifecycle.stage = .installing(cycle)
+        next.lifecycle.stage = .restricted(cycle)
+        next.lifecycle.unverifiedClosure = cycle.id
         next.lifecycle.failure = nil
+        next.lifecycle.needsShieldReconciliation = false
         try commit(next)
+    }
+
+    func allowanceMayHaveOpened(cycleID: UUID) -> Bool {
+        switch state.lifecycle.stage {
+        case let .available(cycle), let .releasing(cycle): return cycle.id == cycleID
+        default: return false
+        }
     }
 
     func isAwaitingAccessRelease(cycleID: UUID) -> Bool {
@@ -242,7 +255,7 @@ public actor EarnlySystem: PracticeSessionManaging, RewardManaging, ProfilePersi
         if case .releasing = next.lifecycle.stage, registration.releaseRequested {
             // A recorded intent can survive a crash after clearing the store. Commit the
             // allocation conservatively even if the platform did not confirm the release.
-            try next.ledger.allocate(cycle, at: now())
+            try next.ledger.allocate(cycle, at: now(), confirmed: registration.releaseConfirmed)
             next.lifecycle.stage = .available(cycle)
             next.lifecycle.failure = .monitoringInterrupted
         }
@@ -301,8 +314,11 @@ public actor EarnlySystem: PracticeSessionManaging, RewardManaging, ProfilePersi
             next.lifecycle.stage = .installing(cycle)
             next.lifecycle.needsShieldReconciliation = cycle.rewardSessionID != nil
         case .available:
-            // Reissuing an active reward could double spend it. Reconfiguration is explicit.
-            throw LifecycleError.configurationLocked
+            // The old tokens and usage window are gone. Restore restrictions against
+            // the new selection and preserve the prior debit without marking usage.
+            next.lifecycle.stage = .restricted(cycle)
+            next.lifecycle.unverifiedClosure = cycle.id
+            next.lifecycle.needsShieldReconciliation = true
         case .shielding:
             next.lifecycle.stage = .shielding(cycle)
         case .restricted:
@@ -317,6 +333,7 @@ public actor EarnlySystem: PracticeSessionManaging, RewardManaging, ProfilePersi
         case .unconfigured, .pausedReward:
             throw LifecycleError.invalidTransition
         }
+        if next.lifecycle.unverifiedClosure == old.id { next.lifecycle.unverifiedClosure = cycle.id }
         next.selection = selection
         next.lifecycle.failure = nil
         next.lifecycle.needsSelectionRefresh = false
@@ -483,7 +500,11 @@ public actor EarnlySystem: PracticeSessionManaging, RewardManaging, ProfilePersi
         }
     }
 
-    private func commit(_ next: LocalState) throws {
+    private func commit(_ proposed: LocalState) throws {
+        var next = proposed
+        if next.lifecycle.unverifiedClosure != next.lifecycle.stage.cycle?.id {
+            next.lifecycle.unverifiedClosure = nil
+        }
         guard next != state else { return }
         var durable = next
         if awaitingAuthorizationRefresh, next.lifecycle.authorization == .unavailable {

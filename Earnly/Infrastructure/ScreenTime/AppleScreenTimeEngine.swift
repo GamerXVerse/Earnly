@@ -23,9 +23,15 @@ public final class AppleScreenTimeEngine {
         self.system = system
         self.backend = backend
         self.journal = journal
+        let duration: TimeInterval
+        #if DEBUG
+        duration = ProcessInfo.processInfo.arguments.contains("-earnly-short-monitoring-window") ? 17 * 60 : 24 * 60 * 60
+        #else
+        duration = 24 * 60 * 60
+        #endif
         coordinator = ScreenTimeCoordinator(
             system: system, authorization: AppleIndividualAuthorization(),
-            platform: GenerationScreenTime(journal: journal, backend: backend, now: Date.init)
+            platform: GenerationScreenTime(journal: journal, backend: backend, now: Date.init, windowDuration: duration)
         )
     }
 
@@ -124,8 +130,16 @@ public struct AppleScreenTimeMonitorBridge: Sendable {
         try platform.threshold(activity: activity, event: event, reachedAt: Date())
     }
 
+    public func intervalStarted(activity: String) throws {
+        try platform.checkpoint(activity: activity)
+    }
+
     public func intervalEnded(activity: String) throws {
-        try platform.expire(activity: activity)
+        if activity == GenerationScreenTime.checkpointActivity {
+            try platform.checkpoint(activity: activity)
+        } else {
+            try platform.expire(activity: activity)
+        }
     }
 }
 #endif

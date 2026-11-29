@@ -25,6 +25,7 @@ final class AppModel {
     private(set) var selectionFlow: SelectionFlow = .idle
     private(set) var change: Change = .idle
     private(set) var isRetrying = false
+    private(set) var reconciliationsInProgress = 0
     private(set) var rewardInFlight: Set<UUID> = []
     private(set) var rewardFailure: ServiceFailure?
 
@@ -96,7 +97,7 @@ final class AppModel {
         if let reward = s.pendingReward {
             if reward.releaseFailed { return .releaseFailed(minutes: reward.minutes) }
             if case let .failed(kind) = s.stage {
-                return .setupFailed(minutes: reward.minutes, retryable: kind != .monitoringInterrupted && kind != .cleanupPending)
+                return .setupFailed(minutes: reward.minutes, retryable: kind != .cleanupPending)
             }
             return .restoring(minutes: reward.minutes)
         }
@@ -120,9 +121,7 @@ final class AppModel {
                     return .releaseFailed(minutes: credit.minutes)
                 }
                 if case let .failed(kind) = snapshot.stage {
-                    let retryable = kind != .cleanupPending
-                        && (kind != .monitoringInterrupted || dashboard.bankedSeconds > 0)
-                    return .setupFailed(minutes: credit.minutes, retryable: retryable)
+                    return .setupFailed(minutes: credit.minutes, retryable: kind != .cleanupPending)
                 }
                 return .restoring(minutes: credit.minutes)
             }
@@ -140,6 +139,8 @@ final class AppModel {
         #if DEBUG
         guard !isResettingDevelopmentData else { return }
         #endif
+        reconciliationsInProgress += 1
+        defer { reconciliationsInProgress -= 1 }
         if !profileLoaded {
             profileLoaded = true
             if let stored = await service.loadStudyProfile(), profileSave == nil { profile = stored }

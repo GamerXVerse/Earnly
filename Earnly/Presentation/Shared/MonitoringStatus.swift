@@ -11,7 +11,14 @@ struct MonitoringStatus: Equatable {
         if s.stage == .failed(.cleanupPending) {
             return .init(kind: .failed, text: "Finishing Screen Time cleanup")
         }
-        guard s.authorization == .approved else { return .init(kind: .off, text: "Not monitoring. Screen Time access is off.") }
+        if !s.policy.isEnabled { return .init(kind: .off, text: "Monitoring is off") }
+        guard s.authorization == .approved else {
+            let text = s.authorization == .unavailable ? "Screen Time access could not be verified" : "Screen Time access required"
+            return .init(kind: .off, text: text)
+        }
+        if s.stage == .selectionRequired {
+            return .init(kind: .off, text: "Choose your apps again to resume monitoring")
+        }
         guard let selection = s.selection, !selection.isEmpty else {
             return .init(kind: .off, text: "Not monitoring. No apps are chosen.")
         }
@@ -29,7 +36,7 @@ struct MonitoringStatus: Equatable {
             }
             return .init(kind: .on, text: "Monitoring is on")
         case .restricted, .practiceInProgress:
-            return .init(kind: .on, text: "Usage limit reached. Your selected apps are restricted.")
+            return .init(kind: .on, text: "Monitoring is on. Your selected apps are restricted.")
         case .rewardPending:
             return .init(kind: .pending, text: "Preparing the next allowance")
         }
@@ -37,5 +44,12 @@ struct MonitoringStatus: Equatable {
 }
 
 extension AppModel {
-    var monitoringStatus: MonitoringStatus { .make(from: snapshot) }
+    var monitoringStatus: MonitoringStatus {
+        let status = MonitoringStatus.make(from: snapshot)
+        if (reconciliationsInProgress > 0 || isRetrying), snapshot?.policy.isEnabled == true,
+           snapshot?.authorization == .approved, status.kind == .failed {
+            return .init(kind: .pending, text: "Restoring monitoring")
+        }
+        return status
+    }
 }

@@ -26,7 +26,7 @@ enum ServiceFailure: Error, Equatable {
         case .selectionNotFound: return "That selection is no longer available. Choose again."
         case .monitoringFailed: return "Earnly couldn't start monitoring your selected apps."
         case .shieldFailed: return "Earnly couldn't change the restriction on your apps."
-        case .monitoringInterrupted: return "Monitoring was interrupted. Turn off restrictions and choose your activities again."
+        case .monitoringInterrupted: return "Monitoring was interrupted. Earnly will try to restore your saved setup."
         case .operationInProgress: return "Earnly is updating Screen Time. Try again in a moment."
         case .configurationLocked: return "Finish your current practice and reward before changing this."
         case .practiceUnavailable: return "Practice isn't available right now."

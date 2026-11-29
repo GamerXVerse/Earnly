@@ -141,7 +141,7 @@ struct NativeScreenTimeTests {
         #expect(fixture.backend.shieldStatus() == .clear)
     }
 
-    @Test func expiredExposedAllowanceKeepsItsDebitAndExplicitRecoveryUsesOnlyUnallocatedCredit() async throws {
+    @Test func expiredExposedAllowanceKeepsItsDebitAndAutomaticallyUsesOnlyUnallocatedCredit() async throws {
         let fixture = NativeFixture()
         defer { fixture.remove() }
         let (system, coordinator) = try fixture.open()
@@ -156,13 +156,14 @@ struct NativeScreenTimeTests {
         try fixture.platform.expire(activity: expired.name)
         try await coordinator.activate()
         let snapshot = await coordinator.dashboard().dashboard
-        #expect(snapshot.restrictionStatus == .unavailable)
-        #expect(snapshot.lifetimeAllocatedSeconds == 600)
-        #expect(snapshot.bankedSeconds == 600)
+        #expect(snapshot.restrictionStatus == .monitoring)
+        #expect(snapshot.lifetimeAllocatedSeconds == 1_200)
+        #expect(snapshot.bankedSeconds == 0)
         #expect(snapshot.confirmedEarnedUsageSeconds == 0)
-        #expect(snapshot.remainingAllowanceSeconds == nil)
+        #expect(snapshot.selection == fixture.selection.summary)
+        #expect(snapshot.recentRewards.count == 2)
 
-        try await coordinator.retry()
+        try await coordinator.activate()
         #expect(try fixture.registration().cycleID != expired.cycleID)
         #expect(await system.dashboard().bankedSeconds == 0)
         #expect(await system.dashboard().lifetimeAllocatedSeconds == 1_200)
@@ -538,6 +539,9 @@ struct NativeScreenTimeTests {
         #expect(fixture.backend.shieldStatus() == .applied)
         #expect(await reopened.rewardLedger().transactions.count == 1)
         #expect(await reopened.rewardLedger().transactions[session.id]?.activatedAt == nil)
+        #expect(await reopened.dashboard().lifetimeAllocatedSeconds == 600)
+        #expect(await reopened.dashboard().confirmedEarnedUsageSeconds == 0)
+        #expect(await reopened.dashboard().restriction == .restricted)
     }
 
     @Test func registerAndReleaseFailuresKeepTheSameRewardAcrossRelaunch() async throws {
@@ -557,9 +561,8 @@ struct NativeScreenTimeTests {
         #expect(fixture.backend.shieldStatus() == .applied)
 
         let (restored, restarted) = try fixture.open()
-        try await restarted.activate()
         fixture.backend.fail(.clear)
-        await #expect(throws: ScreenTimeServiceError.shieldingFailed) { try await restarted.retry() }
+        await #expect(throws: ScreenTimeServiceError.shieldingFailed) { try await restarted.activate() }
         let nativeDashboard = await restarted.dashboard()
         #expect(nativeDashboard.rewardReleasePending)
         #expect(nativeDashboard.dashboard.restriction == .failed(.shield))
@@ -616,8 +619,10 @@ struct NativeScreenTimeTests {
 
         let (restored, restarted) = try fixture.open()
         try await restarted.activate()
-        #expect(await restored.dashboard().restriction == .failed(.monitoringInterrupted))
+        #expect(await restored.dashboard().restriction == .restricted)
         #expect(await restored.rewardLedger().transactions[session.id]?.activatedAt == nil)
+        #expect(await restored.dashboard().lifetimeAllocatedSeconds == 600)
+        #expect(await restored.dashboard().confirmedEarnedUsageSeconds == 0)
         #expect(fixture.backend.shieldStatus() == .applied)
     }
 
@@ -667,12 +672,27 @@ struct NativeScreenTimeTests {
                 try fixture.platform.expire(activity: first.name)
             }
             try await coordinator.activate()
-            #expect(await system.dashboard().restriction == .failed(.monitoringInterrupted))
+            #expect(await system.dashboard().restriction == .restricted)
             #expect(fixture.backend.shieldStatus() == .applied)
             #expect(await system.rewardLedger().transactions.isEmpty)
-            await #expect(throws: LifecycleError.configurationLocked) { try await coordinator.retry() }
+            let (reopened, relaunched) = try fixture.open()
+            try await relaunched.activate()
+            #expect(await reopened.dashboard().policy.isEnabled)
+            #expect(await reopened.dashboard().selection == fixture.selection.summary)
+            #expect(await reopened.dashboard().restriction == .restricted)
             #expect(try fixture.registration().cycleID == first.cycleID)
-            try await coordinator.disable()
+            #expect(fixture.backend.installCount == 1)
+            #expect(try !fixture.threshold(first))
+
+            let completed = try await fixture.complete(reopened)
+            _ = try await relaunched.finishPractice(sessionID: completed.id)
+            #expect(try fixture.registration().cycleID != first.cycleID)
+            #expect(fixture.backend.shieldStatus() == .clear)
+            try await relaunched.disable()
+            let (_, disabled) = try fixture.open()
+            try await disabled.activate()
+            #expect(await disabled.dashboard().dashboard.restrictionStatus == .paused)
+            #expect(fixture.backend.registrationCount == 0)
             #expect(fixture.backend.shieldStatus() == .clear)
         }
     }
@@ -697,10 +717,12 @@ struct NativeScreenTimeTests {
         fixture.backend.fail(.clear)
         await #expect(throws: ScreenTimeServiceError.shieldingFailed) { try await coordinator.disable() }
 
+        await fixture.authorization.setAuthorization(.notDetermined)
         let (restored, restarted) = try fixture.open()
         try await restarted.activate()
         #expect(await restored.dashboard().policy.isEnabled == false)
         #expect(try await restored.grantReward(for: session.id) == credit)
+        await fixture.authorization.setAuthorization(.approved)
         try await fixture.configure(restarted)
         #expect(try await restored.grantReward(for: session.id).activatedAt != nil)
         #expect(await restored.rewardLedger().transactions.count == 1)
@@ -748,6 +770,134 @@ struct NativeScreenTimeTests {
         #expect(throws: ScreenTimePersistenceError.corrupt) { try fixture.platform.journal.read() }
     }
 
+    @Test func checkpointRestoresMissingRegistrationShieldWithoutTheHost() async throws {
+        let fixture = NativeFixture()
+        defer { fixture.remove() }
+        let (_, coordinator) = try fixture.open()
+        try await fixture.configure(coordinator)
+        let original = try fixture.registration()
+        try fixture.backend.stop(name: original.name)
+        try fixture.platform.checkpoint(activity: GenerationScreenTime.checkpointActivity)
+        #expect(try fixture.registration().expired)
+        #expect(fixture.backend.shieldStatus() == .applied)
+        #expect(try !fixture.threshold(original))
+
+        let (reopened, relaunched) = try fixture.open()
+        try await relaunched.activate()
+        #expect(await reopened.dashboard().restriction == .restricted)
+        #expect(await reopened.dashboard().selection == fixture.selection.summary)
+    }
+
+    @Test func elapsedWindowSpansDSTAndMidnightWithoutReinstallingHealthyRegistration() async throws {
+        let instant = try #require(ISO8601DateFormatter().date(from: "2026-11-01T03:30:00Z"))
+        let fixture = NativeFixture(clock: NativeTestClock(date: instant))
+        defer { fixture.remove() }
+        let (system, coordinator) = try fixture.open()
+        try await fixture.configure(coordinator)
+        let original = try fixture.registration()
+        #expect(original.timeZoneID == TimeZone.gmt.identifier)
+        #expect(original.end.timeIntervalSince(original.start) == 86_400)
+
+        let zone = try #require(TimeZone(identifier: "America/New_York"))
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = zone
+        fixture.clock.advance(seconds: 5 * 60 * 60)
+        let later = fixture.clock.date
+        #expect(!calendar.isDate(instant, inSameDayAs: later))
+        #expect(zone.secondsFromGMT(for: instant) != zone.secondsFromGMT(for: later))
+        #expect(later < original.end)
+        try fixture.platform.checkpoint(activity: GenerationScreenTime.checkpointActivity)
+        try await coordinator.activate()
+        try await coordinator.activate()
+        #expect(await system.dashboard().policy.isEnabled)
+        #expect(try fixture.registration() == original)
+        #expect(fixture.backend.installCount == 1)
+        #expect(fixture.backend.shieldStatus() == .clear)
+    }
+
+    @Test func missingUnreleasedRegistrationIsRestoredWhenApproved() async throws {
+        let fixture = NativeFixture()
+        defer { fixture.remove() }
+        let (system, coordinator) = try fixture.open()
+        try await fixture.platform.prepareSelectionForTest(fixture, system: system)
+        let cycle = try #require(await system.currentCycle())
+        try fixture.platform.install(cycle: cycle, selection: fixture.selection.summary)
+        let missing = try fixture.registration()
+        try await system.handle(.monitoringInstalled(cycleID: cycle.id))
+        try fixture.backend.stop(name: missing.name)
+
+        try await coordinator.activate()
+        let recovered = try fixture.registration()
+        #expect(recovered.cycleID != cycle.id)
+        #expect(recovered.releaseConfirmed)
+        #expect(try !fixture.threshold(missing))
+        #expect(await coordinator.dashboard().monitoring == .registered(try #require(await system.currentCycle())))
+        try await coordinator.activate()
+        #expect(fixture.backend.installCount == 2)
+    }
+
+    @Test func failedRevocationCleanupKeepsIntentWhenAuthorizationReturns() async throws {
+        let fixture = NativeFixture()
+        defer { fixture.remove() }
+        let (system, coordinator) = try fixture.open()
+        try await fixture.configure(coordinator)
+        await fixture.authorization.setAuthorization(.denied)
+        fixture.backend.fail(.stop)
+        await #expect(throws: ScreenTimeServiceError.monitoringFailed) { try await coordinator.activate() }
+        #expect(await system.dashboard().authorization == .revoked)
+        #expect(await system.dashboard().policy.isEnabled)
+
+        await fixture.authorization.setAuthorization(.approved)
+        let (restored, restarted) = try fixture.open()
+        try await restarted.activate()
+        #expect(await restored.dashboard().policy.isEnabled)
+        #expect(await restored.dashboard().restriction == .selectionRequired)
+        #expect(fixture.backend.registrationCount == 0)
+        #expect(fixture.backend.shieldStatus() == .clear)
+    }
+
+    @Test func simultaneousHostRecoveryAndExtensionExpiryKeepOneGeneration() async throws {
+        let fixture = NativeFixture()
+        defer { fixture.remove() }
+        let (system, coordinator) = try fixture.open()
+        try await fixture.configure(coordinator)
+        let original = try fixture.registration()
+        _ = try await fixture.complete(system)
+        fixture.clock.advance(seconds: 86_400)
+
+        async let callback: Bool = fixture.platform.expire(activity: original.name)
+        try await coordinator.activate()
+        _ = try await callback
+
+        let replacement = try fixture.registration()
+        #expect(replacement.cycleID != original.cycleID)
+        #expect(replacement.releaseConfirmed)
+        #expect(try !fixture.platform.expire(activity: original.name))
+        #expect(try !fixture.threshold(original))
+        #expect(await system.dashboard().lifetimeAllocatedSeconds == 600)
+        #expect(await system.dashboard().confirmedEarnedUsageSeconds == 0)
+        #expect(fixture.backend.installCount == 2)
+        #expect(fixture.backend.shieldStatus() == .clear)
+    }
+
+    @Test func repickingAfterRevocationOfOpenAllowanceDoesNotGrantAnotherInitialAllowance() async throws {
+        let fixture = NativeFixture()
+        defer { fixture.remove() }
+        let (system, coordinator) = try fixture.open()
+        try await fixture.configure(coordinator)
+        await fixture.authorization.setAuthorization(.revoked)
+        try await coordinator.activate()
+        #expect(await system.dashboard().authorization == .revoked)
+
+        await fixture.authorization.setAuthorization(.approved)
+        try await coordinator.activate()
+        try await fixture.configure(coordinator)
+        #expect(fixture.backend.installCount == 1)
+        #expect(fixture.backend.shieldStatus() == .applied)
+        #expect(await system.dashboard().restriction == .restricted)
+        #expect(await system.dashboard().policy.isEnabled)
+    }
+
     @Test func concurrentJournalWritersObserveTheLatestCommittedState() async throws {
         let fixture = NativeFixture()
         defer { fixture.remove() }
@@ -789,7 +939,7 @@ struct NativeScreenTimeTests {
 private struct NativeFixture {
     let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
     let backend = FakeScreenTimeBackend()
-    let clock = NativeTestClock()
+    var clock = NativeTestClock()
     let authorization = SimulatedScreenTime(authorization: .approved)
     let selection = StoredActivitySelection(
         summary: ActivitySelection(id: UUID(), applicationCount: 1, categoryCount: 0, webDomainCount: 0),
@@ -850,7 +1000,9 @@ private extension GenerationScreenTime {
 // All mutable test-double state is accessed under the lock.
 private final class NativeTestClock: @unchecked Sendable {
     private let lock = NSLock()
-    private var value = Date(timeIntervalSince1970: 1_760_000_000)
+    private var value: Date
+
+    init(date: Date = Date(timeIntervalSince1970: 1_760_000_000)) { value = date }
     var date: Date { lock.withLock { value } }
     func advance(seconds: TimeInterval) { lock.withLock { value.addTimeInterval(seconds) } }
 }
@@ -906,6 +1058,9 @@ private final class FakeScreenTimeBackend: ScreenTimeBackend, @unchecked Sendabl
             registrations = registrations.filter { $0.key == name }
         }
     }
+
+    func ensureCheckpoint() {}
+    func stopCheckpoint() {}
 
     func apply(_ selection: StoredActivitySelection, excludingHost: HostShieldExclusion?) { lock.withLock { shield = .applied } }
 

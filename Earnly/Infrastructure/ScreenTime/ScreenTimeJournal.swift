@@ -61,6 +61,9 @@ struct ScreenTimeRecord: Codable, Equatable, Sendable {
     var selection: StoredActivitySelection?
     var registration: MonitoringRegistration?
     var retiring = false
+    // Older retirement markers were written by both paths. The host's
+    // selection-refresh state distinguishes a legacy authorization cleanup.
+    var authorizationRetirement: Bool?
     var hostShieldExclusion: HostShieldExclusion?
     var replacement: SelectionReplacement?
     var handoff: ScreenTimePolicy?
