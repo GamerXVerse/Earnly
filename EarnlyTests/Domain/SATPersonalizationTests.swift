@@ -253,6 +253,11 @@ struct ExpandedExamBankTests {
         #expect(!MathVerification.matches("1 3 /", answers: ["1/3","2/6","3","4"], key: 0, unit: nil))
         #expect(!MathVerification.matches("1 0 /", answers: ["1","2","3","4"], key: 0, unit: nil))
         #expect(!MathVerification.matches("9 sqrt", answers: ["3 m","2 cm","4 cm","9 cm"], key: 0, unit: "cm"))
+        #expect(MathVerification.matches("5 2 /", answers: ["2.5","−0.75","3/4","25"], key: 0, unit: nil))
+        #expect(MathVerification.matches("-3 4 /", answers: ["2.5","−0.75","3/4","25"], key: 1, unit: nil))
+        #expect(!MathVerification.matches("1 2 /", answers: ["0.5","1/2","3","4"], key: 0, unit: nil))
+        #expect(!MathVerification.matches("1 2 /", answers: ["0.5","1.2.3","3","4"], key: 0, unit: nil))
+        #expect(!MathVerification.matches("1 2 /", answers: [".5","2","3","4"], key: 0, unit: nil))
     }
 
     @Test func profilesAreExamScopedAndWeaknessAdjustsDifficulty() throws {

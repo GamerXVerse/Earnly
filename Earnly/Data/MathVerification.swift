@@ -19,7 +19,18 @@ enum MathVerification {
         }
 
         init?(_ text: String) {
-            let parts = text.replacingOccurrences(of: "−", with: "-").split(separator: "/", omittingEmptySubsequences: false)
+            let text = text.replacingOccurrences(of: "−", with: "-")
+            // Terminating decimals such as 2.5 or -0.75 are exact rationals.
+            if text.range(of: "^-?[0-9]+\\.[0-9]{1,4}$", options: .regularExpression) != nil {
+                let pieces = text.split(separator: ".")
+                let scale = Int64(pow(10.0, Double(pieces[1].count)))
+                guard let whole = Int64(pieces[0].replacingOccurrences(of: "-", with: "")),
+                      let fraction = Int64(pieces[1]), whole <= 1_000_000 else { return nil }
+                let magnitude = whole * scale + fraction
+                self.init(text.hasPrefix("-") ? -magnitude : magnitude, scale)
+                return
+            }
+            let parts = text.split(separator: "/", omittingEmptySubsequences: false)
             guard (1...2).contains(parts.count), let numerator = Int64(parts[0]),
                   (-1_000_000...1_000_000).contains(numerator) else { return nil }
             let denominator = parts.count == 2 ? Int64(parts[1]) : 1
