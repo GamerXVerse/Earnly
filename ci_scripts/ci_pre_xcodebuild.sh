@@ -30,5 +30,14 @@ if cloud_bundle_id != bundle_id:
     )
 if "DEBUG" in settings.get("SWIFT_ACTIVE_COMPILATION_CONDITIONS", "").split():
     sys.exit("Earnly's Release archive must run without DEBUG.")
-print(f"Earnly Release matches the Xcode Cloud product ({bundle_id}).")
+expected_settings = {
+    "EARNLY_PRACTICE_BACKEND_URL": "https://earnly-integration.vercel.app",
+    "EARNLY_APP_ATTEST_ENVIRONMENT": "production",
+    "CODE_SIGN_ENTITLEMENTS": "Config/Earnly.entitlements",
+}
+for key, expected in expected_settings.items():
+    if settings.get(key) != expected:
+        sys.exit(f"Earnly Release setting {key} must resolve to {expected}.")
+
+print(f"Earnly Release matches the Xcode Cloud product ({bundle_id}) and production practice settings.")
 PYTHON

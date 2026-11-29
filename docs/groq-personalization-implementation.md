@@ -33,7 +33,7 @@ The app prefetches at practice entry or session completion, plus when consent is
 1. Create a Vercel project for this repository and select `backend` as the root directory, the Other framework preset, and Node.js 24. The project uses plain Vercel Functions and the committed npm lockfile. Use a separate Vercel project and Redis database for staging. [Vercel Node.js runtime](https://vercel.com/docs/functions/runtimes/node-js)
 2. Provision an Upstash Redis REST database. The free tier can support low-traffic pilots subject to its limits. Keep production and development state separate and key eviction disabled to preserve replay and quota guarantees. [Upstash Redis pricing](https://upstash.com/pricing/redis)
 3. Configure the server-side variables below, then deploy. The public API paths are `POST /api/attest/challenge`, `POST /api/attest/enroll`, and `POST /api/questions/generate`.
-4. Enable App Attest for the host App ID and refresh its provisioning profile. Supply the two iOS build settings shown below. The host uses development attestation in Debug and production attestation in Release. The Screen Time extensions retain their existing entitlements. Use a physical iPhone for a signed end-to-end check. [Apple App Attest](https://developer.apple.com/documentation/devicecheck/establishing-your-app-s-integrity)
+4. Enable App Attest for the host App ID and refresh its provisioning profile. Release builds use the tracked production backend URL and production App Attest entitlements. The Screen Time extensions retain their existing entitlements. Use a physical iPhone for a signed end-to-end check. See [production backend verification](production-backend-verification.md). [Apple App Attest](https://developer.apple.com/documentation/devicecheck/establishing-your-app-s-integrity)
 
 | Server variable | Value |
 | --- | --- |
@@ -46,14 +46,14 @@ The app prefetches at practice entry or session completion, plus when consent is
 | `EARNLY_RATE_LIMIT_SALT` | Random secret of at least 32 characters for hashing ingress IP addresses. |
 | `EARNLY_APP_ATTEST_DEVELOPMENT` | Optional. Set to `1` for a dedicated non-production deployment that accepts development attestation. |
 
-For a local signed build, the ignored `Config/Signing.local.xcconfig` can contain these settings. Use the real deployment hostname.
+For a local Debug build against staging, the ignored `Config/Signing.local.xcconfig` can contain these settings. Use the real deployment hostname.
 
 ```xcconfig
 EARNLY_HOST_ENTITLEMENTS = Config/Earnly.entitlements
 EARNLY_PRACTICE_BACKEND_URL = https:/$()/practice.example.com
 ```
 
-The iOS build contains the configured public backend URL. App Attest keys are generated on device. The Groq secret belongs only in the Vercel environment. Builds without an endpoint remain fully offline. The default model was listed in Groq's current model catalog and supports strict structured outputs. Requests go to the GroqCloud OpenAI-compatible `https://api.groq.com/openai/v1` base. [Groq supported models](https://console.groq.com/docs/models) · [Groq structured outputs](https://console.groq.com/docs/structured-outputs)
+The iOS build contains the configured public backend URL. App Attest keys are generated on device. The Groq secret belongs only in the Vercel environment. Debug builds without an endpoint remain fully offline. The default model was listed in Groq's current model catalog and supports strict structured outputs. Requests go to the GroqCloud OpenAI-compatible `https://api.groq.com/openai/v1` base. [Groq supported models](https://console.groq.com/docs/models) · [Groq structured outputs](https://console.groq.com/docs/structured-outputs)
 
 ## Security, caching, and costs
 
@@ -82,4 +82,4 @@ The Swift package regression suite covers catalog coverage and schema, exhaustiv
 | iOS Release | Unsigned device archive succeeded. The app and all three extensions passed metadata and credential scanning. A temporary archive copy with an injected dummy credential marker was rejected. The build expanded the configured public backend URL. |
 | TypeScript backend | Type check and 6 mocked endpoint tests passed. |
 
-Live Groq inference was not run because no authorized key was available. No backend or TestFlight deployment was performed.
+This table records the initial implementation checks. See [production backend verification](production-backend-verification.md) for the deployed service and signed release checks.

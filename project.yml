@@ -38,8 +38,10 @@ targets:
         Debug:
           EARNLY_APP_ATTEST_ENVIRONMENT: development
         Release:
-          EARNLY_APP_ATTEST_ENVIRONMENT: production
+          "CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]": Config/Earnly.entitlements
           CODE_SIGN_IDENTITY: "$(inherited)"
+          EARNLY_APP_ATTEST_ENVIRONMENT: production
+          EARNLY_PRACTICE_BACKEND_URL: "https://earnly-integration.vercel.app"
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.earnly-testing-secure.app
         GENERATE_INFOPLIST_FILE: YES

@@ -8,6 +8,7 @@ set -eu
 exec /usr/bin/python3 - "$CI_ARCHIVE_PATH" <<'PYTHON'
 import plistlib
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -35,6 +36,28 @@ def read_bundle(bundle, display_name):
     return info
 
 
+def verify_entitlements(bundle, bundle_id, *, group, app_attest=None):
+    subprocess.run(
+        ["/usr/bin/codesign", "--verify", "--strict", str(bundle)],
+        check=True, capture_output=True,
+    )
+    result = subprocess.run(
+        ["/usr/bin/codesign", "--display", "--entitlements", "-", "--xml", str(bundle)],
+        check=True, capture_output=True,
+    )
+    entitlements = plistlib.loads(result.stdout)
+    if entitlements.get("com.apple.developer.family-controls") is not True:
+        raise ValueError(f"{bundle.name}: Family Controls entitlement is missing")
+    expected_groups = ["group.com.earnly-testing-secure.app"] if group else []
+    if entitlements.get("com.apple.security.application-groups", []) != expected_groups:
+        raise ValueError(f"{bundle.name}: unexpected App Groups entitlement")
+    if entitlements.get("com.apple.developer.devicecheck.appattest-environment") != app_attest:
+        raise ValueError(f"{bundle.name}: unexpected App Attest environment")
+    signed_id = entitlements.get("application-identifier", "")
+    if not signed_id.endswith("." + bundle_id):
+        raise ValueError(f"{bundle.name}: signed application identifier does not match the bundle")
+
+
 app = Path(sys.argv[1]) / "Products" / "Applications" / "Earnly.app"
 extensions = (
     ("DeviceActivityMonitor", "Earnly Activity Monitor",
@@ -46,10 +69,17 @@ extensions = (
 )
 try:
     host = read_bundle(app, "Earnly")
-    forbidden = re.compile(rb"GROQ_API_KEY|gsk_[A-Za-z0-9_-]{32,}")
+    if host["CFBundleIdentifier"] != "com.earnly-testing-secure.app":
+        raise ValueError("Earnly.app: unexpected production bundle identifier")
+    if host.get("EarnlyPracticeBackendURL") != "https://earnly-integration.vercel.app":
+        raise ValueError("Earnly.app: production practice backend URL is missing or incorrect")
+    forbidden = re.compile(
+        rb"GROQ_API_KEY|UPSTASH_REDIS_REST_TOKEN|EARNLY_RATE_LIMIT_SALT|gsk_[A-Za-z0-9_-]{32,}"
+    )
     for artifact in app.rglob("*"):
         if artifact.is_file() and forbidden.search(artifact.read_bytes()):
-            raise ValueError(f"{artifact.name}: Groq credential marker found in app contents")
+            raise ValueError(f"{artifact.name}: server credential marker found in app contents")
+    verify_entitlements(app, host["CFBundleIdentifier"], group=True, app_attest="production")
     for suffix, display_name, point, principal_class in extensions:
         target = f"Earnly{suffix}"
         bundle = app / "PlugIns" / f"{target}.appex"
@@ -62,6 +92,7 @@ try:
             if info[key] != expected:
                 raise ValueError(f"{bundle.name}: {key} must be {expected!r}, got {info[key]!r}")
 
+        verify_entitlements(bundle, info["CFBundleIdentifier"], group=suffix != "ShieldAction")
         declaration = info.get("NSExtension")
         if not isinstance(declaration, dict):
             raise ValueError(f"{bundle.name}: NSExtension dictionary is missing")
@@ -71,8 +102,10 @@ try:
         ):
             if declaration.get(key) != expected:
                 raise ValueError(f"{bundle.name}: NSExtension.{key} must be {expected!r}")
+except subprocess.CalledProcessError as error:
+    sys.exit(f"Archive signature validation failed for {Path(error.cmd[-1]).name}.")
 except (OSError, plistlib.InvalidFileException, ValueError) as error:
-    sys.exit(f"Archive metadata validation failed: {error}")
+    sys.exit(f"Archive validation failed: {error}")
 
-print("Archive metadata and Groq credential exclusion validated for Earnly and its three Screen Time extensions.")
+print("Verified the production backend URL, signed entitlements, bundle metadata, and credential exclusion.")
 PYTHON
