@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { generateWithGroq } from "../lib/groq.ts";
-import { practiceHandler, type PracticeDependencies } from "../lib/handlers.ts";
-import { HTTPError } from "../lib/http.ts";
+import { generateWithGroq } from "../lib/groq.js";
+import { practiceHandler, type PracticeDependencies } from "../lib/handlers.js";
+import { HTTPError } from "../lib/http.js";
 
 const identifier = Buffer.alloc(32, 1).toString("base64");
 const nonce = "a".repeat(64);
@@ -145,4 +145,17 @@ test("enrollment requires App Attest verification before a key can be persisted"
   deps.verifyEnrollment = () => { throw new Error("certificate chain refused"); };
   deps.storage.saveEnrollment = async () => assert.fail("unauthenticated enrollment must never be persisted");
   assert.equal((await handler(request())).status, 401);
+});
+
+test("all compiled API entry points load without production credentials", async () => {
+  const endpoints = await Promise.all([
+    import("../api/attest/challenge.js"),
+    import("../api/attest/enroll.js"),
+    import("../api/questions/generate.js"),
+  ]);
+  for (const endpoint of endpoints) {
+    const response = await endpoint.default.fetch(new Request("https://practice.example"));
+    assert.equal(response.status, 405);
+    assert.deepEqual(await response.json(), { error: "method_not_allowed" });
+  }
 });

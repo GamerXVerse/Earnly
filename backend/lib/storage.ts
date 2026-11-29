@@ -1,6 +1,6 @@
 import { isIP } from "node:net";
 import { createHmac, randomBytes } from "node:crypto";
-import { HTTPError } from "./http.ts";
+import { HTTPError } from "./http.js";
 
 export type Purpose = "enroll" | "generate";
 export type Enrollment = { publicKey: string; signCount: number };

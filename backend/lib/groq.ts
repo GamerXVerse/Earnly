@@ -1,5 +1,5 @@
 import { randomInt } from "node:crypto";
-import { candidates, structuredOutput, type Candidate, type Recipe } from "./questions.ts";
+import { candidates, structuredOutput, type Candidate, type Recipe } from "./questions.js";
 
 export class ProviderError extends Error {
   readonly kind: "unavailable" | "invalid" | "rate_limited";

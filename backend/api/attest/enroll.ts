@@ -1,4 +1,4 @@
-import { practiceHandler } from "../../lib/handlers.ts";
-import { production } from "../../lib/production.ts";
+import { practiceHandler } from "../../lib/handlers.js";
+import { production } from "../../lib/production.js";
 
 export default { fetch: practiceHandler("enroll", production) };

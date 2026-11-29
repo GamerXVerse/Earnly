@@ -1,7 +1,7 @@
-import { base64, HTTPError, json, parseJSON, readJSON } from "./http.ts";
-import { ProviderError } from "./groq.ts";
-import { exact, recipeList, type Candidate, type Recipe } from "./questions.ts";
-import type { AttestationStorage, Enrollment } from "./storage.ts";
+import { base64, HTTPError, json, parseJSON, readJSON } from "./http.js";
+import { ProviderError } from "./groq.js";
+import { exact, recipeList, type Candidate, type Recipe } from "./questions.js";
+import type { AttestationStorage, Enrollment } from "./storage.js";
 
 export interface PracticeDependencies {
   storage: AttestationStorage;

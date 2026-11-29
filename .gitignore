@@ -10,3 +10,4 @@ Config/Signing.local.xcconfig
 backend/node_modules/
 backend/.vercel/
 backend/.env*
+backend/.test-build/

@@ -1,7 +1,7 @@
 import { verifyAssertion, verifyAttestation } from "node-app-attest";
-import { generateWithGroq } from "./groq.ts";
-import type { PracticeDependencies } from "./handlers.ts";
-import { RedisStorage } from "./storage.ts";
+import { generateWithGroq } from "./groq.js";
+import type { PracticeDependencies } from "./handlers.js";
+import { RedisStorage } from "./storage.js";
 
 function required(name: string): string {
   const value = process.env[name]?.trim();
