@@ -250,7 +250,7 @@ struct NativeScreenTimeTests {
         #expect(await system.dashboard().bankedSeconds == 600)
     }
 
-    @Test func bankSurvivesDisablementAndUnsupportedExamsCannotEnableMonitoring() async throws {
+    @Test func bankSurvivesDisablementAndExpandedExamChanges() async throws {
         let fixture = NativeFixture()
         defer { fixture.remove() }
         let (system, coordinator) = try fixture.open()
@@ -258,27 +258,29 @@ struct NativeScreenTimeTests {
         _ = try await fixture.complete(system)
         #expect(await coordinator.dashboard().dashboard.restrictionStatus == .paused)
         #expect(await system.dashboard().bankedSeconds == 600)
-        try await system.saveStudyProfile(.init(exams: [.psat]))
-        #expect(await system.dashboard().canStartPractice == false)
-        await #expect(throws: PracticeError.insufficientQuestions(required: 10, available: 2)) {
-            try await fixture.configure(coordinator)
-        }
-        #expect(fixture.backend.registrationCount == 0)
-        #expect(try fixture.platform.journal.read().selection == nil)
-        #expect(await system.dashboard().bankedSeconds == 600)
 
-        try await system.saveStudyProfile(.init(exams: [.sat]))
+        try await system.saveStudyProfile(.init(exams: [.psat]))
         try await fixture.configure(coordinator)
-        _ = try await fixture.complete(system)
-        await #expect(throws: PracticeError.insufficientQuestions(required: 10, available: 2)) {
-            try await coordinator.saveStudyProfile(.init(exams: [.act]))
-        }
+        let psat = try await fixture.complete(system)
+        #expect(psat.questions.allSatisfy { $0.exam == .psat })
+        try await coordinator.saveStudyProfile(.init(exams: [.act]))
+        let act = try await fixture.complete(system)
+        #expect(act.questions.allSatisfy { $0.exam == .act })
+        #expect(fixture.backend.registrationCount > 0)
         try await coordinator.disable()
+
         let (_, reopened) = try fixture.open()
         let paused = await reopened.dashboard().dashboard
         #expect(paused.restrictionStatus == .paused)
-        #expect(paused.bankedSeconds == 1_200)
-        #expect(paused.lifetimeEarnedSeconds == 1_200)
+        #expect(paused.bankedSeconds == 1_800)
+        #expect(paused.lifetimeEarnedSeconds == 1_800)
+
+        let oversizedPolicy = try ScreenTimePolicy(requiredQuestions: 10_000)
+        let available = try ExamBank.loadBundled().questions(for: .init(exams: [.act]), count: Int.max).count
+        await #expect(throws: PracticeError.insufficientQuestions(required: 10_000, available: available)) {
+            try await reopened.configure(policy: oversizedPolicy, selection: fixture.selection)
+        }
+        #expect(fixture.backend.registrationCount == 0)
     }
 
     @Test func recoveryExcludesOnlyTheHostTokenOrTheAffectedAppSelection() throws {

@@ -1,4 +1,5 @@
 #if DEBUG
+import EarnlySystems
 import SwiftUI
 
 /// Deterministic fixtures for frontend verification. Debug builds only.
@@ -7,6 +8,7 @@ enum DevelopmentFixture: String, CaseIterable, Identifiable {
     case monitoringPending, monitoringFailure
     case allowanceActive, allowanceActiveWithHistory, thresholdReached
     case interruptedPractice, rewardPending, releaseFailure, releaseSuccess
+    case practiceExhibit
 
     var id: String { rawValue }
 
@@ -25,6 +27,7 @@ enum DevelopmentFixture: String, CaseIterable, Identifiable {
         case .rewardPending: return "Reward pending"
         case .releaseFailure: return "Shield release failure"
         case .releaseSuccess: return "Successful release"
+        case .practiceExhibit: return "Practice with a chart"
         }
     }
 }
@@ -100,6 +103,13 @@ final class DevelopmentScreenTimeService: ScreenTimeServicing, DevelopmentDataRe
         case .interruptedPractice:
             approved(); s.stage = .practiceInProgress; s.thresholdEvidenceMinutes = 10
             s.activeSession = Self.session(answered: 4, complete: false)
+        case .practiceExhibit:
+            approved(); s.stage = .practiceInProgress; s.thresholdEvidenceMinutes = 10
+            if let bank = try? ExamBank.loadBundled(),
+               let item = bank.questions.first(where: { $0.id == "act-insulation-best" }) {
+                s.activeSession = PracticeSnapshot(id: Self.sampleID, questions: [NativeScreenTimeService.practiceQuestion(item)],
+                                                   attempts: [], rewardMinutes: 10, isComplete: false)
+            }
         case .rewardPending:
             approved(); s.stage = .rewardPending
             let session = Self.session(answered: 10, complete: true)

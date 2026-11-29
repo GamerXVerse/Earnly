@@ -90,13 +90,14 @@ struct SATPersonalizationTests {
             let wrong = try #require(question.options.first { $0.id != question.correctAnswerID })
             try previous.submit(questionID: question.id, answerID: wrong.id, at: date, responseSeconds: 5)
         }
-        let history = SATPracticeHistory(sessions: [previous])
+        let history = PracticeHistory(sessions: [previous])
         let selected = history.select(from: local, cached: [], count: 10, preferred: nil)
         #expect(selected.first?.topic == "Nonlinear equations")
         #expect(Set(selected.map(\.id)).isDisjoint(with: missed.map(\.id)))
         #expect(Set(selected.compactMap { $0.satMetadata?.domain }).count == 8)
         #expect(history.recipeTargets(preferred: nil).first == .quadratic)
-        #expect(history.performance.first(where: { $0.domain == .advancedMath && $0.skill == nil })?.answered == 4)
+        let summary = history.performance(exam: .sat)
+        #expect(summary.first(where: { $0.domain == SATDomain.advancedMath.rawValue && $0.skill == nil })?.answered == 4)
     }
 
     @Test func recordsPriorExposureInAttemptHistory() throws {
@@ -108,7 +109,7 @@ struct SATPersonalizationTests {
         var second = try PracticeSession(id: UUID(), startedAt: secondDate, questions: [item], policy: policy)
         try first.submit(questionID: item.id, answerID: item.correctAnswerID, at: firstDate, responseSeconds: 2.5)
         try second.submit(questionID: item.id, answerID: item.correctAnswerID, at: secondDate)
-        let observations = SATPracticeHistory(sessions: [second, first]).observations
+        let observations = PracticeHistory(sessions: [second, first]).observations
         #expect(observations.map(\.previouslyExposed) == [true, false])
         #expect(observations.last?.attempt.responseSeconds == 2.5)
     }
@@ -181,7 +182,7 @@ struct SATPersonalizationTests {
         #expect(try await resumed.cacheSATCandidates(valid, for: plan) == 0)
         let offline = try await resumed.startPractice()
         #expect(offline.questions.count == 10)
-        #expect(offline.questions.allSatisfy { $0.satMetadata?.provenance == .original })
+        #expect(offline.questions.allSatisfy { $0.satMetadata?.provenance == .original || $0.content != nil })
         #expect(Set(offline.questions.map(\.id)).isDisjoint(with: session.questions.map(\.id)))
         #expect(await resumed.dashboard().bankedSeconds == 600)
     }
@@ -201,5 +202,119 @@ struct SATPersonalizationTests {
         }
         #expect(await system.dashboard().bankedSeconds == 600)
         #expect(try await system.startPractice().questions.allSatisfy { $0.satMetadata != nil })
+    }
+}
+
+struct ExpandedExamBankTests {
+    @Test func bundledCoverageAndCurriculumValidate() throws {
+        let bank = try ExamBank.loadBundled()
+        let report = try bank.validationReport()
+        #expect(report.total >= 350)
+        #expect(report.exactDuplicates == 0)
+        #expect(report.unexpectedNearDuplicates == 0)
+        #expect(report.legacyTemplatePairs > 0)
+        #expect(report.countsByReview["programmaticallyVerified", default: 0] > 108)
+        for (exam, sections) in [(ExamType.sat, 2), (.psat, 2), (.act, 4)] {
+            let items = try bank.questions(for: .init(exams: [exam]), count: Int.max)
+            #expect(Set(items.compactMap(\.curriculum?.section)).count == sections)
+            #expect(Set(items.map(\.difficulty)) == Set(QuestionDifficulty.allCases))
+            #expect(items.allSatisfy { $0.exam == exam && $0.isValid })
+        }
+        #expect(bank.questions.contains { $0.id == "psat-01" })
+        #expect(bank.questions.contains { $0.id == "act-02" })
+        #expect(bank.questions.contains { $0.exhibit?.format == .barChart && $0.passage != nil })
+        #expect(Set(SATCatalog.bank.map(\.id)).isSubset(of: Set(bank.questions.map(\.id))))
+    }
+
+    @Test(arguments: ["key", "exhibit", "duplicate"])
+    func damagedResourceIsRejected(fault: String) throws {
+        #expect(throws: ExamBankError.self) {
+            try ExamBank.load { name in
+                let data = try ExamBank.bundledResource(name)
+                guard name == "act" else { return data }
+                var payload = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
+                var rows = try #require(payload["questions"] as? [[String: Any]])
+                switch fault {
+                case "key": rows[0]["key"] = ((rows[0]["key"] as? Int ?? 0) + 1) % 4
+                case "exhibit": rows[0]["exhibit"] = "missing"
+                default:
+                    var duplicate = rows[0]
+                    duplicate["id"] = "act-duplicate"
+                    rows.append(duplicate)
+                }
+                payload["questions"] = rows
+                return try JSONSerialization.data(withJSONObject: payload)
+            }
+        }
+    }
+
+    @Test func rationalVerifierRechecksKeysUnitsAndEquivalentChoices() {
+        #expect(MathVerification.matches("16/9 sqrt 6 *", answers: ["8 cm","3 cm","9 cm","4 cm"], key: 0, unit: "cm"))
+        #expect(!MathVerification.matches("1 3 /", answers: ["1/3","2/6","3","4"], key: 0, unit: nil))
+        #expect(!MathVerification.matches("1 0 /", answers: ["1","2","3","4"], key: 0, unit: nil))
+        #expect(!MathVerification.matches("9 sqrt", answers: ["3 m","2 cm","4 cm","9 cm"], key: 0, unit: "cm"))
+    }
+
+    @Test func profilesAreExamScopedAndWeaknessAdjustsDifficulty() throws {
+        let bank = try ExamBank.loadBundled()
+        let pool = try bank.questions(for: .init(exams: [.psat]), count: Int.max)
+        let act = try bank.questions(for: .init(exams: [.act]), count: Int.max)
+        let algebra = pool.filter { $0.curriculum?.domain == "Algebra" && $0.difficulty == .intermediate }
+        let geometry = pool.filter { $0.curriculum?.domain == "Geometry and Trigonometry" && $0.difficulty == .intermediate }
+        let date = Date(timeIntervalSince1970: 500)
+        func session(_ items: [EarnlyQuestion], correct: Bool) throws -> PracticeSession {
+            let selected = Array(items.prefix(4))
+            #expect(selected.count == 4)
+            var session = try PracticeSession(id: UUID(), startedAt: date, questions: selected, policy: .init(requiredQuestions: 4))
+            for item in selected {
+                let wrong = try #require(item.options.first { $0.id != item.correctAnswerID })
+                try session.submit(questionID: item.id, answerID: correct ? item.correctAnswerID : wrong.id, at: date)
+            }
+            return session
+        }
+        let algebraMisses = try session(algebra, correct: false)
+        let geometryMisses = try session(geometry, correct: false)
+        let mathStrength = try session(algebra, correct: true)
+        let first = PracticeHistory(sessions: [algebraMisses], exam: .psat)
+        let second = PracticeHistory(sessions: [geometryMisses], exam: .psat)
+        let strong = PracticeHistory(sessions: [mathStrength], exam: .psat)
+        let focusedAlgebra = pool.filter { $0.curriculum?.domain == "Algebra" }
+        #expect(first.select(from: pool, cached: [], count: 1, preferred: nil).first?.curriculum?.domain == "Algebra")
+        #expect(second.select(from: pool, cached: [], count: 1, preferred: nil).first?.curriculum?.domain == "Geometry and Trigonometry")
+        #expect(first.select(from: focusedAlgebra, cached: [], count: 1, preferred: nil).first?.difficulty == .introductory)
+        #expect(strong.select(from: focusedAlgebra, cached: [], count: 1, preferred: nil).first?.difficulty == .advanced)
+        #expect(first.select(from: focusedAlgebra, cached: [], count: 1, preferred: .advanced).first?.difficulty == .advanced)
+        let unrelated = PracticeHistory(sessions: [algebraMisses], exam: .act)
+        let empty = PracticeHistory(sessions: [], exam: .act)
+        #expect(unrelated.select(from: act, cached: [], count: 10, preferred: nil) ==
+                empty.select(from: act, cached: [], count: 10, preferred: nil))
+    }
+
+    @Test func examRotationAndSnapshotRestorePreserveBankAndLegacyPreferences() async throws {
+        let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let url = directory.appending(path: "learning.json")
+        let system = try EarnlySystem(fileURL: url, provenance: .simulated)
+        let exams: Set<ExamType> = [.sat, .psat, .act]
+        try await system.saveStudyProfile(.init(exams: exams))
+        var seen: Set<ExamType> = []
+        for _ in exams {
+            let session = try await system.startPractice()
+            let exam = try #require(session.questions.first?.exam)
+            #expect(seen.insert(exam).inserted)
+            #expect(Set(session.questions.map(\.exam)) == [exam])
+            for item in session.questions {
+                _ = try await system.submitAnswer(sessionID: session.id, questionID: item.id, answerID: item.correctAnswerID)
+            }
+        }
+        let legacyAP: Set<ExamType> = [.ap(subjectCode: "calculus-ab")]
+        try await system.saveStudyProfile(.init(exams: legacyAP))
+        let fallback = try await system.startPractice()
+        #expect(fallback.questions.allSatisfy { $0.exam == .sat })
+        let reopened = try EarnlySystem(fileURL: url, provenance: .simulated)
+        #expect(try await reopened.startPractice() == fallback)
+        #expect(await reopened.studyProfile().exams == legacyAP)
+        #expect(await reopened.dashboard().bankedSeconds == 1_800)
+        #expect(Set(await reopened.dashboard().examPerformance.map(\.exam)) == exams)
     }
 }

@@ -69,6 +69,23 @@ final class EarnlyUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Question 5 of 10"].waitForExistence(timeout: 3))
     }
 
+    func testBundledPassageAndChartRenderOffline() {
+        let app = launch("practiceExhibit")
+        XCTAssertTrue(app.staticTexts["practice.passage"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.staticTexts["Water temperature after 15 minutes"].exists)
+        let answer = app.buttons.matching(NSPredicate(format: "label ENDSWITH %@", "Foam")).firstMatch
+        if !answer.isHittable { app.swipeUp() }
+        XCTAssertTrue(answer.exists)
+    }
+
+    func testApplicationLaunchPerformance() {
+        measure(metrics: [XCTApplicationLaunchMetric()]) {
+            let app = XCUIApplication()
+            app.launchArguments = ["-earnly-demo", "-earnly-fresh-defaults"]
+            app.launch()
+        }
+    }
+
     func testReleaseFailureOffersRetryWithoutRepeatingQuestions() {
         let app = launch("releaseFailure")
         XCTAssertTrue(app.staticTexts["Time earned. Access wasn't restored."].waitForExistence(timeout: 3))

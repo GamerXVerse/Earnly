@@ -1,0 +1,24 @@
+name: Exam bank validation
+
+on:
+  push:
+    branches: [feature/exam-bank-expansion, integration/phase-2]
+  pull_request:
+    branches: [integration/phase-2]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify seeded exemplars
+        run: python3 tools/seeded_exam_math.py --check
+      - name: Validate bundled content and coverage report
+        run: |
+          swift run -c release ValidateQuestionBank > "$RUNNER_TEMP/exam-bank-validation.json"
+          diff -u docs/exam-bank-validation.json "$RUNNER_TEMP/exam-bank-validation.json"
+      - name: Run Swift package regressions
+        run: swift test
