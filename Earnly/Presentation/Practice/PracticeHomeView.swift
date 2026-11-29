@@ -79,9 +79,9 @@ struct PracticeHomeView: View {
             .disabled(model.isChangingSATConsent)
             .confirmationDialog("Allow AI-personalized practice?", isPresented: $isConfirmingSATConsent, titleVisibility: .visible) {
                 Button("I’m 18 or older and agree") { Task { await model.setSATConsent(true) } }
-                Button("Cancel", role: .cancel) {}
+                Button("Keep practice offline", role: .cancel) {}
             } message: {
-                Text("Earnly sends selected SAT math topics and difficulty levels to Groq. Answers and practice history stay on this device. You can turn this off at any time.")
+                Text("Earnly shares selected SAT math question types with Groq to prepare future sessions. Your answers and practice history stay on this device. Turn AI practice off here to remove generated questions that haven’t been assigned.")
             }
             Text("Groq-hosted AI practice is optional and available to adults. You can always practice from the offline bank.")
                 .font(EarnlyFont.secondary).foregroundStyle(EarnlyColor.inkSecondary)

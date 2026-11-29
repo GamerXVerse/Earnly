@@ -113,6 +113,45 @@ struct SATPersonalizationTests {
         #expect(observations.last?.attempt.responseSeconds == 2.5)
     }
 
+    @Test func differentInstallationsTargetTheirOwnWeaknesses() async throws {
+        let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let nonlinear = try await exerciseWeakness(.quadratic, at: directory.appending(path: "nonlinear.json"))
+        let geometry = try await exerciseWeakness(.similarity, at: directory.appending(path: "geometry.json"))
+
+        #expect(nonlinear.recipes.first == .quadratic)
+        #expect(geometry.recipes.first == .similarity)
+        #expect(Set(nonlinear.recipes) != Set(geometry.recipes))
+        #expect(nonlinear.consentID != geometry.consentID)
+    }
+
+    private func exerciseWeakness(_ recipe: SATMathRecipe, at url: URL) async throws -> SATGenerationPlan {
+        let questions = Array(SATCatalog.bank.filter { $0.satMetadata?.skill == recipe.skill }.prefix(4))
+        let date = Date(timeIntervalSince1970: 100)
+        var session = try PracticeSession(id: UUID(), startedAt: date, questions: questions,
+                                           policy: .init(requiredQuestions: 4))
+        for question in questions {
+            let wrong = try #require(question.options.first { $0.id != question.correctAnswerID })
+            try session.submit(questionID: question.id, answerID: wrong.id, at: date)
+        }
+        var state = LocalState()
+        state.sessions[session.id] = session
+        try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try JSONEncoder().encode(state).write(to: url)
+
+        let system = try EarnlySystem(fileURL: url, provenance: .simulated)
+        #expect(await system.satGenerationPlan() == nil)
+        try await system.setSATConsent(true)
+        let plan = try #require(await system.satGenerationPlan())
+        let fixture = plan.recipes.map { SATMathCandidate(recipe: $0, a: 17, b: 13) }
+        #expect(try await system.cacheSATCandidates(fixture, for: plan) == fixture.count)
+        let next = try await system.startPractice()
+        #expect(next.questions.contains {
+            $0.satMetadata?.skill == recipe.skill && $0.satMetadata?.provenance == .groqTemplate
+        })
+        return plan
+    }
+
     @Test func cacheConsentAndOfflineRewardSurviveRelaunch() async throws {
         let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: directory) }

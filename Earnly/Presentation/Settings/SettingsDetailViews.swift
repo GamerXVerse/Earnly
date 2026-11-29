@@ -289,8 +289,10 @@ struct PrivacyView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: EarnlySpacing.lg) {
-                paragraph("What Earnly keeps", "Earnly keeps your practice history and settings on this device. Your app selection is stored by Apple and isn't readable by Earnly.")
+                paragraph("What Earnly keeps", "Earnly keeps your answers, practice history and settings on this device. It saves the private app selection tokens provided by Apple’s Screen Time system on this device.")
                 paragraph("Screen Time and your apps", "Apple's Screen Time system manages restrictions on your device. Earnly doesn't see what you do in other apps.")
+                paragraph("Optional AI practice for adults", "If you opt in from Practice, Earnly shares selected SAT math question types with Groq to prepare future sessions. The Earnly service uses an Apple App Attest key identifier to verify your installation and limits requests using a hashed IP address. Turn off AI practice in Practice to clear generated questions that haven’t been assigned.")
+                Link("Groq privacy policy", destination: URL(string: "https://groq.com/privacy-policy")!)
                 paragraph("Full policy", "A complete privacy policy will be linked here before release.")
             }
             .padding(EarnlySpacing.screenMargin)

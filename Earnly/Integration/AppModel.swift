@@ -46,7 +46,10 @@ final class AppModel {
               !enabled || satAIAvailable else { return }
         isChangingSATConsent = true
         satConsentError = nil
-        defer { isChangingSATConsent = false }
+        defer {
+            isChangingSATConsent = false
+            if enabled && satConsentError == nil { prefetchSATPractice() }
+        }
         if !enabled {
             satPrefetch?.cancel()
             satPrefetchState = .idle
@@ -56,7 +59,6 @@ final class AppModel {
             await refreshSnapshot()
             if enabled {
                 nextSATPrefetch = .distantPast
-                prefetchSATPractice()
             }
         } catch {
             satConsentError = "Earnly couldn't save your AI practice setting."
@@ -64,7 +66,7 @@ final class AppModel {
     }
 
     func prefetchSATPractice() {
-        guard satConsentEnabled, satPrefetch == nil, Date() >= nextSATPrefetch,
+        guard !isChangingSATConsent, satConsentEnabled, satPrefetch == nil, Date() >= nextSATPrefetch,
               let native = service as? NativeScreenTimeService, let client = native.groqClient else { return }
         satPrefetch = Task {
             defer { satPrefetch = nil }
