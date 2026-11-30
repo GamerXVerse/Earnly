@@ -1,8 +1,8 @@
 {
   "countsByDifficulty" : {
-    "advanced" : 121,
-    "intermediate" : 150,
-    "introductory" : 104
+    "advanced" : 141,
+    "intermediate" : 190,
+    "introductory" : 126
   },
   "countsByDomain" : {
     "ACT / English / Conventions of Standard English" : 6,
@@ -17,11 +17,11 @@
     "ACT / Reading / Craft and Structure" : 4,
     "ACT / Reading / Integration of Knowledge and Ideas" : 4,
     "ACT / Reading / Key Ideas and Details" : 4,
-    "ACT / Science / Evaluating Scientific Arguments and Models with Evidence" : 4,
-    "ACT / Science / Interpretation of Data" : 4,
-    "ACT / Science / Scientific Investigation" : 5,
+    "ACT / Science / Evaluating Scientific Arguments and Models with Evidence" : 17,
+    "ACT / Science / Interpretation of Data" : 24,
+    "ACT / Science / Scientific Investigation" : 15,
     "PSAT/NMSQT / Math / Advanced Math" : 10,
-    "PSAT/NMSQT / Math / Algebra" : 11,
+    "PSAT/NMSQT / Math / Algebra" : 50,
     "PSAT/NMSQT / Math / Geometry and Trigonometry" : 11,
     "PSAT/NMSQT / Math / Problem-Solving and Data Analysis" : 11,
     "PSAT/NMSQT / Reading and Writing / Craft and Structure" : 5,
@@ -38,20 +38,20 @@
     "SAT / Reading and Writing / Standard English Conventions" : 28
   },
   "countsByExam" : {
-    "ACT" : 69,
-    "PSAT/NMSQT" : 60,
+    "ACT" : 112,
+    "PSAT/NMSQT" : 99,
     "SAT" : 246
   },
   "countsByReview" : {
-    "editorialReview" : 169,
-    "programmaticallyVerified" : 206
+    "editorialReview" : 212,
+    "programmaticallyVerified" : 245
   },
   "countsBySection" : {
     "ACT / English" : 15,
     "ACT / Mathematics" : 29,
     "ACT / Reading" : 12,
-    "ACT / Science" : 13,
-    "PSAT/NMSQT / Math" : 43,
+    "ACT / Science" : 56,
+    "PSAT/NMSQT / Math" : 82,
     "PSAT/NMSQT / Reading and Writing" : 17,
     "SAT / Math" : 134,
     "SAT / Reading and Writing" : 112
@@ -104,24 +104,24 @@
     "ACT / Reading / Key Ideas and Details / Central ideas" : 1,
     "ACT / Reading / Key Ideas and Details / Inference" : 1,
     "ACT / Reading / Key Ideas and Details / Textual evidence" : 2,
-    "ACT / Science / Evaluating Scientific Arguments and Models with Evidence / Comparing models" : 1,
-    "ACT / Science / Evaluating Scientific Arguments and Models with Evidence / Evaluating evidence" : 1,
-    "ACT / Science / Evaluating Scientific Arguments and Models with Evidence / Evaluating models" : 1,
-    "ACT / Science / Evaluating Scientific Arguments and Models with Evidence / Testing predictions" : 1,
-    "ACT / Science / Interpretation of Data / Comparing data" : 1,
-    "ACT / Science / Interpretation of Data / Interpreting relationships" : 1,
-    "ACT / Science / Interpretation of Data / Reading graphs" : 1,
-    "ACT / Science / Interpretation of Data / Reading tables" : 1,
-    "ACT / Science / Scientific Investigation / Confounding variables" : 1,
-    "ACT / Science / Scientific Investigation / Experimental variables" : 3,
-    "ACT / Science / Scientific Investigation / Reliability and controls" : 1,
+    "ACT / Science / Evaluating Scientific Arguments and Models with Evidence / Comparing models" : 5,
+    "ACT / Science / Evaluating Scientific Arguments and Models with Evidence / Evaluating evidence" : 4,
+    "ACT / Science / Evaluating Scientific Arguments and Models with Evidence / Evaluating models" : 4,
+    "ACT / Science / Evaluating Scientific Arguments and Models with Evidence / Testing predictions" : 4,
+    "ACT / Science / Interpretation of Data / Comparing data" : 5,
+    "ACT / Science / Interpretation of Data / Interpreting relationships" : 8,
+    "ACT / Science / Interpretation of Data / Reading graphs" : 6,
+    "ACT / Science / Interpretation of Data / Reading tables" : 5,
+    "ACT / Science / Scientific Investigation / Confounding variables" : 4,
+    "ACT / Science / Scientific Investigation / Experimental variables" : 6,
+    "ACT / Science / Scientific Investigation / Reliability and controls" : 5,
     "PSAT/NMSQT / Math / Advanced Math / Equivalent expressions" : 2,
     "PSAT/NMSQT / Math / Advanced Math / Nonlinear equations" : 4,
     "PSAT/NMSQT / Math / Advanced Math / Nonlinear functions" : 4,
-    "PSAT/NMSQT / Math / Algebra / Linear equations" : 3,
-    "PSAT/NMSQT / Math / Algebra / Linear functions" : 4,
-    "PSAT/NMSQT / Math / Algebra / Linear inequalities" : 1,
-    "PSAT/NMSQT / Math / Algebra / Systems of equations" : 3,
+    "PSAT/NMSQT / Math / Algebra / Linear equations" : 13,
+    "PSAT/NMSQT / Math / Algebra / Linear functions" : 14,
+    "PSAT/NMSQT / Math / Algebra / Linear inequalities" : 10,
+    "PSAT/NMSQT / Math / Algebra / Systems of equations" : 13,
     "PSAT/NMSQT / Math / Geometry and Trigonometry / Area and volume" : 4,
     "PSAT/NMSQT / Math / Geometry and Trigonometry / Circles" : 2,
     "PSAT/NMSQT / Math / Geometry and Trigonometry / Lines and angles" : 2,
@@ -188,6 +188,6 @@
   "rejectedItems" : 0,
   "schemaVersion" : 1,
   "sessionMinimum" : 10,
-  "total" : 375,
+  "total" : 457,
   "unexpectedNearDuplicates" : 0
 }

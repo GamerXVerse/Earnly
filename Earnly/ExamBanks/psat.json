@@ -1,5 +1,28 @@
 {
-  "exhibits": {},
+  "exhibits": {
+    "psat-alg-f-values-table": {
+      "columns": [
+        "x",
+        "f(x)"
+      ],
+      "format": "table",
+      "rows": [
+        [
+          "1",
+          "4"
+        ],
+        [
+          "3",
+          "10"
+        ],
+        [
+          "6",
+          "19"
+        ]
+      ],
+      "title": "Selected values of the linear function f"
+    }
+  },
   "passages": {
     "bird-sequence": "Volunteers predicted that fewer birds would visit after they moved a feeder. In the first week after the move, the feeder drew twice the previous week's number of birds.",
     "brass-keys": "Omar kept the theater's roof key apart from the other keys. Its brass tooth was bent, and he worried that a heavy ring would stretch it further. He wore the roof key on a separate cord.",
@@ -920,6 +943,592 @@
       "provenance": "deterministicTemplate",
       "skill": "math-geometry-and-trigonometry-circles",
       "stem": "A point on the edge of a horizontal wheel is 15 centimeters from a straight wall when the point is closest to the wall. The wheel's radius is 7 centimeters and its center stays fixed. How far from the wall is the point at its farthest position, in centimeters?"
+    },
+    {
+      "calculation": "14 3 * 2 /",
+      "difficulty": "introductory",
+      "explanation": "Multiplying both sides by 3/2 gives x = 14 × 3 / 2 = 21. Multiplying 14 by 2/3 instead gives 28/3, which applies the fraction to the wrong side.",
+      "id": "psat-alg-two-thirds-of-x",
+      "key": 2,
+      "options": [
+        "7",
+        "28/3",
+        "21",
+        "42"
+      ],
+      "skill": "math-algebra-linear-equations",
+      "stem": "If two-thirds of a number x equals 14, that is, (2/3)x = 14, what is the value of x?"
+    },
+    {
+      "calculation": "165 45 - 30 /",
+      "difficulty": "introductory",
+      "explanation": "Solving 45 + 30h = 165 gives 30h = 120, so h = 4. Dividing the whole bill by 30 gives 5.5 because it ignores the service fee, and 120 is the labor charge in dollars, not the hours.",
+      "id": "psat-alg-plumber-bill-hours",
+      "key": 0,
+      "options": [
+        "4",
+        "5.5",
+        "7",
+        "120"
+      ],
+      "skill": "math-algebra-linear-equations",
+      "stem": "A plumber charges a $45 service fee plus $30 for each hour of work. A customer's total bill was $165. For how many hours did the plumber work?"
+    },
+    {
+      "calculation": "7 12 -",
+      "difficulty": "introductory",
+      "explanation": "Subtracting 7 from both sides gives −x = 5, so x = −5. Answering 5 drops the negative sign on x.",
+      "id": "psat-alg-seven-minus-x",
+      "key": 1,
+      "options": [
+        "−19",
+        "−5",
+        "5",
+        "19"
+      ],
+      "skill": "math-algebra-linear-equations",
+      "stem": "What value of x satisfies the equation 7 − x = 12?"
+    },
+    {
+      "calculation": "2 5 * 4 2 * + 4 3 - 2 - /",
+      "difficulty": "intermediate",
+      "explanation": "Distributing gives 4x − 8 − 3x = 2x + 10, so x − 8 = 2x + 10 and −x = 18, which means x = −18. Forgetting to multiply the 5 by 2 leads to −13, and answering 18 ignores the negative coefficient of x.",
+      "id": "psat-alg-distribute-both-sides",
+      "key": 0,
+      "options": [
+        "−18",
+        "−13",
+        "−12",
+        "18"
+      ],
+      "skill": "math-algebra-linear-equations",
+      "stem": "What is the solution to the equation 4(x − 2) − 3x = 2(x + 5)?"
+    },
+    {
+      "calculation": "15 1 4 / 1 6 / + /",
+      "difficulty": "intermediate",
+      "explanation": "The equation is x/4 + x/6 = 15, and 1/4 + 1/6 = 5/12, so x = 15 ÷ 5/12 = 36. Adding the fractions incorrectly as 2/10 leads to 75.",
+      "id": "psat-alg-trail-fractions",
+      "key": 1,
+      "options": [
+        "25/4",
+        "36",
+        "75",
+        "150"
+      ],
+      "skill": "math-algebra-linear-equations",
+      "stem": "Before lunch, a hiker walked one-fourth of the length of a trail. After lunch, she walked one-sixth of the trail's length. Together these two parts were 15 kilometers. What is the total length of the trail, in kilometers?"
+    },
+    {
+      "calculation": "3 8 * 6 /",
+      "difficulty": "intermediate",
+      "explanation": "Expanding gives 6x + 6k = 6x + 24, so 6k = 24 and k = 4. Choosing 8 matches the constants inside the parentheses without distributing the outside factors.",
+      "id": "psat-alg-identity-constant-k",
+      "key": 0,
+      "options": [
+        "4",
+        "8",
+        "18",
+        "24"
+      ],
+      "skill": "math-algebra-linear-equations",
+      "stem": "In the equation 6(x + k) = 3(2x + 8), k is a constant. The equation is true for every value of x. What is the value of k?"
+    },
+    {
+      "calculation": "2 8 * 8 - 3 2 - /",
+      "difficulty": "intermediate",
+      "explanation": "If the brother is b years old, then 3b + 8 = 2(b + 8), so 3b + 8 = 2b + 16 and b = 8. The value 24 is Tamsin's current age, not her brother's.",
+      "id": "psat-alg-sibling-ages",
+      "key": 0,
+      "options": [
+        "8",
+        "16",
+        "24",
+        "32"
+      ],
+      "skill": "math-algebra-linear-equations",
+      "stem": "Tamsin is currently 3 times as old as her brother. In 8 years, Tamsin will be twice as old as her brother will be then. How old is Tamsin's brother now, in years?"
+    },
+    {
+      "calculation": "19 4 - 2 * 3 -",
+      "difficulty": "intermediate",
+      "explanation": "From 5x + 4 = 19, 5x = 15, so 10x = 30 and 10x − 3 = 27. Stopping at 30 skips subtracting 3, and 3 is the value of x itself.",
+      "id": "psat-alg-scaled-expression",
+      "key": 1,
+      "options": [
+        "3",
+        "27",
+        "30",
+        "35"
+      ],
+      "skill": "math-algebra-linear-equations",
+      "stem": "If 5x + 4 = 19, what is the value of 10x − 3?"
+    },
+    {
+      "calculation": "8 2 / 2 5 * -",
+      "difficulty": "advanced",
+      "explanation": "The left side expands to 2kx − 10, so the two sides are identical only when 2k = 8 and c = −10, giving k = 4 and k + c = −6. Forgetting to multiply the 5 by 2 gives c = −5 and the tempting sum −1.",
+      "id": "psat-alg-infinite-solutions-sum",
+      "key": 0,
+      "options": [
+        "−6",
+        "−1",
+        "9",
+        "14"
+      ],
+      "skill": "math-algebra-linear-equations",
+      "stem": "In the equation 2(kx − 5) = 8x + c, k and c are constants. If the equation has infinitely many solutions, what is the value of k + c?"
+    },
+    {
+      "calculation": "82 2 / 5 - 3 / 82 2 / 5 - 3 / 2 * 5 + *",
+      "difficulty": "intermediate",
+      "explanation": "With width w, 2(w + 2w + 5) = 82, so 3w + 5 = 41 and w = 12; the length is 2(12) + 5 = 29, so the area is 12 × 29 = 348. Leaving out the extra 5 feet and using a length of 2(12) = 24 gives 288, and 12 and 29 are the width and length, which stop before finding the area.",
+      "id": "psat-alg-garden-rectangle-area",
+      "key": 3,
+      "options": [
+        "12",
+        "29",
+        "288",
+        "348"
+      ],
+      "skill": "math-algebra-linear-equations",
+      "stem": "The length of a rectangular garden is 5 feet more than twice its width. The perimeter of the garden is 82 feet. What is the area of the garden, in square feet?"
+    },
+    {
+      "calculation": "7 2 -3 * -",
+      "difficulty": "introductory",
+      "explanation": "f(−3) = 7 − 2(−3) = 7 + 6 = 13. Treating −2(−3) as −6 gives 1, a sign error.",
+      "id": "psat-alg-evaluate-negative-input",
+      "key": 3,
+      "options": [
+        "−15",
+        "1",
+        "10",
+        "13"
+      ],
+      "skill": "math-algebra-linear-functions",
+      "stem": "The function f is defined by f(x) = 7 − 2x. What is the value of f(−3)?"
+    },
+    {
+      "calculation": "24 18 - 5 2 - /",
+      "difficulty": "introductory",
+      "explanation": "The height drops 24 − 18 = 6 centimeters over 5 − 2 = 3 hours, which is 2 centimeters per hour. Dividing 6 by 5 hours gives 1.2 because it uses the time since lighting rather than the elapsed time.",
+      "id": "psat-alg-candle-burn-rate",
+      "key": 1,
+      "options": [
+        "1.2",
+        "2",
+        "3",
+        "6"
+      ],
+      "skill": "math-algebra-linear-functions",
+      "stem": "A candle burns at a constant rate. It is 24 centimeters tall 2 hours after it is lit and 18 centimeters tall 5 hours after it is lit. By how many centimeters does its height decrease each hour?"
+    },
+    {
+      "calculation": "15 5 /",
+      "difficulty": "introductory",
+      "explanation": "Setting y = 0 gives 5a − 15 = 0, so a = 3. The value −15 is where the graph crosses the y-axis, not the x-axis.",
+      "id": "psat-alg-x-axis-crossing",
+      "key": 2,
+      "options": [
+        "−15",
+        "−3",
+        "3",
+        "15"
+      ],
+      "skill": "math-algebra-linear-functions",
+      "stem": "The graph of y = 5x − 15 in the xy-plane crosses the x-axis at the point (a, 0). What is the value of a?"
+    },
+    {
+      "calculation": "0 -3 2 / 4 * -",
+      "difficulty": "intermediate",
+      "explanation": "A perpendicular line has slope −3/2, so 0 = (−3/2)(4) + b and b = 6. Using the slope 3/2 without the negative sign gives −6.",
+      "id": "psat-alg-perpendicular-intercept",
+      "key": 3,
+      "options": [
+        "−6",
+        "−8/3",
+        "8/3",
+        "6"
+      ],
+      "skill": "math-algebra-linear-functions",
+      "stem": "Line m is perpendicular to the line y = (2/3)x + 1 and passes through the point (4, 0). What is the y-intercept of line m?"
+    },
+    {
+      "calculation": "10 4 - 3 1 - / 10 6 - * 19 +",
+      "difficulty": "intermediate",
+      "exhibit": "psat-alg-f-values-table",
+      "explanation": "The slope is (10 − 4)/(3 − 1) = 3, so moving from x = 6 to x = 10 adds 3 × 4 = 12 to 19, giving 31. Treating f as proportional and computing 10 × 4 gives 40.",
+      "id": "psat-alg-table-predict-f10",
+      "key": 2,
+      "options": [
+        "29",
+        "30",
+        "31",
+        "40"
+      ],
+      "skill": "math-algebra-linear-functions",
+      "stem": "The table shows three values of the linear function f. What is the value of f(10)?"
+    },
+    {
+      "calculation": "1200 320 - 40 /",
+      "difficulty": "intermediate",
+      "explanation": "Setting 1,200 − 40d = 320 gives 40d = 880, so d = 22. Dividing 320 by 40 gives 8, which treats the remaining water as the amount used.",
+      "id": "psat-alg-reservoir-drawdown",
+      "key": 1,
+      "options": [
+        "8",
+        "22",
+        "30",
+        "38"
+      ],
+      "skill": "math-algebra-linear-functions",
+      "stem": "A ski resort stores water for making snow. The equation W = 1,200 − 40d gives the number of kiloliters of water, W, left in its reservoir d days after snowmaking begins. After how many days will 320 kiloliters of water remain?"
+    },
+    {
+      "calculation": "6 2 * 6 - 2.5 /",
+      "difficulty": "intermediate",
+      "explanation": "The first height is 6 centimeters, so the doubled height is 12, and 2.5t + 6 = 12 gives t = 2.4. Solving 2.5t = 12 gives 4.8 because it forgets the starting height.",
+      "id": "psat-alg-seedling-doubles",
+      "key": 0,
+      "options": [
+        "2.4",
+        "4.8",
+        "7.2",
+        "12"
+      ],
+      "skill": "math-algebra-linear-functions",
+      "stem": "The height h, in centimeters, of a seedling t weeks after it was first measured is modeled by h = 2.5t + 6. According to the model, how many weeks after the first measurement will the seedling's height be double its height at the first measurement?"
+    },
+    {
+      "calculation": "1 3 4 / -4 8 - * +",
+      "difficulty": "intermediate",
+      "explanation": "Going from x = 8 to x = −4 changes x by −12, so f changes by (3/4)(−12) = −9 and f(−4) = 1 − 9 = −8. The value −5 is the constant b, not f(−4).",
+      "id": "psat-alg-known-slope-new-input",
+      "key": 0,
+      "options": [
+        "−8",
+        "−5",
+        "−2",
+        "10"
+      ],
+      "skill": "math-algebra-linear-functions",
+      "stem": "The function f is defined by f(x) = (3/4)x + b, where b is a constant. If f(8) = 1, what is the value of f(−4)?"
+    },
+    {
+      "calculation": "83 47 - 7 3 - / 5 * 47 83 47 - 7 3 - / 3 * - 2 / +",
+      "difficulty": "advanced",
+      "explanation": "The hourly charge is (83 − 47)/4 = 9 and the fixed fee is 47 − 27 = 20, so with the coupon a 5-hour rental costs 10 + 45 = 55. The value 65 is the price without the coupon, and 32.5 halves the whole price.",
+      "id": "psat-alg-kayak-coupon",
+      "key": 2,
+      "options": [
+        "32.5",
+        "42.5",
+        "55",
+        "65"
+      ],
+      "skill": "math-algebra-linear-functions",
+      "stem": "The cost of renting a kayak is a fixed fee plus a constant charge per hour. A 3-hour rental costs $47 and a 7-hour rental costs $83. A coupon cuts the fixed fee in half but does not change the hourly charge. What is the cost, in dollars, of a 5-hour rental with the coupon?"
+    },
+    {
+      "calculation": "4 -4 4 - 3 -1 - / -1 * - -4 4 - 3 -1 - / *",
+      "difficulty": "advanced",
+      "explanation": "Line p has slope −8/4 = −2 and y-intercept 2, so line q is y = (1/2)x + 2, which crosses the x-axis at x = −4. The value 1 is the x-intercept of line p, not line q.",
+      "id": "psat-alg-perpendicular-shared-intercept",
+      "key": 0,
+      "options": [
+        "−4",
+        "−1",
+        "1",
+        "4"
+      ],
+      "skill": "math-algebra-linear-functions",
+      "stem": "Line p passes through the points (−1, 4) and (3, −4). Line q is perpendicular to line p and has the same y-intercept as line p. What is the x-intercept of line q?"
+    },
+    {
+      "calculation": "26 5 - 3 / 1 -",
+      "difficulty": "introductory",
+      "explanation": "Subtracting 5 and dividing by 3 gives x < 7, so the greatest integer solution is 6. The value 7 fails because the inequality is strict and 3(7) + 5 = 26 is not less than 26.",
+      "id": "psat-alg-greatest-integer-strict",
+      "key": 0,
+      "options": [
+        "6",
+        "7",
+        "8",
+        "10"
+      ],
+      "skill": "math-algebra-linear-inequalities",
+      "stem": "What is the greatest integer x that satisfies the inequality 3x + 5 < 26?"
+    },
+    {
+      "calculation": "360 210 - 25 /",
+      "difficulty": "introductory",
+      "explanation": "The club needs 210 + 25m ≥ 360, so 25m ≥ 150 and m ≥ 6. Dividing the full $360 by 25 and rounding up gives 15, which ignores the money already raised.",
+      "id": "psat-alg-robotics-mug-sale",
+      "key": 1,
+      "options": [
+        "5",
+        "6",
+        "15",
+        "23"
+      ],
+      "skill": "math-algebra-linear-inequalities",
+      "stem": "A robotics club needs to raise at least $360 for a competition fee. It has already raised $210 and will sell decorated mugs for $25 each. What is the least number of mugs the club must sell to reach its goal?"
+    },
+    {
+      "calculation": "4 3 * 13 + 2 3 + / 1 -",
+      "difficulty": "intermediate",
+      "explanation": "Distributing gives −3x + 12 > 2x − 13, so 25 > 5x and x < 5; the greatest integer is 4. Choosing 5 overlooks that the inequality is strict, and distributing −3 as −3x − 12 leads to 0.",
+      "id": "psat-alg-distribute-negative-inequality",
+      "key": 1,
+      "options": [
+        "0",
+        "4",
+        "5",
+        "6"
+      ],
+      "skill": "math-algebra-linear-inequalities",
+      "stem": "What is the greatest integer value of x for which −3(x − 4) > 2x − 13 is true?"
+    },
+    {
+      "calculation": "600 24 12 * - 8 /",
+      "difficulty": "intermediate",
+      "explanation": "Running burns 24 × 12 = 288 calories, so 288 + 8c ≥ 600 gives 8c ≥ 312 and c ≥ 39. Swapping the two rates gives 34, and dividing 600 by 8 gives 75, which ignores the running.",
+      "id": "psat-alg-calorie-cycling-minutes",
+      "key": 1,
+      "options": [
+        "34",
+        "39",
+        "40",
+        "75"
+      ],
+      "skill": "math-algebra-linear-inequalities",
+      "stem": "During a workout, Imani burns 12 calories per minute running and 8 calories per minute cycling. She runs for 24 minutes and then cycles. She wants to burn at least 600 calories in the workout. What is the least number of minutes she must cycle?"
+    },
+    {
+      "calculation": "10 2 + 2 1 + /",
+      "difficulty": "intermediate",
+      "explanation": "A value of y exists only when 2x − 2 ≤ −x + 10, which gives 3x ≤ 12 and x ≤ 4. The value 6 is the y-coordinate where the boundary lines meet, not the x-coordinate.",
+      "id": "psat-alg-inequality-region-max-x",
+      "key": 1,
+      "options": [
+        "8/3",
+        "4",
+        "6",
+        "12"
+      ],
+      "skill": "math-algebra-linear-inequalities",
+      "stem": "A point (x, y) satisfies both y ≤ −x + 10 and y ≥ 2x − 2. What is the greatest possible value of x?"
+    },
+    {
+      "calculation": "10 6 - 2 / -4 6 - 2 / - 1 +",
+      "difficulty": "intermediate",
+      "explanation": "Subtracting 6 and dividing by 2 gives −5 ≤ x ≤ 2, which contains the 8 integers from −5 through 2. Subtracting the endpoints, 2 − (−5) = 7, forgets to count both endpoints.",
+      "id": "psat-alg-compound-integer-count",
+      "key": 2,
+      "options": [
+        "6",
+        "7",
+        "8",
+        "15"
+      ],
+      "skill": "math-algebra-linear-inequalities",
+      "stem": "How many integers x satisfy the compound inequality −4 ≤ 2x + 6 ≤ 10?"
+    },
+    {
+      "calculation": "2 12 * 3 2 * - 4 3 - /",
+      "difficulty": "intermediate",
+      "explanation": "Multiplying by 12 gives 4x − 3(x − 2) ≥ 24, so x + 6 ≥ 24 and x ≥ 18. Writing −3(x − 2) as −3x − 6 gives x ≥ 30.",
+      "id": "psat-alg-fraction-inequality-least",
+      "key": 0,
+      "options": [
+        "18",
+        "22",
+        "24",
+        "30"
+      ],
+      "skill": "math-algebra-linear-inequalities",
+      "stem": "What is the least value of x that satisfies x/3 − (x − 2)/4 ≥ 2?"
+    },
+    {
+      "calculation": "350 200 + 18 11 - / floor 1 +",
+      "difficulty": "advanced",
+      "explanation": "Each guest adds 18 − 11 = 7 dollars of profit, so 7g − 350 ≥ 200 gives g ≥ 550/7, about 78.6, and the least whole number is 79. Rounding down to 78 leaves a profit of only $196.",
+      "id": "psat-alg-theater-profit-guests",
+      "key": 3,
+      "options": [
+        "31",
+        "50",
+        "78",
+        "79"
+      ],
+      "skill": "math-algebra-linear-inequalities",
+      "stem": "A community theater pays $350 to rent a hall for one night. It charges each guest $18 for admission, and refreshments cost the theater $11 per guest. What is the least number of guests needed for the theater's profit for the night to be at least $200?"
+    },
+    {
+      "calculation": "8 -4 / 2 +",
+      "difficulty": "advanced",
+      "explanation": "The inequality becomes (k − 2)x ≤ 8, and for the solutions to be x ≥ −4 the coefficient must be negative with 8/(k − 2) = −4, so k − 2 = −2 and k = 0. Choosing 4 makes the coefficient 2, which gives x ≤ 4 instead.",
+      "id": "psat-alg-coefficient-from-solution-set",
+      "key": 1,
+      "options": [
+        "−2",
+        "0",
+        "2",
+        "4"
+      ],
+      "skill": "math-algebra-linear-inequalities",
+      "stem": "In the inequality kx + 3 ≤ 2x + 11, k is a constant. The solution set of the inequality is all values of x with x ≥ −4. What is the value of k?"
+    },
+    {
+      "calculation": "7 1 + 3 1 - /",
+      "difficulty": "introductory",
+      "explanation": "Setting 3x − 1 = x + 7 gives 2x = 8, so x = 4. The value 11 is y, not x.",
+      "id": "psat-alg-two-lines-x-coordinate",
+      "key": 2,
+      "options": [
+        "2",
+        "3",
+        "4",
+        "11"
+      ],
+      "skill": "math-algebra-systems-of-equations",
+      "stem": "The solution to the system y = 3x − 1 and y = x + 7 is (x, y). What is the value of x?"
+    },
+    {
+      "calculation": "15 3 - 2 /",
+      "difficulty": "introductory",
+      "explanation": "If the pieces are s and s + 3, then 2s + 3 = 15 and s = 6. The value 9 is the longer piece.",
+      "id": "psat-alg-rope-two-pieces",
+      "key": 1,
+      "options": [
+        "3",
+        "6",
+        "9",
+        "12"
+      ],
+      "skill": "math-algebra-systems-of-equations",
+      "stem": "A 15-meter rope is cut into two pieces. One piece is 3 meters longer than the other. How long, in meters, is the shorter piece?"
+    },
+    {
+      "calculation": "-3 5 - 2 /",
+      "difficulty": "introductory",
+      "explanation": "Substituting y = −3 gives 2a + 5 = −3, so 2a = −8 and a = −4. Stopping at −8 skips dividing by 2.",
+      "id": "psat-alg-horizontal-line-meets",
+      "key": 1,
+      "options": [
+        "−8",
+        "−4",
+        "1",
+        "4"
+      ],
+      "skill": "math-algebra-systems-of-equations",
+      "stem": "In the xy-plane, the graphs of y = 2x + 5 and the horizontal line y = −3 intersect at the point (a, b). What is the value of a?"
+    },
+    {
+      "calculation": "24 18 + 6 /",
+      "difficulty": "intermediate",
+      "explanation": "Adding the equations gives 6x + 6y = 42, so x + y = 7. The value 42 is 6(x + y), and 17/4 is x alone.",
+      "id": "psat-alg-sum-by-adding-equations",
+      "key": 2,
+      "options": [
+        "17/4",
+        "6",
+        "7",
+        "42"
+      ],
+      "skill": "math-algebra-systems-of-equations",
+      "stem": "If 5x + y = 24 and x + 5y = 18, what is the value of x + y?"
+    },
+    {
+      "calculation": "30 10 * 30 8 * - 14 8 - /",
+      "difficulty": "intermediate",
+      "explanation": "With a pounds of $14 beans, 14a + 8(30 − a) = 300, so 6a = 60 and a = 10. The value 20 is the weight of the $8 beans, and 60 is 6a before dividing.",
+      "id": "psat-alg-coffee-blend-pounds",
+      "key": 0,
+      "options": [
+        "10",
+        "15",
+        "20",
+        "60"
+      ],
+      "skill": "math-algebra-systems-of-equations",
+      "stem": "A coffee roaster mixes beans that cost $14 per pound with beans that cost $8 per pound to make 30 pounds of a blend worth $10 per pound. How many pounds of the $14 beans are in the blend?"
+    },
+    {
+      "calculation": "3 8 -2 / *",
+      "difficulty": "intermediate",
+      "explanation": "Parallel lines need proportional x- and y-coefficients, and 8 = −4 × (−2), so a = −4 × 3 = −12; since −4 × 7 = −28 ≠ 12, the lines are distinct. Choosing 12 ignores the negative sign in −2y.",
+      "id": "psat-alg-no-solution-coefficient",
+      "key": 0,
+      "options": [
+        "−12",
+        "−4",
+        "4",
+        "12"
+      ],
+      "skill": "math-algebra-systems-of-equations",
+      "stem": "In the system 3x − 2y = 7 and ax + 8y = 12, a is a constant. If the system has no solution, what is the value of a?"
+    },
+    {
+      "calculation": "36 2 / 36 3 / - 2 /",
+      "difficulty": "intermediate",
+      "explanation": "The boat speed b and current c satisfy b + c = 18 and b − c = 12, so 2c = 6 and c = 3. The value 15 is the boat's speed in still water, and 6 forgets to divide the difference by 2.",
+      "id": "psat-alg-boat-current-speed",
+      "key": 0,
+      "options": [
+        "3",
+        "6",
+        "15",
+        "30"
+      ],
+      "skill": "math-algebra-systems-of-equations",
+      "stem": "A boat travels 36 kilometers downstream in 2 hours and returns the same 36 kilometers upstream in 3 hours. The boat's speed in still water and the speed of the current are constant. What is the speed of the current, in kilometers per hour?"
+    },
+    {
+      "calculation": "70 1 * 70 50 - / 50 *",
+      "difficulty": "advanced",
+      "explanation": "With t hours after 8:00 a.m., the distances are d = 50t and d = 70(t − 1), so 20t = 70, t = 3.5, and d = 175. Using 70 × 3.5 gives 245, which forgets that the second van started an hour late.",
+      "id": "psat-alg-vans-catch-up",
+      "key": 2,
+      "options": [
+        "3.5",
+        "125",
+        "175",
+        "245"
+      ],
+      "skill": "math-algebra-systems-of-equations",
+      "stem": "A delivery van leaves a warehouse at 8:00 a.m. and drives at a constant 50 kilometers per hour. A second van leaves the same warehouse 1 hour later on the same road in the same direction and drives at a constant 70 kilometers per hour. How far from the warehouse, in kilometers, does the second van catch up with the first?"
+    },
+    {
+      "calculation": "7 6 * 1.5 12 * - 4 /",
+      "difficulty": "advanced",
+      "explanation": "Multiplying the equations by 6 and 12 gives 3x + 2y = 42 and 3x − 2y = 18; subtracting gives 4y = 24, so y = 6. Dividing 24 by 2 instead of 4 gives 12, and 10 is the value of x.",
+      "id": "psat-alg-fractional-coefficients",
+      "key": 0,
+      "options": [
+        "6",
+        "10",
+        "12",
+        "16"
+      ],
+      "skill": "math-algebra-systems-of-equations",
+      "stem": "The solution to the system x/2 + y/3 = 7 and x/4 − y/6 = 1.5 is (x, y). What is the value of y?"
+    },
+    {
+      "calculation": "0 1 - 12 2 / /",
+      "difficulty": "advanced",
+      "explanation": "On the x-axis y = 0, so 2x = 12 gives x = 6, and 0 = 6k + 1 gives k = −1/6. Dividing 12 by 3 instead of 2 uses x = 4 and leads to −1/4.",
+      "id": "psat-alg-meet-on-x-axis",
+      "key": 2,
+      "options": [
+        "−6",
+        "−1/4",
+        "−1/6",
+        "1/6"
+      ],
+      "skill": "math-algebra-systems-of-equations",
+      "stem": "In the xy-plane, the graphs of 2x − 3y = 12 and y = kx + 1, where k is a constant, intersect at a point on the x-axis. What is the value of k?"
     }
   ],
   "version": 1

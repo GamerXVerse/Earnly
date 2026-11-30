@@ -1,5 +1,338 @@
 {
   "exhibits": {
+    "act-s2-algae-chart": {
+      "columns": [
+        "Nitrate added (mg/L)",
+        "Chlorophyll a (µg/L)"
+      ],
+      "format": "barChart",
+      "rows": [
+        [
+          "0",
+          "6"
+        ],
+        [
+          "2",
+          "14"
+        ],
+        [
+          "4",
+          "25"
+        ],
+        [
+          "8",
+          "41"
+        ],
+        [
+          "16",
+          "47"
+        ],
+        [
+          "32",
+          "48"
+        ]
+      ],
+      "title": "Chlorophyll a after 21 days by nitrate added"
+    },
+    "act-s2-catalase-table": {
+      "columns": [
+        "Study",
+        "Trial",
+        "Temperature (°C)",
+        "pH",
+        "O2 collected (mL)"
+      ],
+      "format": "table",
+      "rows": [
+        [
+          "1",
+          "1",
+          "10",
+          "7",
+          "9.0"
+        ],
+        [
+          "1",
+          "2",
+          "20",
+          "7",
+          "15.5"
+        ],
+        [
+          "1",
+          "3",
+          "30",
+          "7",
+          "22.0"
+        ],
+        [
+          "1",
+          "4",
+          "40",
+          "7",
+          "18.5"
+        ],
+        [
+          "1",
+          "5",
+          "50",
+          "7",
+          "6.0"
+        ],
+        [
+          "2",
+          "6",
+          "30",
+          "5",
+          "11.0"
+        ],
+        [
+          "2",
+          "7",
+          "30",
+          "6",
+          "19.0"
+        ],
+        [
+          "2",
+          "8",
+          "30",
+          "7",
+          "22.0"
+        ],
+        [
+          "2",
+          "9",
+          "30",
+          "8",
+          "20.5"
+        ],
+        [
+          "2",
+          "10",
+          "30",
+          "9",
+          "12.5"
+        ]
+      ],
+      "title": "O2 collected in 2 minutes"
+    },
+    "act-s2-cave-table": {
+      "columns": [
+        "Chamber",
+        "Drip rate (drops/min)",
+        "Cave-air CO2 (ppm)",
+        "Growth rate (mm/yr)"
+      ],
+      "format": "table",
+      "rows": [
+        [
+          "A",
+          "2",
+          "600",
+          "0.42"
+        ],
+        [
+          "B",
+          "8",
+          "600",
+          "0.81"
+        ],
+        [
+          "C",
+          "8",
+          "2,400",
+          "0.18"
+        ],
+        [
+          "D",
+          "20",
+          "600",
+          "0.95"
+        ],
+        [
+          "E",
+          "20",
+          "2,400",
+          "0.21"
+        ],
+        [
+          "F",
+          "2",
+          "2,400",
+          "0.09"
+        ]
+      ],
+      "title": "Drip rate, cave-air CO2, and stalactite growth by chamber"
+    },
+    "act-s2-daphnia-table": {
+      "columns": [
+        "Study",
+        "Caffeine (mg/L)",
+        "Water temperature (°C)",
+        "Mean heart rate (beats/min)"
+      ],
+      "format": "table",
+      "rows": [
+        [
+          "1",
+          "0",
+          "20",
+          "212"
+        ],
+        [
+          "1",
+          "50",
+          "21",
+          "231"
+        ],
+        [
+          "1",
+          "100",
+          "23",
+          "254"
+        ],
+        [
+          "1",
+          "200",
+          "24",
+          "279"
+        ],
+        [
+          "2",
+          "0",
+          "15",
+          "168"
+        ],
+        [
+          "2",
+          "0",
+          "20",
+          "214"
+        ],
+        [
+          "2",
+          "0",
+          "25",
+          "262"
+        ]
+      ],
+      "title": "Mean Daphnia heart rate by condition"
+    },
+    "act-s2-ice-table": {
+      "columns": [
+        "Trial",
+        "Water",
+        "Stirred?",
+        "Melting time (min)"
+      ],
+      "format": "table",
+      "rows": [
+        [
+          "1",
+          "Fresh",
+          "No",
+          "6.2"
+        ],
+        [
+          "2",
+          "Salt",
+          "No",
+          "12.8"
+        ],
+        [
+          "3",
+          "Fresh",
+          "Yes",
+          "3.9"
+        ],
+        [
+          "4",
+          "Salt",
+          "Yes",
+          "4.1"
+        ]
+      ],
+      "title": "Time for a 15 g ice cube to melt in 22°C water"
+    },
+    "act-s2-mulch-chart": {
+      "columns": [
+        "Covering",
+        "Soil moisture (%)"
+      ],
+      "format": "barChart",
+      "rows": [
+        [
+          "Bare soil",
+          "11"
+        ],
+        [
+          "Gravel",
+          "15"
+        ],
+        [
+          "Wood chips",
+          "22"
+        ],
+        [
+          "Straw",
+          "24"
+        ],
+        [
+          "Black plastic",
+          "27"
+        ]
+      ],
+      "title": "Average soil moisture at 10 cm after 4 weeks"
+    },
+    "act-s2-nail-table": {
+      "columns": [
+        "Jar",
+        "Liquid",
+        "Metal wrapped on nail",
+        "Mass loss (mg)"
+      ],
+      "format": "table",
+      "rows": [
+        [
+          "1",
+          "Distilled water",
+          "None",
+          "18"
+        ],
+        [
+          "2",
+          "Boiled distilled water under oil",
+          "None",
+          "3"
+        ],
+        [
+          "3",
+          "1% salt water",
+          "None",
+          "41"
+        ],
+        [
+          "4",
+          "3.5% salt water",
+          "None",
+          "63"
+        ],
+        [
+          "5",
+          "3.5% salt water",
+          "Zinc",
+          "5"
+        ],
+        [
+          "6",
+          "3.5% salt water",
+          "Copper",
+          "96"
+        ]
+      ],
+      "title": "Mass loss of steel nails after 14 days"
+    },
     "insulation-readings": {
       "columns": [
         "Wrapping",
@@ -81,6 +414,13 @@
     }
   },
   "passages": {
+    "act-s2-algae-nitrate": "Limnologist Ines Valdivia (a fictional researcher) filled six outdoor tanks with 400 L of filtered pond water and the same starting mix of algae. Each tank received a different amount of nitrate, a nutrient algae need to grow, and every tank received phosphate, another nutrient, to a concentration of 0.05 mg/L. Light, temperature, and mixing were the same for all tanks. After 21 days, Valdivia measured the concentration of chlorophyll a, a pigment used to estimate the amount of algae in water. The chart shows her results.\nIn a seventh tank, she added 16 mg/L of nitrate but doubled the phosphate to 0.10 mg/L. After 21 days, the chlorophyll a concentration in that tank was 79 µg/L.",
+    "act-s2-catalase-trials": "Catalase is an enzyme that speeds up the breakdown of hydrogen peroxide (H2O2) into water and oxygen gas (O2). Students prepared catalase extract from blended potato. In each trial, they mixed 5 mL of extract with 10 mL of 3% H2O2 solution that had been adjusted to a set pH and brought to a set temperature. They collected the O2 released during the first 2 minutes in an inverted, water-filled graduated cylinder.\nStudy 1: The pH was 7 in every trial, and the temperature was varied (Trials 1-5).\nStudy 2: The temperature was 30°C in every trial, and the pH was varied (Trials 6-10).\nIn a separate control trial at 30°C and pH 7, the students used extract that had been boiled for 10 minutes and then cooled to 30°C. Only 0.5 mL of O2 was collected in that trial.",
+    "act-s2-cave-stalactites": "Tarrow Cave (a fictional cave) contains six chambers, A-F, with stalactites hanging from their ceilings. A stalactite lengthens when water dripping from its tip releases carbon dioxide (CO2) into the cave air, which causes dissolved calcium carbonate to deposit as the mineral calcite. Researchers measured the drip rate, the CO2 concentration of the cave air, and the yearly growth in length of one stalactite in each chamber. The table shows their data. Two scientists then proposed explanations for the differences in growth rate.\nScientist 1: Growth rate depends mainly on drip rate. Each drop carries dissolved calcium carbonate, so a stalactite that receives more drops per minute receives more material and grows faster. The CO2 concentration of the cave air has only a minor effect.\nScientist 2: Growth rate depends mainly on the CO2 concentration of the cave air. Calcite deposits only when CO2 escapes from the drip water, and CO2 escapes slowly when the surrounding air already contains a lot of CO2. Drip rate has little effect, so stalactites in chambers with similar CO2 levels should grow at similar rates, and stalactites in CO2-rich air should grow slowly no matter how fast the water drips.",
+    "act-s2-daphnia-heart-rate": "Water fleas (Daphnia) are tiny, transparent crustaceans whose beating hearts can be seen under a microscope. Biology students Priya Raman and Tomás Ferreira (fictional researchers) studied factors that affect Daphnia heart rate. For each condition, they placed 5 Daphnia, one at a time, on a slide in a drop of test solution, waited 5 minutes, counted heartbeats for 15 seconds, and multiplied the count by 4 to get beats per minute. No individual was used more than once. The table gives the mean of the 5 heart rates for each condition.\nStudy 1: Daphnia were tested in solutions containing 0, 50, 100, or 200 mg/L of caffeine. The solutions were tested in that order over one afternoon. The students later realized that their microscope lamp had gradually warmed the slides, and they recorded the water temperatures shown.\nStudy 2: Daphnia were tested in water with no caffeine at three carefully controlled temperatures.",
+    "act-s2-ice-melt-layers": "A teacher placed a 15 g ice cube dyed with blue food coloring into each of two clear cups. Each cup held 200 mL of water at 22°C. One cup contained fresh water, and the other contained salt water (35 g of salt per liter). Each cube floated, and the time for it to melt completely was recorded (Trials 1 and 2). The teacher then repeated the test while a magnetic stirrer gently mixed the water in each cup (Trials 3 and 4). The table shows the results. During Trial 1, streams of blue meltwater sank to the bottom of the cup. During Trial 2, the blue meltwater spread out in a thin layer at the top of the cup.\nTwo students explained why the cube melted more slowly in unstirred salt water.\nStudent 1: Dissolved salt makes water a poorer conductor of heat. Because salt water passes heat to the ice more slowly than fresh water does, the cube in salt water receives less heat each minute and takes longer to melt.\nStudent 2: Meltwater from the cube is cold, fresh water. In fresh water, this cold meltwater is denser than the 22°C water around it, so it sinks, and warmer water moves in next to the cube. In salt water, the fresh meltwater is less dense than the salt water, so it stays near the surface as a cold layer around the cube. Surrounded by cold water, the cube receives less heat each minute.",
+    "act-s2-mulch-moisture": "Agronomy student Kwame Mensah (a fictional researcher) tested how ground coverings affect soil moisture during dry weather. He prepared five 2 m × 2 m garden plots with the same soil. He left one plot bare and covered each of the other four with a different mulch: gravel, wood chips, straw, or a sheet of black plastic. Every plot received 10 L of water every 3 days through a drip line laid on the soil beneath the covering, and no rain fell during the 4-week test. At the end, Mensah measured soil moisture (the percent of soil volume occupied by water) at a depth of 10 cm in three spots per plot and averaged the readings. The chart shows the averages.\nMensah also estimated the percent of sunlight each mulch blocked from reaching the soil: gravel 40%, wood chips 85%, straw 90%, and black plastic 100%.",
+    "act-s2-nail-corrosion": "Students in a materials science class studied the corrosion of steel. They cleaned and weighed 6 identical steel nails and placed each in a sealed jar containing 50 mL of a liquid. In Jars 5 and 6, a strip of another metal was wrapped tightly around the nail. Jars 1-4 were kept for 14 days in a lab at 22°C. Because of a scheduling conflict, Jars 5 and 6 were set up one week later and kept for 14 days in a different room at 27°C. At the end of each test, the students scrubbed off all rust and reweighed each nail. The table shows each nail's mass loss.\nThe water in Jar 2 had been boiled to remove dissolved oxygen and was then covered with a layer of oil to keep air from dissolving back into it.",
     "cart-predictions": "Two models predict the travel distance of a spring cart for 1, 2, and 3 equal turns of its winding knob. Model C predicts distances of 10, 20, and 30 cm. Model D predicts 10, 30, and 60 cm. Three trials at two turns gave 19, 20, and 21 cm. No tests were run at one or three turns.",
     "clock-tower": "A local historian argues that the town bell was intended primarily as a fire signal. She points to instructions on how to ring it during emergencies. An archivist replies with a record of a paid employee winding the tower clock and ringing the same bell at noon every day for several decades.",
     "coal-tram": "A museum sign describes an old coal tram for first-time visitors. [1] The tram transported a load of coal that weighed two tons in weight. [2] It moved slowly along a steep hillside. [3] A cable lowered the tram while a brake kept its speed steady.",
@@ -1142,6 +1482,694 @@
       "provenance": "deterministicTemplate",
       "skill": "mathematics-integrating-essential-skills-rates-and-quantities",
       "stem": "A scanner processes 87 pages. It files each page in a full set of 20 and stores the remaining pages separately. If each full set needs two labels and the remaining pages need one label in total, how many labels are used?"
+    },
+    {
+      "difficulty": "introductory",
+      "exhibit": "act-s2-algae-chart",
+      "explanation": "The bar for 8 mg/L of nitrate reaches 41 µg/L. The value 47 µg/L belongs to the next bar, the 16 mg/L tank, and 79 µg/L is the seventh tank described only in the passage.",
+      "id": "act-s2-algae-eight-milligram-bar",
+      "key": 0,
+      "options": [
+        "41 µg/L",
+        "25 µg/L",
+        "47 µg/L",
+        "79 µg/L"
+      ],
+      "passage": "act-s2-algae-nitrate",
+      "skill": "science-interpretation-of-data-reading-graphs",
+      "stem": "According to the chart, what was the chlorophyll a concentration in the tank that received 8 mg/L of nitrate?"
+    },
+    {
+      "difficulty": "intermediate",
+      "exhibit": "act-s2-algae-chart",
+      "explanation": "Chlorophyll a rose from 25 to 41 µg/L between 4 and 8 mg/L, an increase of 16 µg/L. The largest nitrate step, 16 to 32 mg/L, raised chlorophyll a by only 1 µg/L (47 to 48 µg/L).",
+      "id": "act-s2-algae-largest-step",
+      "key": 2,
+      "options": [
+        "0 mg/L and 2 mg/L",
+        "8 mg/L and 16 mg/L",
+        "4 mg/L and 8 mg/L",
+        "16 mg/L and 32 mg/L"
+      ],
+      "passage": "act-s2-algae-nitrate",
+      "skill": "science-interpretation-of-data-reading-graphs",
+      "stem": "Between which two consecutive nitrate amounts shown in the chart did chlorophyll a increase by the greatest amount?"
+    },
+    {
+      "difficulty": "intermediate",
+      "exhibit": "act-s2-algae-chart",
+      "explanation": "Four times 6 µg/L is 24 µg/L. The 4, 8, 16, and 32 mg/L tanks (25, 41, 47, and 48 µg/L) meet this, but the 2 mg/L tank at 14 µg/L does not, giving 4 tanks.",
+      "id": "act-s2-algae-fourfold-count",
+      "key": 2,
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "passage": "act-s2-algae-nitrate",
+      "skill": "science-interpretation-of-data-reading-graphs",
+      "stem": "In how many of the six charted tanks was the chlorophyll a concentration at least 4 times that of the tank with no added nitrate?"
+    },
+    {
+      "difficulty": "intermediate",
+      "exhibit": "act-s2-algae-chart",
+      "explanation": "Chlorophyll a rose at every step (6, 14, 25, 41, 47, 48 µg/L), but above 8 mg/L it gained only 6 and then 1 µg/L, compared with 16 µg/L from 4 to 8 mg/L. It never decreased, since 48 µg/L at 32 mg/L is still above 47 µg/L at 16 mg/L.",
+      "id": "act-s2-algae-leveling-trend",
+      "key": 3,
+      "options": [
+        "It increased by about the same amount at every step.",
+        "It increased up to 16 mg/L and then decreased.",
+        "It increased slowly at first and then more rapidly above 8 mg/L.",
+        "It increased at every step, but the increases became much smaller above 8 mg/L."
+      ],
+      "passage": "act-s2-algae-nitrate",
+      "skill": "science-interpretation-of-data-interpreting-relationships",
+      "stem": "Which statement best describes how chlorophyll a changed as the nitrate added increased from 0 mg/L to 32 mg/L?"
+    },
+    {
+      "difficulty": "intermediate",
+      "exhibit": "act-s2-algae-chart",
+      "explanation": "48 ÷ 14 ≈ 3.4. The nitrate added was 16 times as great (32 ÷ 2), but chlorophyll a did not rise in proportion because growth leveled off at high nitrate.",
+      "id": "act-s2-algae-ratio-thirty-two-to-two",
+      "key": 0,
+      "options": [
+        "3.4 times",
+        "1.5 times",
+        "8 times",
+        "16 times"
+      ],
+      "passage": "act-s2-algae-nitrate",
+      "skill": "science-interpretation-of-data-comparing-data",
+      "stem": "The chlorophyll a concentration in the 32 mg/L tank was approximately how many times as great as that in the 2 mg/L tank?"
+    },
+    {
+      "difficulty": "advanced",
+      "exhibit": "act-s2-algae-chart",
+      "explanation": "At 0.05 mg/L phosphate, chlorophyll a leveled off near 48 µg/L, but doubling phosphate at 16 mg/L of nitrate raised it to 79 µg/L, so phosphate was the limiting nutrient. With that doubled phosphate, adding more nitrate (32 instead of 16 mg/L) has never lowered chlorophyll a in the data, so it should reach about 79 µg/L or more rather than staying near 48 µg/L.",
+      "id": "act-s2-algae-double-phosphate-forecast",
+      "key": 1,
+      "options": [
+        "less than 48 µg/L.",
+        "about 79 µg/L or greater.",
+        "about 48 µg/L.",
+        "greater than 48 µg/L but well below 79 µg/L."
+      ],
+      "passage": "act-s2-algae-nitrate",
+      "skill": "science-evaluating-scientific-arguments-and-models-with-evidence-testing-predictions",
+      "stem": "Suppose an eighth tank received 32 mg/L of nitrate and 0.10 mg/L of phosphate, with all other conditions unchanged. Based on the chart and the passage, its chlorophyll a concentration after 21 days would most likely be:"
+    },
+    {
+      "difficulty": "introductory",
+      "exhibit": "act-s2-mulch-chart",
+      "explanation": "Among the mulched plots, gravel had the shortest bar at 15%, below wood chips (22%), straw (24%), and black plastic (27%). The bare plot (11%) was lower but had no mulch.",
+      "id": "act-s2-mulch-lowest-covered-plot",
+      "key": 1,
+      "options": [
+        "Wood chips",
+        "Gravel",
+        "Straw",
+        "Black plastic"
+      ],
+      "passage": "act-s2-mulch-moisture",
+      "skill": "science-interpretation-of-data-reading-graphs",
+      "stem": "Of the four plots covered with mulch, which had the lowest soil moisture?"
+    },
+    {
+      "difficulty": "intermediate",
+      "exhibit": "act-s2-mulch-chart",
+      "explanation": "Straw gave 24% and bare soil gave 11%, so the difference is 24 − 11 = 13 percentage points. The value 16 compares black plastic (27%) with bare soil instead.",
+      "id": "act-s2-mulch-straw-minus-bare",
+      "key": 1,
+      "options": [
+        "2",
+        "13",
+        "9",
+        "16"
+      ],
+      "passage": "act-s2-mulch-moisture",
+      "skill": "science-interpretation-of-data-reading-graphs",
+      "stem": "According to the chart, soil moisture under straw was how many percentage points greater than soil moisture in the bare plot?"
+    },
+    {
+      "difficulty": "advanced",
+      "exhibit": "act-s2-mulch-chart",
+      "explanation": "The plant-based average is (24 + 22) ÷ 2 = 23%, and the non-plant average is (15 + 27) ÷ 2 = 21%, so the claim about averages holds. Black plastic's 27% is the single highest value, but the claim concerns averages, not individual mulches.",
+      "id": "act-s2-mulch-plant-based-claim",
+      "key": 3,
+      "options": [
+        "Yes; each plant-based mulch produced higher soil moisture than each non-plant mulch.",
+        "No; black plastic produced higher soil moisture than either plant-based mulch.",
+        "No; the non-plant mulches averaged 27% soil moisture, and the plant-based mulches averaged 23%.",
+        "Yes; the plant-based mulches averaged 23% soil moisture, and the non-plant mulches averaged 21%."
+      ],
+      "passage": "act-s2-mulch-moisture",
+      "skill": "science-interpretation-of-data-comparing-data",
+      "stem": "Mensah claimed that, on average, the two plant-based mulches (straw and wood chips) kept the soil moister than the two non-plant mulches (gravel and black plastic). Do the results support his claim?"
+    },
+    {
+      "difficulty": "intermediate",
+      "exhibit": "act-s2-mulch-chart",
+      "explanation": "Ordered by sunlight blocked, the mulches are gravel (40%, 15%), wood chips (85%, 22%), straw (90%, 24%), and black plastic (100%, 27%). Soil moisture rose at every step, so it increased only.",
+      "id": "act-s2-mulch-sunlight-blocking-trend",
+      "key": 2,
+      "options": [
+        "decreased only.",
+        "increased and then decreased.",
+        "increased only.",
+        "stayed about the same."
+      ],
+      "passage": "act-s2-mulch-moisture",
+      "skill": "science-interpretation-of-data-interpreting-relationships",
+      "stem": "Based on the chart and the sunlight estimates in the passage, as the percent of sunlight blocked by a mulch increased, soil moisture:"
+    },
+    {
+      "difficulty": "introductory",
+      "exhibit": "act-s2-mulch-chart",
+      "explanation": "Mensah deliberately changed the covering on each plot (bare, gravel, wood chips, straw, or black plastic). Soil moisture was the measured dependent variable, and the 10 L of water and 10 cm depth were held constant.",
+      "id": "act-s2-mulch-independent-variable",
+      "key": 1,
+      "options": [
+        "The soil moisture at 10 cm",
+        "The type of ground covering",
+        "The amount of water added",
+        "The depth at which moisture was measured"
+      ],
+      "passage": "act-s2-mulch-moisture",
+      "skill": "science-scientific-investigation-experimental-variables",
+      "stem": "What was the independent variable in Mensah's experiment?"
+    },
+    {
+      "difficulty": "intermediate",
+      "exhibit": "act-s2-mulch-chart",
+      "explanation": "The bare plot received the same soil and water but no covering, so its 11% shows what happens without mulch; each mulch's effect is judged against that baseline. Water amount and measuring depth were the same for every plot, so the bare plot could not test them.",
+      "id": "act-s2-mulch-bare-plot-purpose",
+      "key": 0,
+      "options": [
+        "To provide a baseline of soil moisture without any covering for comparison with the mulched plots",
+        "To test how the amount of water added each time affects soil moisture",
+        "To show which of the four mulches blocked the most sunlight from the soil",
+        "To check whether moisture readings at 10 cm match readings at other depths"
+      ],
+      "passage": "act-s2-mulch-moisture",
+      "skill": "science-scientific-investigation-reliability-and-controls",
+      "stem": "What was the main purpose of including the bare plot in the study?"
+    },
+    {
+      "difficulty": "introductory",
+      "exhibit": "act-s2-catalase-table",
+      "explanation": "In Study 2, pH 5 gave 11.0 mL, the smallest volume. The pH 9 trial was close but slightly higher at 12.5 mL.",
+      "id": "act-s2-catalase-lowest-ph",
+      "key": 3,
+      "options": [
+        "pH 6",
+        "pH 8",
+        "pH 9",
+        "pH 5"
+      ],
+      "passage": "act-s2-catalase-trials",
+      "skill": "science-interpretation-of-data-reading-tables",
+      "stem": "In Study 2, which pH resulted in the smallest volume of O2 collected?"
+    },
+    {
+      "difficulty": "intermediate",
+      "exhibit": "act-s2-catalase-table",
+      "explanation": "At pH 7, the table gives 9.0 mL at 10°C and 15.5 mL at 20°C, so 15°C should fall between them, near 12 mL. A value of 17 mL would exceed the 15.5 mL measured at the warmer 20°C.",
+      "id": "act-s2-catalase-fifteen-degrees",
+      "key": 3,
+      "options": [
+        "6 mL",
+        "17 mL",
+        "20 mL",
+        "12 mL"
+      ],
+      "passage": "act-s2-catalase-trials",
+      "skill": "science-interpretation-of-data-interpreting-relationships",
+      "stem": "If an additional trial had been run at 15°C and pH 7, the volume of O2 collected would most likely have been closest to:"
+    },
+    {
+      "difficulty": "introductory",
+      "exhibit": "act-s2-catalase-table",
+      "explanation": "The volume rose from 9.0 mL at 10°C to 22.0 mL at 30°C, then fell to 18.5 mL at 40°C and 6.0 mL at 50°C. So it increased and then decreased.",
+      "id": "act-s2-catalase-temperature-trend",
+      "key": 1,
+      "options": [
+        "increased only.",
+        "increased and then decreased.",
+        "decreased only.",
+        "decreased and then increased."
+      ],
+      "passage": "act-s2-catalase-trials",
+      "skill": "science-interpretation-of-data-interpreting-relationships",
+      "stem": "According to the results of Study 1, as temperature increased from 10°C to 50°C, the volume of O2 collected:"
+    },
+    {
+      "difficulty": "advanced",
+      "exhibit": "act-s2-catalase-table",
+      "explanation": "From 22.0 mL, moving to 20°C or 40°C lowered O2 by 6.5 and 3.5 mL, while moving to pH 6 or pH 8 lowered it by only 3.0 and 1.5 mL. The pH 5 trial is 2 pH units from 7, so comparing it with 40°C does not test the claim.",
+      "id": "act-s2-catalase-ph-versus-temperature-claim",
+      "key": 0,
+      "options": [
+        "No; each 10°C change from 30°C reduced the O2 volume by at least 3.5 mL, but each 1-unit pH change reduced it by at most 3.0 mL.",
+        "Yes; the 1-unit pH changes produced 19.0 mL and 20.5 mL of O2, both less than the 22.0 mL produced at pH 7.",
+        "Yes; the pH 5 trial produced less O2 than the 40°C trial did.",
+        "No; changing the pH had no effect on the volume of O2 collected."
+      ],
+      "passage": "act-s2-catalase-trials",
+      "skill": "science-interpretation-of-data-interpreting-relationships",
+      "stem": "A student claims that moving 1 pH unit away from pH 7 reduced catalase activity more than moving 10°C away from 30°C did. Do the results support this claim?"
+    },
+    {
+      "difficulty": "intermediate",
+      "exhibit": "act-s2-catalase-table",
+      "explanation": "Study 1 kept the pH at 7, while Study 2 used pH 5 through 9. Temperature is the reverse case (varied in Study 1, fixed at 30°C in Study 2), and the O2 volume was measured in both studies.",
+      "id": "act-s2-catalase-manipulated-in-study-two",
+      "key": 3,
+      "options": [
+        "Temperature",
+        "Volume of O2 collected",
+        "Volume of H2O2 solution used",
+        "pH"
+      ],
+      "passage": "act-s2-catalase-trials",
+      "skill": "science-scientific-investigation-experimental-variables",
+      "stem": "Which variable was intentionally varied in Study 2 but held constant in Study 1?"
+    },
+    {
+      "difficulty": "advanced",
+      "exhibit": "act-s2-catalase-table",
+      "explanation": "Under the same conditions as Trials 3 and 8 (30°C, pH 7), boiled extract released only 0.5 mL of O2 compared with 22.0 mL, so almost all the O2 in those trials depended on active enzyme. Because 0.5 mL was still collected, the claim that H2O2 does not break down at all goes too far.",
+      "id": "act-s2-catalase-boiled-control",
+      "key": 1,
+      "options": [
+        "H2O2 does not break down at all unless active catalase is present.",
+        "Nearly all the O2 collected in Trials 3 and 8 came from the action of active catalase rather than from H2O2 breaking down on its own.",
+        "Boiling the extract increases catalase activity once the extract has cooled.",
+        "Temperature has no effect on how quickly catalase breaks down H2O2."
+      ],
+      "passage": "act-s2-catalase-trials",
+      "skill": "science-scientific-investigation-reliability-and-controls",
+      "stem": "Which conclusion is best supported by the control trial that used boiled extract?"
+    },
+    {
+      "difficulty": "introductory",
+      "exhibit": "act-s2-nail-table",
+      "explanation": "The nail in boiled distilled water under oil (Jar 2) lost only 3 mg. The zinc-wrapped nail was close behind but lost 5 mg, and the distilled-water nail lost 18 mg.",
+      "id": "act-s2-nail-least-mass-lost",
+      "key": 2,
+      "options": [
+        "The nail wrapped with zinc in 3.5% salt water",
+        "The nail in distilled water",
+        "The nail in boiled distilled water under oil",
+        "The nail in 1% salt water"
+      ],
+      "passage": "act-s2-nail-corrosion",
+      "skill": "science-interpretation-of-data-reading-tables",
+      "stem": "According to the table, which nail lost the least mass?"
+    },
+    {
+      "difficulty": "intermediate",
+      "exhibit": "act-s2-nail-table",
+      "explanation": "Mass loss rose with salt concentration: 18 mg at 0%, 41 mg at 1%, and 63 mg at 3.5%. A 2% solution lies between 1% and 3.5%, so the loss should fall between 41 mg and 63 mg.",
+      "id": "act-s2-nail-two-percent-salt",
+      "key": 3,
+      "options": [
+        "less than 18 mg.",
+        "between 18 mg and 41 mg.",
+        "greater than 63 mg.",
+        "between 41 mg and 63 mg."
+      ],
+      "passage": "act-s2-nail-corrosion",
+      "skill": "science-interpretation-of-data-interpreting-relationships",
+      "stem": "Based on Jars 1, 3, and 4, if an unwrapped nail had been kept in 2% salt water for 14 days at 22°C, its mass loss would most likely have been:"
+    },
+    {
+      "difficulty": "intermediate",
+      "exhibit": "act-s2-nail-table",
+      "explanation": "Jar 4 lost 63 mg and Jar 1 lost 18 mg, and 63 ÷ 18 = 3.5. Dividing by Jar 2's 3 mg instead gives 21, but Jar 2 held boiled water under oil, not plain distilled water.",
+      "id": "act-s2-nail-saltwater-multiple",
+      "key": 2,
+      "options": [
+        "1.5 times",
+        "2.3 times",
+        "3.5 times",
+        "21 times"
+      ],
+      "passage": "act-s2-nail-corrosion",
+      "skill": "science-interpretation-of-data-comparing-data",
+      "stem": "The mass loss of the unwrapped nail in 3.5% salt water was about how many times the mass loss of the nail in distilled water?"
+    },
+    {
+      "difficulty": "advanced",
+      "exhibit": "act-s2-nail-table",
+      "explanation": "Jar 6 lost 96 mg versus 63 mg for Jar 4, but part of that increase could come from the 5°C warmer room, so the copper effect cannot be separated from temperature. The zinc-wrapped nail lost only 5 mg despite the warmer room, so the zinc conclusion still holds, and Jars 1-4 were all compared at 22°C.",
+      "id": "act-s2-nail-warm-room-confound",
+      "key": 1,
+      "options": [
+        "Wrapping zinc around a steel nail reduces the nail's corrosion in 3.5% salt water.",
+        "Wrapping copper around a steel nail increases the nail's corrosion in 3.5% salt water.",
+        "Steel corrodes more in 3.5% salt water than in distilled water.",
+        "Removing dissolved oxygen from water reduces the corrosion of steel."
+      ],
+      "passage": "act-s2-nail-corrosion",
+      "skill": "science-scientific-investigation-confounding-variables",
+      "stem": "Corrosion of steel generally speeds up at higher temperatures. Because Jars 5 and 6 were kept at 27°C instead of 22°C, which conclusion is most weakened?"
+    },
+    {
+      "difficulty": "intermediate",
+      "exhibit": "act-s2-nail-table",
+      "explanation": "Jars 1 and 2 both held distilled water with no wrapped metal at 22°C and differed only in dissolved oxygen, which was removed in Jar 2 (18 mg versus 3 mg). Jars 2 and 3 differ in both oxygen and salt, so neither factor could be isolated.",
+      "id": "act-s2-nail-oxygen-comparison",
+      "key": 2,
+      "options": [
+        "Jars 1 and 4",
+        "Jars 2 and 3",
+        "Jars 1 and 2",
+        "Jars 4 and 5"
+      ],
+      "passage": "act-s2-nail-corrosion",
+      "skill": "science-scientific-investigation-reliability-and-controls",
+      "stem": "Which two jars should be compared to determine whether dissolved oxygen affects the corrosion of steel?"
+    },
+    {
+      "difficulty": "advanced",
+      "exhibit": "act-s2-nail-table",
+      "explanation": "The hypothesis says the zinc corrodes instead of the steel, so a large zinc mass loss alongside the nail's 5 mg loss directly supports it. The nail comparison (5 mg versus 63 mg in Jar 4) shows that zinc protects the steel but not how, and an unchanged zinc mass would contradict the hypothesis.",
+      "id": "act-s2-nail-zinc-mechanism-evidence",
+      "key": 3,
+      "options": [
+        "The copper strip in Jar 6 lost almost no mass during the test.",
+        "The nail in Jar 5 lost less mass than the nail in Jar 4.",
+        "The zinc strip in Jar 5 had the same mass at the end of the test as at the start.",
+        "The zinc strip in Jar 5 lost far more mass during the test than the nail it was wrapped around."
+      ],
+      "passage": "act-s2-nail-corrosion",
+      "skill": "science-evaluating-scientific-arguments-and-models-with-evidence-evaluating-evidence",
+      "stem": "A student hypothesizes that zinc protects steel because the zinc itself corrodes in place of the steel. Which additional finding, if true, would most strongly support this hypothesis?"
+    },
+    {
+      "difficulty": "introductory",
+      "exhibit": "act-s2-cave-table",
+      "explanation": "Scientist 1 says drip rate mainly controls growth, and Scientist 2 says cave-air CO2 does. Neither disputes that stalactites are calcite or that the chambers' CO2 levels differ, since the table shows 600 and 2,400 ppm.",
+      "id": "act-s2-cave-point-of-disagreement",
+      "key": 0,
+      "options": [
+        "which factor mainly controls how fast a stalactite grows.",
+        "whether stalactites are made of the mineral calcite.",
+        "whether drip water carries dissolved calcium carbonate.",
+        "whether cave-air CO2 concentration differs among the chambers."
+      ],
+      "passage": "act-s2-cave-stalactites",
+      "skill": "science-evaluating-scientific-arguments-and-models-with-evidence-comparing-models",
+      "stem": "The two scientists disagree mainly about:"
+    },
+    {
+      "difficulty": "intermediate",
+      "exhibit": "act-s2-cave-table",
+      "explanation": "Scientist 1 says each drop delivers calcium carbonate, and Scientist 2 says calcite deposits from the drip water as CO2 escapes, so both trace the material to the water. Only Scientist 1 would favor raising the drip rate, and Scientist 1 calls the CO2 effect minor, not absent.",
+      "id": "act-s2-cave-shared-assumption",
+      "key": 1,
+      "options": [
+        "Increasing the drip rate is the most effective way to speed up stalactite growth.",
+        "The material that lengthens a stalactite comes from the dripping water.",
+        "Stalactites in CO2-rich air grow slowly no matter how fast the water drips.",
+        "The CO2 concentration of cave air has no effect at all on stalactite growth."
+      ],
+      "passage": "act-s2-cave-stalactites",
+      "skill": "science-evaluating-scientific-arguments-and-models-with-evidence-comparing-models",
+      "stem": "With which statement would both scientists most likely agree?"
+    },
+    {
+      "difficulty": "intermediate",
+      "exhibit": "act-s2-cave-table",
+      "explanation": "Chambers A, B, and D all had 600 ppm CO2, yet growth rose from 0.42 to 0.81 to 0.95 mm/yr as drips increased from 2 to 8 to 20 per minute. Scientist 2 predicted similar growth at similar CO2, so the more-than-doubling fits Scientist 1.",
+      "id": "act-s2-cave-low-co2-chambers",
+      "key": 3,
+      "options": [
+        "Scientist 1, because those three chambers had the fastest drip rates in the cave.",
+        "Scientist 2, because those three chambers had the same CO2 concentration and similar growth rates.",
+        "Scientist 2, because those three chambers had a lower CO2 concentration than Chambers C, E, and F.",
+        "Scientist 1, because growth rose from 0.42 to 0.95 mm/yr as drip rate increased while CO2 stayed at 600 ppm."
+      ],
+      "passage": "act-s2-cave-stalactites",
+      "skill": "science-evaluating-scientific-arguments-and-models-with-evidence-evaluating-models",
+      "stem": "Considering only Chambers A, B, and D, the differences in growth rate among those three chambers are more consistent with which scientist's viewpoint?"
+    },
+    {
+      "difficulty": "advanced",
+      "exhibit": "act-s2-cave-table",
+      "explanation": "At each drip rate, raising CO2 from 600 to 2,400 ppm cut growth sharply (0.42 to 0.09, 0.81 to 0.18, 0.95 to 0.21 mm/yr), contradicting Scientist 1's 'minor effect.' But at 600 ppm, growth more than doubled as drip rate rose, contradicting Scientist 2's claim that drip rate has little effect.",
+      "id": "act-s2-cave-overall-verdict",
+      "key": 1,
+      "options": [
+        "Scientist 1's viewpoint is fully supported, because the chamber with the fastest drip rate had the greatest growth rate.",
+        "Neither viewpoint is fully supported, because drip rate mattered greatly at 600 ppm and CO2 mattered greatly at every drip rate.",
+        "Scientist 2's viewpoint is fully supported, because every chamber at 2,400 ppm grew more slowly than every chamber at 600 ppm.",
+        "Neither viewpoint is supported at all, because growth rate did not depend on either drip rate or CO2."
+      ],
+      "passage": "act-s2-cave-stalactites",
+      "skill": "science-evaluating-scientific-arguments-and-models-with-evidence-evaluating-models",
+      "stem": "Considering all six chambers, which statement best evaluates the two viewpoints?"
+    },
+    {
+      "difficulty": "intermediate",
+      "exhibit": "act-s2-cave-table",
+      "explanation": "Chambers B and C share a drip rate of 8 drops/min but differ in CO2 (600 versus 2,400 ppm), and growth fell from 0.81 to 0.18 mm/yr. Chambers A and E differ in both drip rate and CO2, so their difference cannot be credited to CO2 alone.",
+      "id": "act-s2-cave-co2-pair",
+      "key": 0,
+      "options": [
+        "Chambers B and C",
+        "Chambers A and B",
+        "Chambers A and E",
+        "Chambers C and E"
+      ],
+      "passage": "act-s2-cave-stalactites",
+      "skill": "science-evaluating-scientific-arguments-and-models-with-evidence-evaluating-evidence",
+      "stem": "Which two chambers provide the best evidence that cave-air CO2 concentration affects stalactite growth rate?"
+    },
+    {
+      "difficulty": "advanced",
+      "exhibit": "act-s2-cave-table",
+      "explanation": "At 8 drops/min, growth was 0.81 mm/yr at 600 ppm (Chamber B) and 0.18 mm/yr at 2,400 ppm (Chamber C). Since 1,200 ppm lies between those CO2 levels, growth should fall between 0.18 and 0.81 mm/yr.",
+      "id": "act-s2-cave-intermediate-co2-forecast",
+      "key": 2,
+      "options": [
+        "less than 0.18 mm/yr.",
+        "between 0.81 and 0.95 mm/yr.",
+        "between 0.18 and 0.81 mm/yr.",
+        "greater than 0.95 mm/yr."
+      ],
+      "passage": "act-s2-cave-stalactites",
+      "skill": "science-evaluating-scientific-arguments-and-models-with-evidence-testing-predictions",
+      "stem": "A seventh chamber has a drip rate of 8 drops/min and a cave-air CO2 concentration of 1,200 ppm. Based on the data, the growth rate of a stalactite in that chamber would most likely be:"
+    },
+    {
+      "difficulty": "introductory",
+      "exhibit": "act-s2-ice-table",
+      "explanation": "Trial 4, stirred salt water, lists a melting time of 4.1 min. The 12.8 min value is for unstirred salt water in Trial 2.",
+      "id": "act-s2-ice-stirred-salt-time",
+      "key": 0,
+      "options": [
+        "4.1 min",
+        "3.9 min",
+        "6.2 min",
+        "12.8 min"
+      ],
+      "passage": "act-s2-ice-melt-layers",
+      "skill": "science-interpretation-of-data-reading-tables",
+      "stem": "According to the table, how long did the cube take to melt in stirred salt water?"
+    },
+    {
+      "difficulty": "intermediate",
+      "exhibit": "act-s2-ice-table",
+      "explanation": "Student 2 says cold meltwater sinks in fresh water but floats as a layer in denser salt water, which is a density-driven movement of water. Both students mention the heat received each minute, and only Student 1 relies on heat conduction.",
+      "id": "act-s2-ice-only-student-two",
+      "key": 0,
+      "options": [
+        "movement of meltwater caused by differences in density.",
+        "the amount of heat the cube receives each minute.",
+        "a difference in how well the two liquids conduct heat.",
+        "the effect of dissolved salt on the freezing point of ice."
+      ],
+      "passage": "act-s2-ice-melt-layers",
+      "skill": "science-evaluating-scientific-arguments-and-models-with-evidence-comparing-models",
+      "stem": "The students' explanations differ in that only Student 2 explains the slower melting in terms of:"
+    },
+    {
+      "difficulty": "advanced",
+      "exhibit": "act-s2-ice-table",
+      "explanation": "Unstirred, salt water took 12.8 min versus 6.2 min, but stirred, it took 4.1 min versus 3.9 min, so stirring erased nearly all the difference. A real conduction difference would not disappear with mixing, so the 0.2 min gap does not support Student 1.",
+      "id": "act-s2-ice-stirring-tests-conduction",
+      "key": 2,
+      "options": [
+        "They support it, because the cube in stirred salt water took longer to melt than the cube in stirred fresh water.",
+        "They support it, because stirring shortened the melting time in both fresh water and salt water.",
+        "They weaken it, because if salt water conducted heat much more poorly, the cube in stirred salt water should still have melted much more slowly than the cube in stirred fresh water.",
+        "They have no bearing on it, because Student 1's explanation applies only to water that is not being mixed."
+      ],
+      "passage": "act-s2-ice-melt-layers",
+      "skill": "science-evaluating-scientific-arguments-and-models-with-evidence-evaluating-models",
+      "stem": "How do the results of Trials 3 and 4 bear on Student 1's explanation?"
+    },
+    {
+      "difficulty": "intermediate",
+      "exhibit": "act-s2-ice-table",
+      "explanation": "Student 2 claims fresh meltwater floats as a cold layer on salt water, and the dye showing a thin top layer in Trial 2 is exactly that. The longer melting time in unstirred salt water (12.8 versus 6.2 min) is what both students try to explain, so it does not favor either one.",
+      "id": "act-s2-ice-dye-observation",
+      "key": 1,
+      "options": [
+        "In Trial 1, the cube took 6.2 minutes to melt completely.",
+        "In Trial 2, the blue meltwater spread out in a thin layer at the top of the cup.",
+        "Both ice cubes had a mass of 15 g and floated in their cups.",
+        "The cube in unstirred salt water took longer to melt than the cube in unstirred fresh water."
+      ],
+      "passage": "act-s2-ice-melt-layers",
+      "skill": "science-evaluating-scientific-arguments-and-models-with-evidence-evaluating-evidence",
+      "stem": "Which observation described in the passage most directly supports Student 2's explanation?"
+    },
+    {
+      "difficulty": "advanced",
+      "exhibit": "act-s2-ice-table",
+      "explanation": "Student 2's explanation depends only on fresh meltwater being less dense than the surrounding liquid, so a sugar solution as dense as the salt water should behave like Trial 2 (12.8 min). The 6.2 min choice treats salt itself as the cause, which matches Student 1's reasoning rather than Student 2's.",
+      "id": "act-s2-ice-sugar-solution-forecast",
+      "key": 0,
+      "options": [
+        "12.8 min, because the fresh meltwater would still float as a cold layer on the denser liquid.",
+        "6.2 min, because the liquid would contain no dissolved salt.",
+        "4.1 min, because the sugar solution would mix with the meltwater the way stirring does.",
+        "3.9 min, because the meltwater would sink faster through a denser liquid."
+      ],
+      "passage": "act-s2-ice-melt-layers",
+      "skill": "science-evaluating-scientific-arguments-and-models-with-evidence-testing-predictions",
+      "stem": "Suppose the unstirred test were repeated with a sugar solution that has the same density as the salt water. Student 2 would most likely predict that the cube would melt in about:"
+    },
+    {
+      "difficulty": "advanced",
+      "exhibit": "act-s2-ice-table",
+      "explanation": "Student 1 blames poorer conduction and Student 2 blames a cold surface layer, but both conclude the cube in salt water received less heat each minute, explaining 12.8 versus 6.2 min. Only Student 2 credits the cold surface layer with slowing the melting, and only Student 1 claims salt water conducts heat more poorly.",
+      "id": "act-s2-ice-common-ground",
+      "key": 3,
+      "options": [
+        "Salt water conducts heat to ice more slowly than fresh water does.",
+        "A cold layer of meltwater at the surface is what slowed melting in salt water.",
+        "Salt lowers the freezing point of ice, so the cube in salt water should melt faster.",
+        "In unstirred salt water, less heat reached the cube each minute than in unstirred fresh water."
+      ],
+      "passage": "act-s2-ice-melt-layers",
+      "skill": "science-evaluating-scientific-arguments-and-models-with-evidence-comparing-models",
+      "stem": "Which statement would both students most likely accept?"
+    },
+    {
+      "difficulty": "introductory",
+      "exhibit": "act-s2-daphnia-table",
+      "explanation": "The Study 2 row for 25°C lists 262 beats/min. The 279 beats/min value is from Study 1 at 200 mg/L of caffeine and 24°C.",
+      "id": "act-s2-daphnia-warmest-study-two",
+      "key": 2,
+      "options": [
+        "214 beats/min",
+        "254 beats/min",
+        "262 beats/min",
+        "279 beats/min"
+      ],
+      "passage": "act-s2-daphnia-heart-rate",
+      "skill": "science-interpretation-of-data-reading-tables",
+      "stem": "According to the table, what was the mean heart rate of Daphnia in Study 2 at 25°C?"
+    },
+    {
+      "difficulty": "intermediate",
+      "exhibit": "act-s2-daphnia-table",
+      "explanation": "Study 2 gives 168 beats/min at 15°C and 214 beats/min at 20°C, a rise of about 9 beats/min per degree. At 18°C the rate should be about 168 + 3 × 9 ≈ 195 beats/min, between the two measured values.",
+      "id": "act-s2-daphnia-eighteen-degrees",
+      "key": 1,
+      "options": [
+        "160 beats/min",
+        "195 beats/min",
+        "225 beats/min",
+        "250 beats/min"
+      ],
+      "passage": "act-s2-daphnia-heart-rate",
+      "skill": "science-interpretation-of-data-interpreting-relationships",
+      "stem": "Based on Study 2, the mean heart rate of Daphnia in water with no caffeine at 18°C would most likely be closest to:"
+    },
+    {
+      "difficulty": "intermediate",
+      "exhibit": "act-s2-daphnia-table",
+      "explanation": "Study 1 rose from 212 to 279 beats/min (67), and Study 2 rose from 214 to 262 beats/min (48). The difference is 67 − 48 = 19 beats/min; 17 comes from wrongly subtracting the end values 279 − 262.",
+      "id": "act-s2-daphnia-increase-gap",
+      "key": 3,
+      "options": [
+        "17 beats/min",
+        "48 beats/min",
+        "67 beats/min",
+        "19 beats/min"
+      ],
+      "passage": "act-s2-daphnia-heart-rate",
+      "skill": "science-interpretation-of-data-comparing-data",
+      "stem": "By how many beats per minute did the increase in mean heart rate from 0 to 200 mg/L of caffeine in Study 1 exceed the increase from 20°C to 25°C in Study 2?"
+    },
+    {
+      "difficulty": "introductory",
+      "exhibit": "act-s2-daphnia-table",
+      "explanation": "In Study 2 the students set the water temperature (15, 20, or 25°C) and measured the resulting mean heart rate, so heart rate depended on temperature. Caffeine was held at 0 mg/L throughout Study 2.",
+      "id": "act-s2-daphnia-dependent-variable",
+      "key": 0,
+      "options": [
+        "Mean heart rate",
+        "Water temperature",
+        "Caffeine concentration",
+        "Number of Daphnia tested"
+      ],
+      "passage": "act-s2-daphnia-heart-rate",
+      "skill": "science-scientific-investigation-experimental-variables",
+      "stem": "In Study 2, what was the dependent variable?"
+    },
+    {
+      "difficulty": "introductory",
+      "exhibit": "act-s2-daphnia-table",
+      "explanation": "Individual Daphnia vary, so averaging 5 heart rates per condition makes each reported value less dependent on one unusual individual. Testing more animals did nothing to control temperature, which still rose from 20°C to 24°C in Study 1.",
+      "id": "act-s2-daphnia-five-individuals",
+      "key": 3,
+      "options": [
+        "To keep the water temperature on the slide constant throughout each study",
+        "To avoid having to count heartbeats for a full 15 seconds",
+        "To test more caffeine concentrations in a single afternoon",
+        "To reduce the influence of natural differences among individual Daphnia on the results"
+      ],
+      "passage": "act-s2-daphnia-heart-rate",
+      "skill": "science-scientific-investigation-reliability-and-controls",
+      "stem": "Why did the students test 5 Daphnia in each condition and report the mean heart rate?"
+    },
+    {
+      "difficulty": "intermediate",
+      "exhibit": "act-s2-daphnia-table",
+      "explanation": "The lamp warmed the slides, so water temperature rose from 20°C to 21, 23, and 24°C as caffeine increased. The number of animals (5), the 15-second count, and the 5-minute wait were the same in every condition.",
+      "id": "act-s2-daphnia-hidden-factor",
+      "key": 2,
+      "options": [
+        "Number of Daphnia tested",
+        "Length of each heartbeat count",
+        "Water temperature",
+        "Waiting time before counting"
+      ],
+      "passage": "act-s2-daphnia-heart-rate",
+      "skill": "science-scientific-investigation-confounding-variables",
+      "stem": "In Study 1, which factor besides caffeine concentration changed from one condition to the next and may also have affected heart rate?"
+    },
+    {
+      "difficulty": "advanced",
+      "exhibit": "act-s2-daphnia-table",
+      "explanation": "Study 2 shows about 9 to 10 beats/min per °C (214 to 262 over 5°C), so the 4°C warming in Study 1 accounts for roughly 38 of the 67 beats/min increase. The remaining increase of about 29 beats/min suggests caffeine also had an effect, ruling out both the all-caffeine and no-caffeine conclusions.",
+      "id": "act-s2-daphnia-caffeine-verdict",
+      "key": 2,
+      "options": [
+        "Caffeine caused the entire 67 beats/min increase, because the caffeine concentration was higher in each successive condition.",
+        "The rise in water temperature caused the entire increase, so caffeine had no effect on heart rate.",
+        "Caffeine probably raised heart rate, but part of the 67 beats/min increase was likely caused by the 4°C rise in water temperature.",
+        "Caffeine actually lowered heart rate, but the warming of the slides hid this effect."
+      ],
+      "passage": "act-s2-daphnia-heart-rate",
+      "skill": "science-scientific-investigation-confounding-variables",
+      "stem": "Taking the results of Study 2 into account, which conclusion about Study 1 is best supported?"
     }
   ],
   "version": 1
