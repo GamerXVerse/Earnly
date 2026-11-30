@@ -1,0 +1,1310 @@
+{
+  "exhibits": {},
+  "passages": {
+    "adjacent-differences": "int[] prices = {9, 7, 7, 4, 6};\nint falls = 0;\nfor (int i = 1; i < prices.length; i++) {\n    if (prices[i] < prices[i - 1]) falls++;\n}\nSystem.out.println(falls);",
+    "array-default": "int[] lanes = new int[4];\nlanes[2] = 9;\nSystem.out.println(lanes[1]);",
+    "branch-order": "int load = 91;\nint cost = 0;\nif (load > 60) cost = 5;\nelse if (load > 90) cost = 9;\nSystem.out.println(cost);",
+    "clamp": "int altitude = 25;\nint cycles = 0;\nwhile (altitude > 10) {\n    altitude -= 7;\n    if (altitude < 10) altitude = 10;\n    cycles++;\n}\nSystem.out.println(cycles);",
+    "class-counter": "class Pass { static int total = 0; int serial; Pass() { total++; serial = total; } }\nPass first = new Pass();\nPass second = new Pass();\nSystem.out.println(first.serial + \":\" + Pass.total);",
+    "column-sum": "int[][] grid = {{1,2},{4,8},{9,3}};\nint total = 0;\nfor (int row = 0; row < grid.length; row++) total += grid[row][1];\nSystem.out.println(total);",
+    "constructor-shadow": "class Box { int mass = 2; Box(int mass) { mass = mass + 1; } }\nBox crate = new Box(9);\nSystem.out.println(crate.mass);",
+    "countdown": "int level = 18;\nwhile (level > 5) { level -= 4; }\nSystem.out.println(level);",
+    "counter-condition": "int stock = 9;\nif (stock < 10) stock += 3;\nif (stock > 10) stock -= 2;\nSystem.out.println(stock);",
+    "digits-sum": "int code = 507;\nint total = 0;\nwhile (code > 0) {\n    total += code % 10;\n    code /= 10;\n}\nSystem.out.println(total);",
+    "double-promote": "int sum = 7;\nint count = 2;\nSystem.out.println((double) sum / count);",
+    "empty-inner": "int pairs = 0;\nfor (int i = 0; i < 4; i++) {\n    for (int j = 2; j < i; j++) pairs += i + j;\n}\nSystem.out.println(pairs);",
+    "error-access": "Helper h = new Helper();\nSystem.out.println(h.score);\n// TYPE\nclass Helper { private int score = 3; }",
+    "error-narrow": "double measured = 12.0;\nint whole = measured;\nSystem.out.println(whole);",
+    "error-scope": "for (int batch = 0; batch < 3; batch++) {\n    int total = batch + 1;\n}\nSystem.out.println(total);",
+    "exclusive-range": "int days = 7;\nboolean trial = days >= 2 && days < 7;\nSystem.out.println(trial);",
+    "fill-prefix": "int[] bins = {1, 3, 5, 7};\nfor (int i = 1; i < bins.length; i++) bins[i] += bins[i - 1];\nSystem.out.println(bins[3]);",
+    "first-max-tie": "int[] weights = {5, 9, 2, 9, 8};\nint selected = 0;\nfor (int j = 1; j < weights.length; j++) {\n    if (weights[j] > weights[selected]) selected = j;\n}\nSystem.out.println(selected);",
+    "first-position": "int[] counts = {4, 7, 7, 2};\nint first = -1;\nfor (int i = 0; i < counts.length && first == -1; i++) {\n    if (counts[i] == 7) first = i;\n}\nSystem.out.println(first);",
+    "for-each-copy": "int[] levels = {3, 6, 9};\nfor (int n : levels) n++;\nSystem.out.println(levels[0]);",
+    "glyph-index": "String badge = \"moorland\";\nint marker = 2;\nSystem.out.println(badge.substring(marker, marker + 3));",
+    "independent-state": "class Lamp { boolean lit = false; }\nLamp near = new Lamp();\nLamp far = new Lamp();\nnear.lit = true;\nSystem.out.println(far.lit);",
+    "list-insert": "java.util.ArrayList<String> queue = new java.util.ArrayList<String>();\nqueue.add(\"red\"); queue.add(\"blue\");\nqueue.add(1, \"gold\");\nSystem.out.println(queue.size() + \":\" + queue.get(2));",
+    "list-remove-index": "java.util.ArrayList<String> list = new java.util.ArrayList<String>();\nlist.add(\"oak\"); list.add(\"elm\"); list.add(\"ash\");\nlist.remove(0);\nSystem.out.println(list.get(1));",
+    "list-set-return": "java.util.ArrayList<String> names = new java.util.ArrayList<String>();\nnames.add(\"Ari\"); names.add(\"Bea\");\nString old = names.set(0, \"Cai\");\nSystem.out.println(old + \":\" + names.get(0));",
+    "logical-negation": "int reading = 20;\nboolean result = !(reading < 20 || reading > 30);\nSystem.out.println(result);",
+    "merge-two": "int[] a = {1, 8};\nint[] b = {3, 6};\nint left = 0, right = 0, value = 0;\nfor (int k = 0; k < 3; k++) {\n    if (a[left] < b[right]) value = a[left++];\n    else value = b[right++];\n}\nSystem.out.println(value);",
+    "method-argument": "int water = 8;\nint shade = 3;\nSystem.out.println(Math.max(water - 2, 2 * shade + 1));",
+    "negative-cast": "double loss = -3.8;\nSystem.out.println((int) loss);",
+    "nested-marks": "int marks = 0;\nfor (int row = 1; row <= 4; row++)\n    for (int col = row; col <= 4; col++) marks++;\nSystem.out.println(marks);",
+    "numeric-cast": "int value = (int) (2.9 * 3);\nSystem.out.println(value);",
+    "object-alias": "class Dial { int value = 4; }\nDial left = new Dial();\nDial right = left;\nright.value += 6;\nright = new Dial();\nSystem.out.println(left.value);",
+    "one-insertion-pass": "int[] a = {2, 8, 1, 6};\nint v = a[2];\nint j = 1;\nwhile (j >= 0 && a[j] > v) { a[j + 1] = a[j]; j--; }\na[j + 1] = v;\nSystem.out.println(a[0] + \":\" + a[2]);",
+    "primitive-passing": "class Gauge { void bump(int n) { n += 5; } }\nint height = 9;\nnew Gauge().bump(height);\nSystem.out.println(height);",
+    "read-only": "class Score { int raw = 5; int bonus() { return raw + 2; } }\nScore item = new Score();\nitem.bonus();\nSystem.out.println(item.raw);",
+    "reassign-index": "int seen = 0;\nfor (int i = 0; i < 7; i++) {\n    seen += i;\n    if (i % 2 == 0) i++;\n}\nSystem.out.println(seen);",
+    "receipt-quotient": "int pages = 17;\ndouble groups = pages / 4;\nSystem.out.println(groups);",
+    "rectangular-diagonal": "int[][] a = {{8,1,2},{3,7,4}};\nint sum = 0;\nfor (int i = 0; i < a.length; i++) sum += a[i][i];\nSystem.out.println(sum);",
+    "reference-array": "int[] a = {2, 4, 6};\nint[] b = a;\nb[1] = 9;\nb = new int[] {7, 8};\nSystem.out.println(a[1]);",
+    "remainder-padding": "int n = 19;\nint extra = (6 - n % 6) % 6;\nSystem.out.println(extra);",
+    "remove-reverse": "java.util.ArrayList<String> tags = new java.util.ArrayList<String>();\ntags.add(\"x\"); tags.add(\"x\"); tags.add(\"y\"); tags.add(\"x\");\nfor (int i = tags.size() - 1; i >= 0; i--) {\n    if (tags.get(i).equals(\"x\")) tags.remove(i);\n}\nSystem.out.println(tags.size());",
+    "reversal": "String msg = \"dawn\";\nString result = \"\";\nfor (int i = msg.length() - 1; i > 0; i--) {\n    result += msg.substring(i, i + 1);\n}\nSystem.out.println(result);",
+    "sequence-search": "int[] a = {2, 3, 5, 11, 17};\nint lo = 0, hi = a.length - 1, checks = 0;\nwhile (lo <= hi) {\n    int mid = (lo + hi) / 2; checks++;\n    if (a[mid] == 17) break;\n    if (a[mid] < 17) lo = mid + 1; else hi = mid - 1;\n}\nSystem.out.println(checks);",
+    "setter-validation": "class Meter { int level = 6; void set(int n) { if (n >= 0) level = n; } }\nMeter m = new Meter();\nm.set(4);\nm.set(-2);\nSystem.out.println(m.level);",
+    "short-circuit": "int parts = 0;\nboolean ok = parts != 0 && 24 / parts > 2;\nSystem.out.println(ok);",
+    "strict-update": "int left = 0, right = 10;\nwhile (left < right) { left += 3; right -= 2; }\nSystem.out.println(left + \":\" + right);",
+    "string-immutable": "String sign = \"south\";\nsign.substring(2);\nSystem.out.println(sign);",
+    "substring-search": "String route = \"bay-cove-bay\";\nint next = route.substring(4).indexOf(\"bay\");\nSystem.out.println(next + 4);",
+    "text-plus": "int a = 4;\nSystem.out.println(a + 3 + \":\" + a + 3);",
+    "this-assignment": "class Tray { int capacity; Tray(int capacity) { this.capacity = capacity - 1; } }\nTray t = new Tray(8);\nSystem.out.println(t.capacity);"
+  },
+  "questions": [
+    {
+      "difficulty": "introductory",
+      "explanation": "Both operands to division are integers, so Java computes 4 before widening it to 4.0.",
+      "id": "ap-computer-science-a-receipt-quotient",
+      "java": {
+        "mode": "output"
+      },
+      "key": 1,
+      "options": [
+        "4.25",
+        "4.0",
+        "5.0",
+        "17.0"
+      ],
+      "passage": "receipt-quotient",
+      "skill": "receipt-quotient",
+      "stem": "What is printed for groups?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "The remainder is 1. Subtracting it from 6 gives 5, and 5 mod 6 is still 5.",
+      "id": "ap-computer-science-a-remainder-padding",
+      "java": {
+        "mode": "output"
+      },
+      "key": 2,
+      "options": [
+        "1",
+        "6",
+        "5",
+        "3"
+      ],
+      "passage": "remainder-padding",
+      "skill": "remainder-padding",
+      "stem": "How many extra positions does this expression compute?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "The first addition happens before a String operand appears. After the colon, the two integers are separately concatenated.",
+      "id": "ap-computer-science-a-text-plus",
+      "java": {
+        "mode": "output"
+      },
+      "key": 2,
+      "options": [
+        "43:7",
+        "7:7",
+        "7:43",
+        "43:43"
+      ],
+      "passage": "text-plus",
+      "skill": "text-plus",
+      "stem": "What complete line does this text expression print?"
+    },
+    {
+      "difficulty": "introductory",
+      "explanation": "Java does not implicitly narrow a double variable to int, even when its value happens to be integral.",
+      "id": "ap-computer-science-a-error-narrow",
+      "java": {
+        "mode": "compileError"
+      },
+      "key": 0,
+      "options": [
+        "Compilation fails because assigning a double to an int requires an explicit conversion.",
+        "It runs and prints 12.",
+        "It compiles but throws when measured is read.",
+        "It prints 12.0 after promoting whole to double."
+      ],
+      "passage": "error-narrow",
+      "skill": "error-narrow",
+      "stem": "Which statement describes this program?"
+    },
+    {
+      "difficulty": "introductory",
+      "explanation": "Indices 2, 3 and 4 contain o, r and l. The end index 5 is excluded.",
+      "id": "ap-computer-science-a-glyph-index",
+      "java": {
+        "mode": "output"
+      },
+      "key": 0,
+      "options": [
+        "orl",
+        "oor",
+        "orla",
+        "rla"
+      ],
+      "passage": "glyph-index",
+      "skill": "glyph-index",
+      "stem": "Which three characters appear on the badge output?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "The product is about 8.7. Casting only the product to int discards its fractional part.",
+      "id": "ap-computer-science-a-numeric-cast",
+      "java": {
+        "mode": "output"
+      },
+      "key": 3,
+      "options": [
+        "6",
+        "9",
+        "5",
+        "8"
+      ],
+      "passage": "numeric-cast",
+      "skill": "numeric-cast",
+      "stem": "What integer is assigned to value?"
+    },
+    {
+      "difficulty": "introductory",
+      "explanation": "A double-to-int cast truncates toward zero, which moves -3.8 to -3.",
+      "id": "ap-computer-science-a-negative-cast",
+      "java": {
+        "mode": "output"
+      },
+      "key": 3,
+      "options": [
+        "-4",
+        "3",
+        "0",
+        "-3"
+      ],
+      "passage": "negative-cast",
+      "skill": "negative-cast",
+      "stem": "Which integer represents this cast?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "The substring starts with cove-bay, in which bay starts at 5. Adding the original offset gives 9.",
+      "id": "ap-computer-science-a-substring-search",
+      "java": {
+        "mode": "output"
+      },
+      "key": 0,
+      "options": [
+        "9",
+        "5",
+        "8",
+        "4"
+      ],
+      "passage": "substring-search",
+      "skill": "substring-search",
+      "stem": "Which index in route is printed?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "The arguments evaluate to 6 and 7. Math.max returns the larger value.",
+      "id": "ap-computer-science-a-method-argument",
+      "java": {
+        "mode": "output"
+      },
+      "key": 0,
+      "options": [
+        "7",
+        "6",
+        "8",
+        "5"
+      ],
+      "passage": "method-argument",
+      "skill": "method-argument",
+      "stem": "Which value is selected by Math.max here?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "The left operand of && is false, so Java does not evaluate the right operand and never divides by zero.",
+      "id": "ap-computer-science-a-short-circuit",
+      "java": {
+        "mode": "output"
+      },
+      "key": 0,
+      "options": [
+        "It prints false.",
+        "It prints true.",
+        "It throws an arithmetic exception.",
+        "Compilation fails because the divisor might be zero."
+      ],
+      "passage": "short-circuit",
+      "skill": "short-circuit",
+      "stem": "What happens when the gate condition is evaluated?"
+    },
+    {
+      "difficulty": "introductory",
+      "explanation": "Seven passes the lower bound but fails days < 7.",
+      "id": "ap-computer-science-a-exclusive-range",
+      "java": {
+        "mode": "output"
+      },
+      "key": 0,
+      "options": [
+        "false",
+        "true",
+        "7",
+        "No output"
+      ],
+      "passage": "exclusive-range",
+      "skill": "exclusive-range",
+      "stem": "What eligibility result is printed for seven days?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "The first condition is already true. The else-if is skipped even though its inequality is also true.",
+      "id": "ap-computer-science-a-branch-order",
+      "java": {
+        "mode": "output"
+      },
+      "key": 3,
+      "options": [
+        "9",
+        "14",
+        "0",
+        "5"
+      ],
+      "passage": "branch-order",
+      "skill": "branch-order",
+      "stem": "Which fee does this ordering produce?"
+    },
+    {
+      "difficulty": "introductory",
+      "explanation": "The levels tested are 18, 14, 10, 6 and 2. At 2 the condition becomes false.",
+      "id": "ap-computer-science-a-countdown",
+      "java": {
+        "mode": "output"
+      },
+      "key": 1,
+      "options": [
+        "6",
+        "2",
+        "5",
+        "4"
+      ],
+      "passage": "countdown",
+      "skill": "countdown",
+      "stem": "At what value does the while loop leave level?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "At each even index the body and header each increment i. Only indices 0, 2, 4 and 6 contribute, giving 12.",
+      "id": "ap-computer-science-a-reassign-index",
+      "java": {
+        "mode": "output"
+      },
+      "key": 0,
+      "options": [
+        "12",
+        "21",
+        "9",
+        "16"
+      ],
+      "passage": "reassign-index",
+      "skill": "reassign-index",
+      "stem": "What total does seen contain when the loop finishes?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "The four outer iterations contribute 4, 3, 2 and 1 increments.",
+      "id": "ap-computer-science-a-nested-marks",
+      "java": {
+        "mode": "output"
+      },
+      "key": 3,
+      "options": [
+        "16",
+        "4",
+        "6",
+        "10"
+      ],
+      "passage": "nested-marks",
+      "skill": "nested-marks",
+      "stem": "How many times is marks incremented?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "The loop takes indices 3, 2 and 1 in that order and excludes index 0.",
+      "id": "ap-computer-science-a-reversal",
+      "java": {
+        "mode": "output"
+      },
+      "key": 0,
+      "options": [
+        "nwa",
+        "nwad",
+        "daw",
+        "wan"
+      ],
+      "passage": "reversal",
+      "skill": "reversal",
+      "stem": "Which partial reversal does this loop produce?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "Neither strict outside comparison is true at 20, so negating their disjunction gives true.",
+      "id": "ap-computer-science-a-logical-negation",
+      "java": {
+        "mode": "output"
+      },
+      "key": 0,
+      "options": [
+        "true",
+        "false",
+        "20",
+        "Compilation fails"
+      ],
+      "passage": "logical-negation",
+      "skill": "logical-negation",
+      "stem": "What occurs for the minimum included reading?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "The remainders are 7, 0 and 5 before the quotient becomes zero. Their sum is 12.",
+      "id": "ap-computer-science-a-digits-sum",
+      "java": {
+        "mode": "output"
+      },
+      "key": 2,
+      "options": [
+        "57",
+        "75",
+        "12",
+        "7"
+      ],
+      "passage": "digits-sum",
+      "skill": "digits-sum",
+      "stem": "What checksum does the loop print?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "The first if changes stock to 12. The second independently sees 12 and decreases it to 10.",
+      "id": "ap-computer-science-a-counter-condition",
+      "java": {
+        "mode": "output"
+      },
+      "key": 0,
+      "options": [
+        "10",
+        "12",
+        "7",
+        "9"
+      ],
+      "passage": "counter-condition",
+      "skill": "counter-condition",
+      "stem": "What final stock is printed?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "The local total belongs to the loop body's block and cannot be named after its closing brace.",
+      "id": "ap-computer-science-a-error-scope",
+      "java": {
+        "mode": "compileError"
+      },
+      "key": 2,
+      "options": [
+        "total is always zero at runtime.",
+        "The loop never exits.",
+        "Compilation fails because total is out of scope.",
+        "Printing uninitializes total."
+      ],
+      "passage": "error-scope",
+      "skill": "error-scope",
+      "stem": "What prevents the final line from printing a number?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "The changes are 25 to 18, 18 to 11, and 11 down to 4 then clamped to 10. The condition then fails.",
+      "id": "ap-computer-science-a-clamp",
+      "java": {
+        "mode": "output"
+      },
+      "key": 1,
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "passage": "clamp",
+      "skill": "clamp",
+      "stem": "How many adjustment cycles are recorded?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "Both uses of mass in the constructor refer to its parameter. The initialized field is unchanged.",
+      "id": "ap-computer-science-a-constructor-shadow",
+      "java": {
+        "mode": "output"
+      },
+      "key": 3,
+      "options": [
+        "9",
+        "10",
+        "3",
+        "2"
+      ],
+      "passage": "constructor-shadow",
+      "skill": "constructor-shadow",
+      "stem": "What mass does the crate object retain?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "The first assignment makes right an alias of left. Rebinding right later does not undo the mutation to the first object.",
+      "id": "ap-computer-science-a-object-alias",
+      "java": {
+        "mode": "output"
+      },
+      "key": 2,
+      "options": [
+        "4",
+        "6",
+        "10",
+        "0"
+      ],
+      "passage": "object-alias",
+      "skill": "object-alias",
+      "stem": "What value can still be observed through left?"
+    },
+    {
+      "difficulty": "introductory",
+      "explanation": "Each call to new Lamp creates a separate object with its own lit field.",
+      "id": "ap-computer-science-a-independent-state",
+      "java": {
+        "mode": "output"
+      },
+      "key": 2,
+      "options": [
+        "true",
+        "null",
+        "false",
+        "Compilation fails"
+      ],
+      "passage": "independent-state",
+      "skill": "independent-state",
+      "stem": "What is the state of far after near is switched on?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "The first call assigns 4. The second fails the nonnegative guard and preserves 4.",
+      "id": "ap-computer-science-a-setter-validation",
+      "java": {
+        "mode": "output"
+      },
+      "key": 0,
+      "options": [
+        "4",
+        "-2",
+        "6",
+        "0"
+      ],
+      "passage": "setter-validation",
+      "skill": "setter-validation",
+      "stem": "What state does the mutator leave in the meter?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "The method receives a copy of the primitive value. Updating that copy does not change height.",
+      "id": "ap-computer-science-a-primitive-passing",
+      "java": {
+        "mode": "output"
+      },
+      "key": 1,
+      "options": [
+        "14",
+        "9",
+        "5",
+        "0"
+      ],
+      "passage": "primitive-passing",
+      "skill": "primitive-passing",
+      "stem": "What value does the caller have after bump returns?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "The first serial is stored as 1. The second construction increments the shared total to 2 without changing the first serial.",
+      "id": "ap-computer-science-a-class-counter",
+      "java": {
+        "mode": "output"
+      },
+      "key": 3,
+      "options": [
+        "2:2",
+        "1:1",
+        "0:2",
+        "1:2"
+      ],
+      "passage": "class-counter",
+      "skill": "class-counter",
+      "stem": "Which serial and class counter are printed together?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "The access occurs in a different top-level class. The private field may only be accessed from within Helper.",
+      "id": "ap-computer-science-a-error-access",
+      "java": {
+        "mode": "compileError"
+      },
+      "key": 1,
+      "options": [
+        "It reads the public score field and prints 3.",
+        "Compilation fails because score is private to Helper.",
+        "It runs and reports a null pointer exception.",
+        "It reads the field but sees only the default value 0."
+      ],
+      "passage": "error-access",
+      "skill": "error-access",
+      "stem": "Why does the expression that reads score fail?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "The write through b changes the shared array before b is rebound.",
+      "id": "ap-computer-science-a-reference-array",
+      "java": {
+        "mode": "output"
+      },
+      "key": 2,
+      "options": [
+        "8",
+        "4",
+        "9",
+        "7"
+      ],
+      "passage": "reference-array",
+      "skill": "reference-array",
+      "stem": "Which number remains in the original array's second slot?"
+    },
+    {
+      "difficulty": "introductory",
+      "explanation": "The first 7 is at index 1. After recording it the loop condition prevents another iteration.",
+      "id": "ap-computer-science-a-first-position",
+      "java": {
+        "mode": "output"
+      },
+      "key": 3,
+      "options": [
+        "0",
+        "2",
+        "-1",
+        "1"
+      ],
+      "passage": "first-position",
+      "skill": "first-position",
+      "stem": "Which index identifies the first matching count?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "Deleting index 0 shifts elm and ash to indices 0 and 1.",
+      "id": "ap-computer-science-a-list-remove-index",
+      "java": {
+        "mode": "output"
+      },
+      "key": 0,
+      "options": [
+        "ash",
+        "elm",
+        "oak",
+        "No element"
+      ],
+      "passage": "list-remove-index",
+      "skill": "list-remove-index",
+      "stem": "Which tree name is now found at index 1?"
+    },
+    {
+      "difficulty": "introductory",
+      "explanation": "add at index 1 shifts blue to index 2. There are now three elements.",
+      "id": "ap-computer-science-a-list-insert",
+      "java": {
+        "mode": "output"
+      },
+      "key": 2,
+      "options": [
+        "2:gold",
+        "3:gold",
+        "3:blue",
+        "2:blue"
+      ],
+      "passage": "list-insert",
+      "skill": "list-insert",
+      "stem": "What size and last element result from insertion?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "The loop deletes each x while leaving earlier indices unchanged. Only y remains.",
+      "id": "ap-computer-science-a-remove-reverse",
+      "java": {
+        "mode": "output"
+      },
+      "key": 1,
+      "options": [
+        "2",
+        "1",
+        "3",
+        "4"
+      ],
+      "passage": "remove-reverse",
+      "skill": "remove-reverse",
+      "stem": "How many tags survive removal during backward traversal?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "There are two rows, contributing entries a[0][0] = 8 and a[1][1] = 7.",
+      "id": "ap-computer-science-a-rectangular-diagonal",
+      "java": {
+        "mode": "output"
+      },
+      "key": 0,
+      "options": [
+        "15",
+        "19",
+        "12",
+        "11"
+      ],
+      "passage": "rectangular-diagonal",
+      "skill": "rectangular-diagonal",
+      "stem": "What is the sum along the part of the diagonal that exists here?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "Column 1 contains 2, 8 and 3, which add to 13.",
+      "id": "ap-computer-science-a-column-sum",
+      "java": {
+        "mode": "output"
+      },
+      "key": 0,
+      "options": [
+        "13",
+        "14",
+        "8",
+        "11"
+      ],
+      "passage": "column-sum",
+      "skill": "column-sum",
+      "stem": "Which column total appears?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "Each n is a copy of the corresponding primitive value. Incrementing n does not write back into the array.",
+      "id": "ap-computer-science-a-for-each-copy",
+      "java": {
+        "mode": "output"
+      },
+      "key": 0,
+      "options": [
+        "3",
+        "4",
+        "6",
+        "0"
+      ],
+      "passage": "for-each-copy",
+      "skill": "for-each-copy",
+      "stem": "What does reading the first slot show after this loop?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "Only 9 to 7 and 7 to 4 are strict decreases. Equal successive values do not count.",
+      "id": "ap-computer-science-a-adjacent-differences",
+      "java": {
+        "mode": "output"
+      },
+      "key": 1,
+      "options": [
+        "3",
+        "2",
+        "4",
+        "1"
+      ],
+      "passage": "adjacent-differences",
+      "skill": "adjacent-differences",
+      "stem": "How many strict decreases does the traverse detect?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "Both earlier values move right, leaving the ordered prefix 1, 2, 8. The fourth value is untouched.",
+      "id": "ap-computer-science-a-one-insertion-pass",
+      "java": {
+        "mode": "output"
+      },
+      "key": 0,
+      "options": [
+        "1:8",
+        "1:2",
+        "2:1",
+        "2:8"
+      ],
+      "passage": "one-insertion-pass",
+      "skill": "one-insertion-pass",
+      "stem": "Which two elements show the result of inserting the third element into the prefix?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "The inspected indices are 2, then 3, then 4, where the target is found.",
+      "id": "ap-computer-science-a-sequence-search",
+      "java": {
+        "mode": "output"
+      },
+      "key": 3,
+      "options": [
+        "2",
+        "4",
+        "5",
+        "3"
+      ],
+      "passage": "sequence-search",
+      "skill": "sequence-search",
+      "stem": "How many middle entries does the search inspect?"
+    },
+    {
+      "difficulty": "introductory",
+      "explanation": "A newly allocated int array initializes every element to zero before any explicit assignments.",
+      "id": "ap-computer-science-a-array-default",
+      "java": {
+        "mode": "output"
+      },
+      "key": 3,
+      "options": [
+        "9",
+        "1",
+        "An undefined value",
+        "0"
+      ],
+      "passage": "array-default",
+      "skill": "array-default",
+      "stem": "What value is in the unwritten slot at index 1?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "substring returns a new String. The discarded result leaves sign referring to the original String.",
+      "id": "ap-computer-science-a-string-immutable",
+      "java": {
+        "mode": "output"
+      },
+      "key": 2,
+      "options": [
+        "uth",
+        "so",
+        "south",
+        "th"
+      ],
+      "passage": "string-immutable",
+      "skill": "string-immutable",
+      "stem": "Which version of the sign is printed?"
+    },
+    {
+      "difficulty": "introductory",
+      "explanation": "The left operand of the division is double, so the divisor is promoted and division retains the fraction.",
+      "id": "ap-computer-science-a-double-promote",
+      "java": {
+        "mode": "output"
+      },
+      "key": 1,
+      "options": [
+        "3.0",
+        "3.5",
+        "4.0",
+        "7.0"
+      ],
+      "passage": "double-promote",
+      "skill": "double-promote",
+      "stem": "What average appears on the console?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "Only i = 3 allows one inner iteration, with j = 2, so the contribution is 5.",
+      "id": "ap-computer-science-a-empty-inner",
+      "java": {
+        "mode": "output"
+      },
+      "key": 0,
+      "options": [
+        "5",
+        "9",
+        "0",
+        "6"
+      ],
+      "passage": "empty-inner",
+      "skill": "empty-inner",
+      "stem": "What weighted pair total is printed?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "After one step the values are 3 and 8. After the second they are equal, so the strict comparison is false.",
+      "id": "ap-computer-science-a-strict-update",
+      "java": {
+        "mode": "output"
+      },
+      "key": 3,
+      "options": [
+        "9:4",
+        "3:8",
+        "10:0",
+        "6:6"
+      ],
+      "passage": "strict-update",
+      "skill": "strict-update",
+      "stem": "What are the two values at loop exit?"
+    },
+    {
+      "difficulty": "introductory",
+      "explanation": "The accessor returns a computed value without assigning it to raw. The stored value remains 5.",
+      "id": "ap-computer-science-a-read-only",
+      "java": {
+        "mode": "output"
+      },
+      "key": 3,
+      "options": [
+        "7",
+        "2",
+        "0",
+        "5"
+      ],
+      "passage": "read-only",
+      "skill": "read-only",
+      "stem": "How much is stored in raw after the call?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "this.capacity names the field, and the right-hand capacity is the argument 8. The assignment stores 7.",
+      "id": "ap-computer-science-a-this-assignment",
+      "java": {
+        "mode": "output"
+      },
+      "key": 1,
+      "options": [
+        "8",
+        "7",
+        "0",
+        "9"
+      ],
+      "passage": "this-assignment",
+      "skill": "this-assignment",
+      "stem": "What capacity does the constructor store?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "The writes turn successive slots into prefix sums 4, 9 and 16. Each step reads the prior updated slot.",
+      "id": "ap-computer-science-a-fill-prefix",
+      "java": {
+        "mode": "output"
+      },
+      "key": 3,
+      "options": [
+        "12",
+        "15",
+        "7",
+        "16"
+      ],
+      "passage": "fill-prefix",
+      "skill": "fill-prefix",
+      "stem": "What value occupies the last slot after the traversal?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "The first 9 replaces the initial candidate. The second 9 is equal rather than greater and does not replace it.",
+      "id": "ap-computer-science-a-first-max-tie",
+      "java": {
+        "mode": "output"
+      },
+      "key": 0,
+      "options": [
+        "1",
+        "3",
+        "4",
+        "0"
+      ],
+      "passage": "first-max-tie",
+      "skill": "first-max-tie",
+      "stem": "Which index wins when the maximum weight occurs twice?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "The first three comparisons choose 1 from a, then 3 and 6 from b. The code stops when the second run is exhausted.",
+      "id": "ap-computer-science-a-merge-two",
+      "java": {
+        "mode": "output"
+      },
+      "key": 3,
+      "options": [
+        "8",
+        "3",
+        "1",
+        "6"
+      ],
+      "passage": "merge-two",
+      "skill": "merge-two",
+      "stem": "What is the third value taken by this merge step?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "set replaces index 0 and returns the former value. Reading index 0 afterward gives Cai.",
+      "id": "ap-computer-science-a-list-set-return",
+      "java": {
+        "mode": "output"
+      },
+      "key": 3,
+      "options": [
+        "Cai:Cai",
+        "Bea:Cai",
+        "Cai:Ari",
+        "Ari:Cai"
+      ],
+      "passage": "list-set-return",
+      "skill": "list-set-return",
+      "stem": "What pair identifies the previous and current first entry?"
+    }
+  ],
+  "skills": {
+    "adjacent-differences": {
+      "domain": "Array traversal",
+      "objective": "Guard neighboring index access while comparing adjacent elements.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "4"
+    },
+    "array-default": {
+      "domain": "Array initialization",
+      "objective": "Identify the default element value in a new primitive array.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "4"
+    },
+    "branch-order": {
+      "domain": "Chained conditionals",
+      "objective": "Trace the first matching branch in an else-if chain.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "2"
+    },
+    "clamp": {
+      "domain": "Compound updates",
+      "objective": "Trace a piecewise process with staged corrections.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "2"
+    },
+    "class-counter": {
+      "domain": "Static variables",
+      "objective": "Trace state that is shared by all instances of a class.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "3"
+    },
+    "column-sum": {
+      "domain": "Two-dimensional traversal",
+      "objective": "Hold a column fixed while changing the row.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "4"
+    },
+    "constructor-shadow": {
+      "domain": "Constructors",
+      "objective": "Distinguish an instance field from its same-named parameter.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "3"
+    },
+    "countdown": {
+      "domain": "While loops",
+      "objective": "Predict post-loop state after a decreasing update.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "2"
+    },
+    "counter-condition": {
+      "domain": "Nested selection",
+      "objective": "Track independent if statements after a state mutation.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "2"
+    },
+    "digits-sum": {
+      "domain": "Repeated division",
+      "objective": "Extract decimal digits using quotient and remainder.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "2"
+    },
+    "double-promote": {
+      "domain": "Mixed arithmetic",
+      "objective": "Predict promotion before division in a mixed expression.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "1"
+    },
+    "empty-inner": {
+      "domain": "Nested loops",
+      "objective": "Recognize when the inner loop starts outside its iteration range.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "2"
+    },
+    "error-access": {
+      "domain": "Encapsulation",
+      "objective": "Identify when access to a private field is illegal.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "3"
+    },
+    "error-narrow": {
+      "domain": "Assignment and conversion",
+      "objective": "Recognize loss of precision in an assignment.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "1"
+    },
+    "error-scope": {
+      "domain": "Variable scope",
+      "objective": "Identify the scope boundary of a local declaration.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "2"
+    },
+    "exclusive-range": {
+      "domain": "Selection",
+      "objective": "Apply strict and inclusive range boundaries.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "2"
+    },
+    "fill-prefix": {
+      "domain": "Array mutation",
+      "objective": "Trace forward traversal when reads can see earlier writes.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "4"
+    },
+    "first-max-tie": {
+      "domain": "Collection algorithms",
+      "objective": "Explain how a strict comparison handles tied maxima.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "4"
+    },
+    "first-position": {
+      "domain": "Array search",
+      "objective": "Interpret an algorithm that remembers the first match.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "4"
+    },
+    "for-each-copy": {
+      "domain": "Enhanced for loops",
+      "objective": "Identify why changing a primitive iteration variable leaves the array intact.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "4"
+    },
+    "glyph-index": {
+      "domain": "String traversal",
+      "objective": "Interpret the exclusive endpoint of substring.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "1"
+    },
+    "independent-state": {
+      "domain": "Instance variables",
+      "objective": "Separate state belonging to distinct instances.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "3"
+    },
+    "list-insert": {
+      "domain": "ArrayList operations",
+      "objective": "Distinguish positional insertion from replacement.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "4"
+    },
+    "list-remove-index": {
+      "domain": "ArrayList operations",
+      "objective": "Apply index movement immediately after an element is removed.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "4"
+    },
+    "list-set-return": {
+      "domain": "ArrayList operations",
+      "objective": "Interpret the difference between the old and new value of set.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "4"
+    },
+    "logical-negation": {
+      "domain": "Boolean equivalence",
+      "objective": "Apply De Morgan reasoning at a boundary.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "2"
+    },
+    "merge-two": {
+      "domain": "Recursive searching and sorting",
+      "objective": "Trace the comparison step that merges sorted runs.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "4"
+    },
+    "method-argument": {
+      "domain": "Method arguments",
+      "objective": "Evaluate argument expressions before a library call.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "1"
+    },
+    "negative-cast": {
+      "domain": "Numeric conversion",
+      "objective": "Explain truncation toward zero for negative operands.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "1"
+    },
+    "nested-marks": {
+      "domain": "Nested iteration",
+      "objective": "Count work when the inner bound depends on the outer index.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "2"
+    },
+    "numeric-cast": {
+      "domain": "Numeric conversion",
+      "objective": "Locate where an explicit cast changes the computation.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "1"
+    },
+    "object-alias": {
+      "domain": "Object state",
+      "objective": "Trace mutation through two references to one object.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "3"
+    },
+    "one-insertion-pass": {
+      "domain": "Sorting algorithms",
+      "objective": "Trace the insertion step after a sorted prefix.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "4"
+    },
+    "primitive-passing": {
+      "domain": "Parameter passing",
+      "objective": "Distinguish assignment to a parameter from assignment to a caller variable.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "3"
+    },
+    "read-only": {
+      "domain": "Accessors",
+      "objective": "Distinguish a derived return value from a stored field update.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "3"
+    },
+    "reassign-index": {
+      "domain": "For-loops",
+      "objective": "Combine an index update in the loop body with the update expression.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "2"
+    },
+    "receipt-quotient": {
+      "domain": "Primitive expressions",
+      "objective": "Distinguish integer division from conversion after evaluation.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "1"
+    },
+    "rectangular-diagonal": {
+      "domain": "Two-dimensional arrays",
+      "objective": "Index the main diagonal of a rectangular array safely.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "4"
+    },
+    "reference-array": {
+      "domain": "Arrays and references",
+      "objective": "Distinguish rebinding from modifying a referenced array.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "4"
+    },
+    "remainder-padding": {
+      "domain": "Remainder and division",
+      "objective": "Use remainder to model the next multiple.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "1"
+    },
+    "remove-reverse": {
+      "domain": "Algorithms on lists",
+      "objective": "Traverse backward to avoid skipping adjacent removals.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "4"
+    },
+    "reversal": {
+      "domain": "String algorithms",
+      "objective": "Trace reverse traversal using substring boundaries.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "2"
+    },
+    "sequence-search": {
+      "domain": "Array algorithms",
+      "objective": "Trace a binary search with a target at an upper boundary.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "4"
+    },
+    "setter-validation": {
+      "domain": "Mutator methods",
+      "objective": "Read how a validation guard limits state changes.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "3"
+    },
+    "short-circuit": {
+      "domain": "Boolean expressions",
+      "objective": "Explain why conditional evaluation can avoid division by zero.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "2"
+    },
+    "strict-update": {
+      "domain": "Compound conditions",
+      "objective": "Track a changing bound in a loop test.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "2"
+    },
+    "string-immutable": {
+      "domain": "String objects",
+      "objective": "Explain why a String method call does not mutate the receiver.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "1"
+    },
+    "substring-search": {
+      "domain": "String methods",
+      "objective": "Combine index search with a translated substring index.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "1"
+    },
+    "text-plus": {
+      "domain": "String methods and concatenation",
+      "objective": "Trace left-associated evaluation with a String operand.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "1"
+    },
+    "this-assignment": {
+      "domain": "Instance fields",
+      "objective": "Interpret this when a parameter and field share a name.",
+      "section": "Programming",
+      "skill": "Analyze Code",
+      "unit": "3"
+    }
+  },
+  "version": 1
+}
