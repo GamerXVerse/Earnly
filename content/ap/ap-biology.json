@@ -1,0 +1,1115 @@
+{
+  "exhibits": {
+    "dialysis-bags": {
+      "columns": [
+        "Bag contents",
+        "Start (g)",
+        "End (g)"
+      ],
+      "format": "table",
+      "rows": [
+        [
+          "Dilute sucrose",
+          "20",
+          "22"
+        ],
+        [
+          "Concentrated sucrose",
+          "20",
+          "25"
+        ],
+        [
+          "Distilled water",
+          "20",
+          "20"
+        ]
+      ],
+      "title": "Mass of sealed dialysis bags"
+    },
+    "grazer-change": {
+      "columns": [
+        "Fencing",
+        "Start",
+        "End"
+      ],
+      "format": "table",
+      "rows": [
+        [
+          "Open",
+          "20",
+          "12"
+        ],
+        [
+          "Grazer exclusion",
+          "20",
+          "28"
+        ]
+      ],
+      "title": "Mean shoot count per plot after two weeks"
+    },
+    "light-rates": {
+      "columns": [
+        "Illumination",
+        "Typical output (units/min)"
+      ],
+      "format": "table",
+      "rows": [
+        [
+          "Dark",
+          "0"
+        ],
+        [
+          "Low",
+          "2"
+        ],
+        [
+          "Medium",
+          "6"
+        ],
+        [
+          "High",
+          "6"
+        ]
+      ],
+      "title": "Oxygen output in a model aquatic-plant study"
+    }
+  },
+  "passages": {},
+  "questions": [
+    {
+      "difficulty": "introductory",
+      "explanation": "Adhesion causes water to wet and climb along clean glass. The molecules do not need to form covalent bonds to the surface.",
+      "id": "ap-biology-water-meniscus",
+      "key": 0,
+      "options": [
+        "Attraction between the polar water molecules and the glass surface.",
+        "Covalent bonding between neighboring water molecules.",
+        "Repulsion between water molecules and the glass.",
+        "Formation of new water molecules at the tube wall."
+      ],
+      "skill": "water-meniscus",
+      "stem": "Water rises slightly higher at the edge of a clean glass tube than at its center. Which interaction most directly explains the higher edge?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "Cis configurations introduce bends. Less orderly packing lowers the temperature at which the molecules can remain mobile.",
+      "id": "ap-biology-fat-bends",
+      "key": 0,
+      "options": [
+        "The cis double bonds bend the chains and reduce tight packing.",
+        "The cis double bonds create more ester bonds per molecule.",
+        "Unsaturated chains form longer polymers than saturated chains.",
+        "Saturated chains have a higher density of carbon–carbon double bonds."
+      ],
+      "skill": "fat-bends",
+      "stem": "Two mixtures contain triglycerides whose fatty-acid chains are the same length. One mixture has many cis double bonds, and the other has mostly saturated chains. Why is the first more likely to remain liquid at room temperature?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "A linear five-residue chain contains four peptide bonds. Hydrolysis consumes one water molecule per bond.",
+      "id": "ap-biology-peptide-cleavage",
+      "key": 0,
+      "options": [
+        "Four",
+        "Five",
+        "One",
+        "Ten"
+      ],
+      "skill": "peptide-cleavage",
+      "stem": "During complete hydrolysis of a linear chain of five amino-acid residues, how many water molecules are used to break its peptide bonds?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "Pairing aligns the second strand as 3′–TCAG–5′. Reading that strand from its 5′ end gives GACT.",
+      "id": "ap-biology-terminal-base",
+      "key": 2,
+      "options": [
+        "5′–TCAG–3′",
+        "5′–CTGA–3′",
+        "5′–GACT–3′",
+        "5′–AGUC–3′"
+      ],
+      "skill": "terminal-base",
+      "stem": "A DNA strand is written 5′–AGTC–3′. Which sequence is its complementary strand when the answer also must be written 5′ to 3′?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "The buffer limits variation in pH. It does not set temperature, enzyme concentration or the initial product amount.",
+      "id": "ap-biology-buffer-response",
+      "key": 2,
+      "options": [
+        "To make both reaction temperatures identical.",
+        "To ensure the two extracts contain exactly the same enzyme concentration.",
+        "To keep pH from becoming a competing explanation for rate differences.",
+        "To force the reaction to use the same initial quantity of product."
+      ],
+      "skill": "buffer-response",
+      "stem": "A class compares two enzyme extracts at different temperatures. Why should the mixtures contain the same buffer?"
+    },
+    {
+      "difficulty": "intermediate",
+      "exhibit": "dialysis-bags",
+      "explanation": "The concentrated sucrose bag gained 5 g, more than the other bags. Water is the only substance that crosses the membrane.",
+      "id": "ap-biology-dialysis-bags",
+      "key": 3,
+      "options": [
+        "Dilute sucrose",
+        "Distilled water",
+        "All had equal net transfer.",
+        "Concentrated sucrose"
+      ],
+      "skill": "dialysis-bags",
+      "stem": "Each bag is placed in distilled water. The membrane passes water but not sucrose. Which bag had the largest net transfer of water into it?"
+    },
+    {
+      "difficulty": "introductory",
+      "explanation": "The Golgi modifies and sorts proteins received from the endoplasmic reticulum before secretory vesicles carry them onward.",
+      "id": "ap-biology-secretory-route",
+      "key": 2,
+      "options": [
+        "Centrosome",
+        "Nucleolus",
+        "Golgi apparatus",
+        "Smooth endoplasmic reticulum"
+      ],
+      "skill": "secretory-route",
+      "stem": "A cell makes a protein for secretion through the conventional endomembrane pathway. Which structure normally modifies and sorts it before export vesicles deliver it?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "A cube's ratio is 6 divided by its side length. The two ratios are 3 and 1, respectively.",
+      "id": "ap-biology-surface-cubes",
+      "key": 2,
+      "options": [
+        "The larger cube has three times as much surface area per unit volume.",
+        "The two ratios are equal because both cubes have six faces.",
+        "The smaller cube has three times as much surface area per unit volume.",
+        "The smaller cube has nine times as much surface area per unit volume."
+      ],
+      "skill": "surface-cubes",
+      "stem": "Two model cells are cubes with sides of 2 and 6 units. If permeability and external concentrations are identical, which statement about surface area per unit volume is correct?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "At high glucose concentrations the available carriers can be occupied nearly all the time, limiting further increases in rate.",
+      "id": "ap-biology-carrier-plateau",
+      "key": 2,
+      "options": [
+        "More glucose causes all bilayer lipids to stop moving.",
+        "The carrier converts glucose to a molecule that cannot cross the membrane.",
+        "A finite number of carriers reaches a maximum transport rate.",
+        "Transport must stop whenever there is a concentration difference."
+      ],
+      "skill": "carrier-plateau",
+      "stem": "Glucose influx rises with external glucose concentration, then plateaus. A treatment that selectively removes a glucose carrier eliminates almost all influx. What best explains the plateau before treatment?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "This cotransporter couples transport to sodium's gradient. ATP can support the gradient through a separate pump, but it is not the cotransporter's direct energy source.",
+      "id": "ap-biology-sodium-gradient",
+      "key": 2,
+      "options": [
+        "The cotransporter hydrolyzes ATP faster to replace the gradient.",
+        "The solute's uphill movement must increase.",
+        "The cotransporter loses its driving gradient for uphill solute movement.",
+        "The lipid bilayer becomes permeable to both molecules."
+      ],
+      "skill": "sodium-gradient",
+      "stem": "A sodium–solute cotransporter normally moves solute uphill as sodium moves downhill. If the sodium gradient disappears while ATP remains available, what happens directly?"
+    },
+    {
+      "difficulty": "intermediate",
+      "exhibit": "light-rates",
+      "explanation": "A single-factor change in available carbon dioxide tests that possible limitation without confounding light or temperature.",
+      "id": "ap-biology-light-rates",
+      "key": 2,
+      "options": [
+        "Increase light and temperature together.",
+        "Compare an illuminated plant with a dark container lacking any plant.",
+        "Vary dissolved carbon dioxide while holding high light and temperature constant.",
+        "Change plant mass and dissolved carbon dioxide together."
+      ],
+      "skill": "light-rates",
+      "stem": "Identical submerged plant samples were tested at the four light levels shown. Which follow-up best tests whether carbon dioxide availability limits output at high light?"
+    },
+    {
+      "difficulty": "introductory",
+      "explanation": "Oxygen accepts electrons at the end of the chain and combines with protons to form water.",
+      "id": "ap-biology-oxidation-acceptor",
+      "key": 3,
+      "options": [
+        "It donates carbon atoms to the citric acid cycle.",
+        "It directly phosphorylates ADP without a protein.",
+        "It splits glucose in the cytosol.",
+        "It accepts electrons and participates in forming water."
+      ],
+      "skill": "oxidation-acceptor",
+      "stem": "What is the direct role of oxygen at the end of the aerobic mitochondrial electron transport chain?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "Under the simple competitive model, sufficient substrate can overcome competition and approach the same maximum. A lower maximum is evidence against that model alone.",
+      "id": "ap-biology-noncompetitive-model",
+      "key": 2,
+      "options": [
+        "The inhibitor must bind only the active site.",
+        "The inhibitor necessarily increases enzyme concentration.",
+        "The observations are inconsistent with a purely competitive inhibitor under the simple model.",
+        "The treated enzyme has the same maximal rate as the untreated enzyme."
+      ],
+      "skill": "noncompetitive-model",
+      "stem": "A reversible inhibitor lowers an enzyme's maximal initial rate. Increasing substrate enough to saturate the untreated enzyme does not restore the untreated maximal rate. Which conclusion is supported by these data?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "Proton leakage dissipates the electrochemical gradient across the inner membrane, weakening the force that drives ATP synthase.",
+      "id": "ap-biology-gradient-loss",
+      "key": 0,
+      "options": [
+        "Less ATP synthesis driven by the proton gradient.",
+        "More ATP production because ions bypass ATP synthase.",
+        "No ATP effect because the proton gradient is on the outer membrane.",
+        "More ATP synthesis regardless of proton location."
+      ],
+      "skill": "gradient-loss",
+      "stem": "A controlled model makes the inner mitochondrial membrane more permeable to protons while leaving electron transport and the ATP synthase protein intact. What immediate effect is expected?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "Carbon fixation and its downstream reduction and regeneration steps depend on ATP and reducing equivalents from NADPH.",
+      "id": "ap-biology-chemical-storage",
+      "key": 2,
+      "options": [
+        "NADPH is the carbon source for the fixed carbohydrate.",
+        "ATP is the enzyme that binds carbon dioxide.",
+        "The cycle needs ATP for energy and NADPH for reducing power.",
+        "The light reactions normally release the carbohydrate used as the cycle's only substrate."
+      ],
+      "skill": "chemical-storage",
+      "stem": "If light reactions stop supplying ATP and NADPH while carbon dioxide remains available, why does sustained carbon fixation slow?"
+    },
+    {
+      "difficulty": "introductory",
+      "explanation": "The matching receptor recognizes the peptide and initiates intracellular signaling. Exposure to a signal alone does not ensure reception.",
+      "id": "ap-biology-signal-receptor",
+      "key": 1,
+      "options": [
+        "The two tissues receiving different numbers of peptide atoms per molecule.",
+        "Presence of the matching receptor.",
+        "Absence of a plasma membrane in the unresponsive tissue.",
+        "Conversion of the peptide into DNA in the responding tissue."
+      ],
+      "skill": "signal-receptor",
+      "stem": "Cells from two tissues encounter the same extracellular peptide. Only one tissue expresses the peptide's receptor. Which feature most directly explains why only that tissue initiates the receptor-mediated response?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "An amplified step yields multiple downstream products per upstream activation.",
+      "id": "ap-biology-amplification",
+      "key": 0,
+      "options": [
+        "One receptor's activity produces many downstream messenger molecules.",
+        "The messenger is eventually degraded.",
+        "The receptor and the signal have complementary shapes.",
+        "The cell contains multiple kinds of membrane lipid."
+      ],
+      "skill": "amplification",
+      "stem": "One activated receptor activates 12 enzyme molecules. Each activated enzyme turns over many second-messenger substrates. Which feature specifically demonstrates amplification?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "A functional checkpoint allows time for repair or other responses. Losing the delay can let damaged cells proceed prematurely.",
+      "id": "ap-biology-dna-checkpoint",
+      "key": 1,
+      "options": [
+        "All cells immediately repair every DNA lesion.",
+        "Some cells enter later stages before their damaged DNA is repaired.",
+        "Replication can no longer initiate in any cell.",
+        "The number of chromosomes must double each time the checkpoint is disabled."
+      ],
+      "skill": "dna-checkpoint",
+      "stem": "What is one likely consequence of disabling a checkpoint that normally delays cell-cycle progression after DNA damage?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "Feedback is negative when the response opposes the initiating change. Here the response increases S after S has fallen.",
+      "id": "ap-biology-negative-feedback",
+      "key": 3,
+      "options": [
+        "The gland always produces less secretion after receiving any signal.",
+        "The original change and the response both lower S.",
+        "The signal is transferred between two cells instead of within one.",
+        "The downstream response reverses the change that triggered it."
+      ],
+      "skill": "negative-feedback",
+      "stem": "A model gland increases output when circulating substance S falls. The gland's secretion drives S back toward its initial concentration. What makes this negative feedback?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "Alignment is the hallmark of metaphase. Separation of sister chromatids starts in anaphase.",
+      "id": "ap-biology-spindle-phase",
+      "key": 1,
+      "options": [
+        "Anaphase",
+        "Metaphase",
+        "Telophase",
+        "Cytokinesis"
+      ],
+      "skill": "spindle-phase",
+      "stem": "Chromosomes have aligned at the middle of a dividing cell, and spindle attachments are being checked. Sister chromatids have yet to separate. Which phase is described?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "Both homologs travel together in the first division. The second division separates sisters but leaves descendants of one cell with two copies and the other descendants without a copy.",
+      "id": "ap-biology-nondisjunction",
+      "key": 1,
+      "options": [
+        "One extra, one missing, and two normal.",
+        "Two with an extra copy and two missing a copy.",
+        "Four normal gametes.",
+        "Two normal gametes and two missing both copies of every chromosome."
+      ],
+      "skill": "nondisjunction",
+      "stem": "The homologs of one chromosome fail to separate in meiosis I, but sister chromatids separate normally in meiosis II. What four gametes result for that chromosome?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "A recessive partner supplies only recessive alleles. If the unknown parent supplies the recessive allele, some offspring express the recessive phenotype.",
+      "id": "ap-biology-test-cross",
+      "key": 2,
+      "options": [
+        "Cross it with a known homozygous dominant plant.",
+        "Cross two known homozygous dominant plants.",
+        "Cross the purple plant with a homozygous recessive plant.",
+        "Cross two known recessive plants without using the purple plant."
+      ],
+      "skill": "test-cross",
+      "stem": "In a plant with complete dominance, which cross can distinguish a heterozygous purple plant from a homozygous dominant purple plant?"
+    },
+    {
+      "difficulty": "introductory",
+      "explanation": "Both alleles' products are present and separately observable. An intermediate trait would point toward incomplete dominance instead.",
+      "id": "ap-biology-codominance",
+      "key": 3,
+      "options": [
+        "Incomplete dominance",
+        "Complete dominance",
+        "Epistasis as a necessary explanation",
+        "Codominance"
+      ],
+      "skill": "codominance",
+      "stem": "A heterozygote displays both parental surface antigens, with each antigen distinguishable in an assay. Which inheritance pattern best describes those antigens?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "A 15% recombinant fraction is below the 50% expectation for independent assortment and above the zero expected without recombination.",
+      "id": "ap-biology-linkage",
+      "key": 2,
+      "options": [
+        "The loci assort independently, requiring all observed classes to be near 25%.",
+        "Both loci always segregate together without recombination.",
+        "The loci are linked, with recombinant offspring produced by crossing over.",
+        "The two common classes are evidence that the alleles never separate during meiosis."
+      ],
+      "skill": "linkage",
+      "stem": "A doubly heterozygous parent is testcrossed; about 42%, 43%, 8% and 7% of offspring fall into the four classes. The first two classes carry the parental allele combinations. What best explains the result?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "A heterozygote cross makes a homozygous recessive genotype with probability one quarter for each independent offspring. Earlier outcomes do not change that value.",
+      "id": "ap-biology-independent-families",
+      "key": 3,
+      "options": [
+        "1/16",
+        "3/4",
+        "1",
+        "1/4"
+      ],
+      "skill": "independent-families",
+      "stem": "Two heterozygous parents have three offspring with a recessive phenotype. Assuming independent offspring genotypes, what is the probability the fourth also has that phenotype?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "RNA polymerase reads the DNA template in the 3′ to 5′ direction and adds complementary RNA bases including U instead of T.",
+      "id": "ap-biology-template-reading",
+      "key": 0,
+      "options": [
+        "5′–AUG CCU–3′",
+        "5′–UAC GGA–3′",
+        "5′–ATG CCT–3′",
+        "5′–AGG CAU–3′"
+      ],
+      "skill": "template-reading",
+      "stem": "Which RNA sequence can be copied directly from the DNA template 3′–TAC GGA–5′, assuming no processing?"
+    },
+    {
+      "difficulty": "introductory",
+      "explanation": "Splicing removes intronic RNA and ligates exons into the mature transcript.",
+      "id": "ap-biology-splicing",
+      "key": 0,
+      "options": [
+        "It is removed while neighboring exons are joined.",
+        "It becomes the amino-terminal region of the protein.",
+        "It is copied directly into a DNA chromosome by a ribosome.",
+        "It is replaced by an intact second gene from another chromosome."
+      ],
+      "skill": "splicing",
+      "stem": "What normally happens to an intron during nuclear processing of a eukaryotic pre-mRNA?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "The codon remains synonymous for phenylalanine. That supports an unchanged residue, without making broader claims about expression.",
+      "id": "ap-biology-silent-change",
+      "key": 1,
+      "options": [
+        "A premature stop codon terminates the protein.",
+        "The substitution does not change the amino acid at that codon.",
+        "The ribosome will skip the remaining reading frame.",
+        "Every aspect of gene expression is guaranteed unchanged."
+      ],
+      "skill": "silent-change",
+      "stem": "A coding substitution changes an mRNA codon from UUU to UUC. Both codons specify phenylalanine. Which immediate prediction is justified?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "A targeted contrast that varies methylation and measures expression tests whether the mark contributes rather than merely correlates.",
+      "id": "ap-biology-epigenetic-data",
+      "key": 0,
+      "options": [
+        "Change methylation at that region while holding the DNA sequence and other conditions fixed, then measure expression.",
+        "Sequence more copies from the highly expressed population only.",
+        "Compare methylation of an unrelated chromosome without measuring expression.",
+        "Change the cell type and the promoter sequence at the same time."
+      ],
+      "skill": "epigenetic-data",
+      "stem": "Two cell populations have the same DNA sequence near a gene but differ in both expression and local DNA methylation. Which experiment most directly tests whether the methylation contributes to the expression difference?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "Removing the initiation region should depress production of new transcripts even though the coding region remains present.",
+      "id": "ap-biology-promoter-loss",
+      "key": 1,
+      "options": [
+        "A different amino acid replaces every residue but RNA stays unchanged.",
+        "The amount of newly transcribed reporter RNA falls sharply.",
+        "The reporter coding region becomes longer.",
+        "The ribosome begins to synthesize reporter RNA from protein."
+      ],
+      "skill": "promoter-loss",
+      "stem": "In a simplified reporter system, investigators delete the only promoter while retaining the reporter's coding region and all downstream DNA. Which immediate result best supports the promoter's proposed role?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "Random sampling in a small founding group can change starting allele frequencies even without a fitness difference.",
+      "id": "ap-biology-founder",
+      "key": 1,
+      "options": [
+        "Selection favoring the neutral allele on the mainland.",
+        "A founder effect from sampling few individuals.",
+        "A required new mutation in every island plant.",
+        "Migration always making the populations identical."
+      ],
+      "skill": "founder",
+      "stem": "A few seeds carried to an unoccupied island establish a population. A neutral allele that is rare on the mainland is common among the seeds and among island descendants. Which mechanism best explains the starting difference?"
+    },
+    {
+      "difficulty": "introductory",
+      "explanation": "Fitness concerns relative contribution to later generations. Body size and lifespan are relevant only when they alter that contribution.",
+      "id": "ap-biology-reproductive-success",
+      "key": 3,
+      "options": [
+        "Individuals with a trait are always larger as adults.",
+        "Individuals are older when first measured.",
+        "Individuals have a higher body mass with identical contributions to the next generation.",
+        "Individuals with a trait leave a greater average number of surviving reproductive offspring."
+      ],
+      "skill": "reproductive-success",
+      "stem": "Which observation most directly shows higher evolutionary fitness in a particular environment?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "The other allele has frequency 0.8. Twice the product 0.8 × 0.2 gives 0.32.",
+      "id": "ap-biology-hardy-baseline",
+      "key": 2,
+      "options": [
+        "0.04",
+        "0.16",
+        "0.32",
+        "0.64"
+      ],
+      "skill": "hardy-baseline",
+      "stem": "In a population meeting Hardy–Weinberg assumptions, the frequency of a recessive allele is 0.2. What frequency of heterozygotes is expected?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "A and B meet at a node inside their own branch. Their shared node with C is farther back in the tree.",
+      "id": "ap-biology-common-ancestor",
+      "key": 0,
+      "options": [
+        "A shares a more recent common ancestor with B than with C.",
+        "A evolved directly from living B.",
+        "C must have a higher mutation rate than D.",
+        "A is older than each of the other species."
+      ],
+      "skill": "common-ancestor",
+      "stem": "A rooted tree is written ((A,B),(C,D)). Which statement follows from the branching order alone?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "Limited pollen exchange and low hybrid viability indicate possible barriers before and after mating. Color alone need not restrict gene flow.",
+      "id": "ap-biology-divergence",
+      "key": 2,
+      "options": [
+        "When grown separately, one population grows taller.",
+        "Both populations synthesize similar pigments.",
+        "When grown together with pollinators, they exchange very little pollen and rarely form viable hybrids.",
+        "A single flower changes color as it matures."
+      ],
+      "skill": "divergence",
+      "stem": "Two populations have different flower colors. Which added observation gives stronger evidence for reproductive isolation than color alone?"
+    },
+    {
+      "difficulty": "intermediate",
+      "exhibit": "grazer-change",
+      "explanation": "The final shoot count is lower in the open plots, despite equal starting counts. The experiment measured shoot abundance in the study plots, not diversity everywhere.",
+      "id": "ap-biology-grazer-change",
+      "key": 1,
+      "options": [
+        "Fencing raised the initial shoot count in every plot.",
+        "Grazer access was associated with lower final shoot abundance.",
+        "All herbivores in every meadow reduce diversity.",
+        "The data show the animals increased final shoot counts."
+      ],
+      "skill": "grazer-change",
+      "stem": "In a hypothetical meadow study the fencing allowed the same light in both treatments and differed in access for large grazers. Which conclusion is best supported within these plots?"
+    },
+    {
+      "difficulty": "introductory",
+      "explanation": "Only some lower-level energy enters new consumer biomass. Respiration releases heat and unconsumed or unassimilated material also limits transfer.",
+      "id": "ap-biology-energy-transfer",
+      "key": 3,
+      "options": [
+        "Energy can be destroyed only by top consumers.",
+        "All consumed material becomes new consumer biomass.",
+        "Predators create energy when they digest prey.",
+        "Organisms use energy in metabolism and release heat, and some biomass is never consumed."
+      ],
+      "skill": "energy-transfer",
+      "stem": "Why does the energy available for biomass generally decline from one trophic level to the next?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "Competition per individual increases as more birds use the limited nest sites, reducing growth at high density.",
+      "id": "ap-biology-density-dependence",
+      "key": 0,
+      "options": [
+        "As nesting density rises, competition for the same limited nest sites lowers fledgling production per adult.",
+        "A late frost kills a similar fraction in sparsely and densely occupied sites.",
+        "A landslide clears one slope regardless of bird abundance.",
+        "Day length changes with season throughout the habitat."
+      ],
+      "skill": "density-dependence",
+      "stem": "Which observation best indicates density-dependent population regulation?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "An input–output comparison adjusted for flow measures removal by the system itself, whereas visual composition is an indirect proxy.",
+      "id": "ap-biology-recovery-function",
+      "key": 0,
+      "options": [
+        "Compare nutrient inputs and outputs per unit water flow under comparable conditions.",
+        "Count only the number of colors visible in vegetation.",
+        "Record the age of the fence at the wetland border.",
+        "Measure air pressure at a distant site."
+      ],
+      "skill": "recovery-function",
+      "stem": "Which measurement would directly test recovery of a wetland's nutrient-removal function after disturbance?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "A factorial design allows a comparison of day lengths at each temperature, separating the two effects and allowing interaction.",
+      "id": "ap-biology-behavior-cue",
+      "key": 3,
+      "options": [
+        "Use long days only in warm conditions and short days only in cool conditions.",
+        "Measure flowering once in a single wild plot.",
+        "Change temperature and soil at once while leaving day length unmeasured.",
+        "Cross short and long day lengths with cool and warm settings and compare flowering time under all four combinations."
+      ],
+      "skill": "behavior-cue",
+      "stem": "Researchers suspect a seasonal change in day length cues earlier flowering. Which design best distinguishes that hypothesis from a temperature effect?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "The two layers shield nonpolar tails from water, while their hydrophilic heads interact with it.",
+      "id": "ap-biology-complement-lipid",
+      "key": 1,
+      "options": [
+        "Hydrophobic tails face the water on both sides and the polar heads meet inside.",
+        "Polar heads face the surrounding water, and hydrophobic tails cluster inside.",
+        "Polar heads and tails distribute uniformly in water because both are strongly charged.",
+        "The phospholipids must form permanent covalent links between their tails first."
+      ],
+      "skill": "complement-lipid",
+      "stem": "Which arrangement explains why phospholipids can form a stable bilayer surrounded by water on both sides?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "Independent genetic material and bacterial-like translation machinery are expected from organelles descended from bacteria.",
+      "id": "ap-biology-organelle-origin",
+      "key": 1,
+      "options": [
+        "They are surrounded by aqueous cytoplasm and help store energy.",
+        "They have their own circular DNA and bacterial-like ribosomes.",
+        "They contain both water and lipids, as do other organelles.",
+        "They increase in number only in photosynthetic tissues."
+      ],
+      "skill": "organelle-origin",
+      "stem": "Which paired observations most directly support bacterial ancestry for chloroplasts?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "pH changes the protonation and interactions of chemical groups, which can change binding or catalysis without hydrolyzing the protein.",
+      "id": "ap-biology-ph-optimum",
+      "key": 2,
+      "options": [
+        "All peptide bonds must be hydrolyzed before activity can decline.",
+        "Cooling decreases molecular motion between the enzyme and substrate.",
+        "Changed protonation of active-site groups alters their interactions with the substrate.",
+        "The lower pH necessarily removes half the substrate molecules."
+      ],
+      "skill": "ph-optimum",
+      "stem": "An enzyme's reaction slows as pH moves from 7 to 4 at constant temperature and substrate concentration. What mechanism could account for the change?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "S phase replicates DNA into sister chromatids. Before they segregate, the paired sisters count as a single duplicated chromosome per centromere unit.",
+      "id": "ap-biology-checkpoint-contents",
+      "key": 2,
+      "options": [
+        "The number of chromosome sets doubles and the DNA amount stays fixed.",
+        "Both DNA amount and chromosome number fall by half.",
+        "DNA amount doubles while chromosome number, counted by centromeres before separation, stays the same.",
+        "Chromosome number doubles because the cell has undergone cytokinesis."
+      ],
+      "skill": "checkpoint-contents",
+      "stem": "Cells with two sets of chromosomes are measured immediately before S phase and again in G2. What changes between those points in a typical cycle?"
+    },
+    {
+      "difficulty": "introductory",
+      "explanation": "The two homologs separate during meiosis I, and a normal final gamete contains one chromosome from that pair.",
+      "id": "ap-biology-segregation-alleles",
+      "key": 2,
+      "options": [
+        "One allele is always chemically destroyed before meiosis.",
+        "Both alleles enter the gamete and the dominant allele hides the other physically.",
+        "The homologous chromosomes bearing the two alleles segregate into different daughter cells in meiosis I.",
+        "Crossing over removes every allele from one homolog at that locus."
+      ],
+      "skill": "segregation-alleles",
+      "stem": "A heterozygous organism undergoes normal meiosis. Assume no crossover between an autosomal locus and its centromere. Why does a gamete receive only one of the two alleles at that locus?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "Equal genomic sequences and different transcript patterns support differential expression. The observations alone do not identify the regulatory mechanism.",
+      "id": "ap-biology-cell-specific-rna",
+      "key": 2,
+      "options": [
+        "The inactive tissue necessarily lacks the gene.",
+        "Detectable messenger RNA proves the tissues have identical phenotypes.",
+        "The two tissues can express the same gene differently.",
+        "Cells must use two genetic codes to explain the difference."
+      ],
+      "skill": "cell-specific-rna",
+      "stem": "Two tissues from the same individual have the same genomic sequence at a pigment gene. Only one tissue has detectable messenger RNA from it. Which interpretation best follows?"
+    },
+    {
+      "difficulty": "intermediate",
+      "explanation": "Independent origins of features that serve similar functions are consistent with evolutionary convergence.",
+      "id": "ap-biology-analogous-wings",
+      "key": 0,
+      "options": [
+        "Convergent evolution under similar functional demands.",
+        "Inheritance of the wings from their most recent common ancestor.",
+        "Gene flow between the insect and bird populations.",
+        "Genetic drift requiring identical wing anatomy."
+      ],
+      "skill": "analogous-wings",
+      "stem": "An insect and a bird both fly using wings. Their wing structures developed independently from different tissues. What process best explains similarity in function here?"
+    },
+    {
+      "difficulty": "introductory",
+      "explanation": "With no immigration or emigration, add births and subtract deaths, which gives 80 + 23 − 15 = 88.",
+      "id": "ap-biology-population-net",
+      "key": 0,
+      "options": [
+        "88",
+        "72",
+        "118",
+        "103"
+      ],
+      "skill": "population-net",
+      "stem": "A closed pond population begins with 80 individuals. During the census interval 23 are born and 15 die. What is the final population size?"
+    },
+    {
+      "difficulty": "advanced",
+      "explanation": "The matched observation and temporal sequence support phosphorus as a plausible explanation. The result applies to the studied conditions.",
+      "id": "ap-biology-nutrient-evidence",
+      "key": 2,
+      "options": [
+        "Phosphorus always lowers algal biomass in freshwater.",
+        "Every pond will respond identically to any amount of phosphorus.",
+        "The phosphorus pulse is a plausible cause of the rise under the observed conditions.",
+        "Algal biomass must have risen before the phosphorus entered the pond."
+      ],
+      "skill": "nutrient-evidence",
+      "stem": "Two similar ponds were monitored for a month before one received a pulse of dissolved phosphorus. In the following week only that pond experienced a sharp rise in algal biomass. Which conclusion fits the evidence?"
+    }
+  ],
+  "skills": {
+    "amplification": {
+      "domain": "Signal Transduction",
+      "objective": "Identify amplification at a step in a signaling cascade.",
+      "section": "Biology",
+      "skill": "Visual Representations",
+      "unit": "4"
+    },
+    "analogous-wings": {
+      "domain": "Common Ancestry",
+      "objective": "Distinguish convergent traits from a homologous origin.",
+      "section": "Biology",
+      "skill": "Concept Explanation",
+      "unit": "7"
+    },
+    "behavior-cue": {
+      "domain": "Responses to the Environment",
+      "objective": "Design a test that separates a cue from temperature effects.",
+      "section": "Biology",
+      "skill": "Questions and Methods",
+      "unit": "8"
+    },
+    "buffer-response": {
+      "domain": "Properties of Water",
+      "objective": "Explain the role of buffer in an investigation.",
+      "section": "Biology",
+      "skill": "Questions and Methods",
+      "unit": "1"
+    },
+    "carrier-plateau": {
+      "domain": "Facilitated Diffusion",
+      "objective": "Interpret saturation in transport through a membrane protein.",
+      "section": "Biology",
+      "skill": "Argumentation",
+      "unit": "2"
+    },
+    "cell-specific-rna": {
+      "domain": "Cell Specialization",
+      "objective": "Infer differential expression from transcription evidence.",
+      "section": "Biology",
+      "skill": "Argumentation",
+      "unit": "6"
+    },
+    "checkpoint-contents": {
+      "domain": "Cell Cycle",
+      "objective": "Relate DNA content to replication across phases.",
+      "section": "Biology",
+      "skill": "Visual Representations",
+      "unit": "4"
+    },
+    "chemical-storage": {
+      "domain": "Photosynthesis",
+      "objective": "Connect light reactions to carbon fixation.",
+      "section": "Biology",
+      "skill": "Concept Explanation",
+      "unit": "3"
+    },
+    "codominance": {
+      "domain": "Non-Mendelian Genetics",
+      "objective": "Distinguish simultaneous expression from an intermediate phenotype.",
+      "section": "Biology",
+      "skill": "Concept Explanation",
+      "unit": "5"
+    },
+    "common-ancestor": {
+      "domain": "Phylogeny",
+      "objective": "Interpret relatedness using most recent shared ancestry.",
+      "section": "Biology",
+      "skill": "Visual Representations",
+      "unit": "7"
+    },
+    "complement-lipid": {
+      "domain": "Properties of Biological Macromolecules",
+      "objective": "Relate amphipathic structure to assembly in water.",
+      "section": "Biology",
+      "skill": "Concept Explanation",
+      "unit": "1"
+    },
+    "density-dependence": {
+      "domain": "Density and Population Growth",
+      "objective": "Recognize a population limit whose effect varies with density.",
+      "section": "Biology",
+      "skill": "Concept Explanation",
+      "unit": "8"
+    },
+    "dialysis-bags": {
+      "domain": "Tonicity and Osmoregulation",
+      "objective": "Interpret mass changes in an osmosis model.",
+      "section": "Biology",
+      "skill": "Representing and Describing Data",
+      "unit": "2"
+    },
+    "divergence": {
+      "domain": "Speciation",
+      "objective": "Identify evidence for reproductive isolation.",
+      "section": "Biology",
+      "skill": "Argumentation",
+      "unit": "7"
+    },
+    "dna-checkpoint": {
+      "domain": "Regulation of Cell Cycle",
+      "objective": "Relate a checkpoint to DNA integrity before division.",
+      "section": "Biology",
+      "skill": "Concept Explanation",
+      "unit": "4"
+    },
+    "energy-transfer": {
+      "domain": "Energy Flow Through Ecosystems",
+      "objective": "Trace why less energy reaches higher trophic levels.",
+      "section": "Biology",
+      "skill": "Concept Explanation",
+      "unit": "8"
+    },
+    "epigenetic-data": {
+      "domain": "Regulation of Gene Expression",
+      "objective": "Design a comparison that separates a regulatory mark from sequence differences.",
+      "section": "Biology",
+      "skill": "Questions and Methods",
+      "unit": "6"
+    },
+    "fat-bends": {
+      "domain": "Properties of Biological Macromolecules",
+      "objective": "Relate bond configuration to lipid packing.",
+      "section": "Biology",
+      "skill": "Concept Explanation",
+      "unit": "1"
+    },
+    "founder": {
+      "domain": "Population Genetics",
+      "objective": "Distinguish founder effects from selection.",
+      "section": "Biology",
+      "skill": "Concept Explanation",
+      "unit": "7"
+    },
+    "gradient-loss": {
+      "domain": "Cellular Respiration",
+      "objective": "Connect membrane gradients to ATP synthesis.",
+      "section": "Biology",
+      "skill": "Concept Explanation",
+      "unit": "3"
+    },
+    "grazer-change": {
+      "domain": "Community Ecology",
+      "objective": "Distinguish an observed treatment effect from claims about a broad environment.",
+      "section": "Biology",
+      "skill": "Argumentation",
+      "unit": "8"
+    },
+    "hardy-baseline": {
+      "domain": "Hardy-Weinberg Equilibrium",
+      "objective": "Apply an equilibrium allele-frequency model.",
+      "section": "Biology",
+      "skill": "Statistical Tests and Data Analysis",
+      "unit": "7"
+    },
+    "independent-families": {
+      "domain": "Mendelian Genetics",
+      "objective": "Distinguish independent offspring events from expected proportions.",
+      "section": "Biology",
+      "skill": "Statistical Tests and Data Analysis",
+      "unit": "5"
+    },
+    "light-rates": {
+      "domain": "Photosynthesis",
+      "objective": "Use a plateau to propose a testable alternative limitation.",
+      "section": "Biology",
+      "skill": "Argumentation",
+      "unit": "3"
+    },
+    "linkage": {
+      "domain": "Non-Mendelian Genetics",
+      "objective": "Use offspring proportions to explain physical linkage.",
+      "section": "Biology",
+      "skill": "Argumentation",
+      "unit": "5"
+    },
+    "negative-feedback": {
+      "domain": "Feedback",
+      "objective": "Identify a response that opposes the original perturbation.",
+      "section": "Biology",
+      "skill": "Argumentation",
+      "unit": "4"
+    },
+    "noncompetitive-model": {
+      "domain": "Enzymes",
+      "objective": "Use maximal-rate evidence to evaluate an inhibition model.",
+      "section": "Biology",
+      "skill": "Argumentation",
+      "unit": "3"
+    },
+    "nondisjunction": {
+      "domain": "Meiosis",
+      "objective": "Contrast gamete patterns after nondisjunction in meiosis I and II.",
+      "section": "Biology",
+      "skill": "Visual Representations",
+      "unit": "5"
+    },
+    "nutrient-evidence": {
+      "domain": "Disruptions to Ecosystems",
+      "objective": "Use a matched comparison to connect resource inputs and community response.",
+      "section": "Biology",
+      "skill": "Argumentation",
+      "unit": "8"
+    },
+    "organelle-origin": {
+      "domain": "Origins of Cell Compartmentalization",
+      "objective": "Evaluate evidence for endosymbiotic ancestry.",
+      "section": "Biology",
+      "skill": "Argumentation",
+      "unit": "2"
+    },
+    "oxidation-acceptor": {
+      "domain": "Cellular Respiration",
+      "objective": "Identify the terminal electron acceptor in aerobic respiration.",
+      "section": "Biology",
+      "skill": "Concept Explanation",
+      "unit": "3"
+    },
+    "peptide-cleavage": {
+      "domain": "Structure of Biological Macromolecules",
+      "objective": "Distinguish hydrolysis from dehydration reactions.",
+      "section": "Biology",
+      "skill": "Concept Explanation",
+      "unit": "1"
+    },
+    "ph-optimum": {
+      "domain": "Environmental Impacts on Enzyme Function",
+      "objective": "Explain changes in enzyme activity without equating pH with temperature.",
+      "section": "Biology",
+      "skill": "Concept Explanation",
+      "unit": "3"
+    },
+    "population-net": {
+      "domain": "Population Ecology",
+      "objective": "Apply a closed-population accounting model.",
+      "section": "Biology",
+      "skill": "Statistical Tests and Data Analysis",
+      "unit": "8"
+    },
+    "promoter-loss": {
+      "domain": "Regulation of Gene Expression",
+      "objective": "Predict transcript changes after removal of a regulatory DNA region.",
+      "section": "Biology",
+      "skill": "Argumentation",
+      "unit": "6"
+    },
+    "recovery-function": {
+      "domain": "Disruptions to Ecosystems",
+      "objective": "Measure an ecosystem process separately from species presence.",
+      "section": "Biology",
+      "skill": "Questions and Methods",
+      "unit": "8"
+    },
+    "reproductive-success": {
+      "domain": "Natural Selection",
+      "objective": "Apply reproductive fitness rather than strength or lifespan.",
+      "section": "Biology",
+      "skill": "Concept Explanation",
+      "unit": "7"
+    },
+    "secretory-route": {
+      "domain": "Cell Structure and Function",
+      "objective": "Trace processing and export of a secreted protein.",
+      "section": "Biology",
+      "skill": "Concept Explanation",
+      "unit": "2"
+    },
+    "segregation-alleles": {
+      "domain": "Mendelian Genetics",
+      "objective": "Connect the segregation of alleles to homolog movement.",
+      "section": "Biology",
+      "skill": "Concept Explanation",
+      "unit": "5"
+    },
+    "signal-receptor": {
+      "domain": "Signal Transduction",
+      "objective": "Explain specificity in a cellular response.",
+      "section": "Biology",
+      "skill": "Concept Explanation",
+      "unit": "4"
+    },
+    "silent-change": {
+      "domain": "Mutations",
+      "objective": "Use degeneracy of the genetic code to explain a substitution.",
+      "section": "Biology",
+      "skill": "Concept Explanation",
+      "unit": "6"
+    },
+    "sodium-gradient": {
+      "domain": "Active Transport",
+      "objective": "Distinguish primary from secondary active transport.",
+      "section": "Biology",
+      "skill": "Concept Explanation",
+      "unit": "2"
+    },
+    "spindle-phase": {
+      "domain": "Cell Cycle",
+      "objective": "Distinguish attachment from separation during mitosis.",
+      "section": "Biology",
+      "skill": "Visual Representations",
+      "unit": "4"
+    },
+    "splicing": {
+      "domain": "Transcription and RNA Processing",
+      "objective": "Distinguish splicing products from translation products.",
+      "section": "Biology",
+      "skill": "Concept Explanation",
+      "unit": "6"
+    },
+    "surface-cubes": {
+      "domain": "Cell Size",
+      "objective": "Use surface-area-to-volume scaling to reason about exchange.",
+      "section": "Biology",
+      "skill": "Visual Representations",
+      "unit": "2"
+    },
+    "template-reading": {
+      "domain": "DNA and RNA Structure",
+      "objective": "Infer an RNA sequence from an oriented DNA template.",
+      "section": "Biology",
+      "skill": "Concept Explanation",
+      "unit": "6"
+    },
+    "terminal-base": {
+      "domain": "Nucleic Acids",
+      "objective": "Connect complementarity with strand orientation.",
+      "section": "Biology",
+      "skill": "Visual Representations",
+      "unit": "1"
+    },
+    "test-cross": {
+      "domain": "Mendelian Genetics",
+      "objective": "Design a cross to distinguish two possible genotypes.",
+      "section": "Biology",
+      "skill": "Questions and Methods",
+      "unit": "5"
+    },
+    "water-meniscus": {
+      "domain": "Properties of Water",
+      "objective": "Connect water polarity to observable behavior.",
+      "section": "Biology",
+      "skill": "Concept Explanation",
+      "unit": "1"
+    }
+  },
+  "version": 1
+}
