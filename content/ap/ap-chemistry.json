@@ -1,0 +1,1657 @@
+{
+  "exhibits": {
+    "rate-a": {
+      "columns": [
+        "[A] (mol/L)",
+        "Rate (mol/L·s)"
+      ],
+      "format": "table",
+      "rows": [
+        [
+          "0.10",
+          "0.02"
+        ],
+        [
+          "0.20",
+          "0.08"
+        ],
+        [
+          "0.40",
+          "0.32"
+        ]
+      ],
+      "title": "Initial rate at fixed temperature"
+    }
+  },
+  "passages": {},
+  "questions": [
+    {
+      "calculation": "3/4 24 * 1/4 28 * +",
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "The weighted mean is (3/4)(24) + (1/4)(28) = 25 u.",
+      "id": "ap-chemistry-u1-mass-spectrum",
+      "key": 1,
+      "options": [
+        "26 u",
+        "25 u",
+        "27 u",
+        "52 u"
+      ],
+      "skill": "u1-mass-spectrum",
+      "stem": "A hypothetical element has only two isotopes. Exactly 3/4 of the atoms have mass 24 u and the rest have mass 28 u. What is the average atomic mass?",
+      "unit": "u"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "The ions each have ten electrons. Mg²⁺ has the greatest nuclear charge, attracting the common-size electron population more strongly.",
+      "id": "ap-chemistry-u1-isoelectronic",
+      "key": 3,
+      "options": [
+        "Na⁺",
+        "F⁻",
+        "O²⁻",
+        "Mg²⁺"
+      ],
+      "skill": "u1-isoelectronic",
+      "stem": "Which member of the isoelectronic set O²⁻, F⁻, Na⁺, and Mg²⁺ has the smallest expected ionic radius?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "introductory",
+      "explanation": "The two 3s electrons are the outermost electrons and form the cation’s valence shell loss.",
+      "id": "ap-chemistry-u1-metal-config",
+      "key": 3,
+      "options": [
+        "2p",
+        "2s",
+        "1s",
+        "3s"
+      ],
+      "skill": "u1-metal-config",
+      "stem": "A neutral magnesium atom has outer configuration 3s². Which orbital loses electrons when the atom forms Mg²⁺?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "Within the same shell, s electrons penetrate inner regions more effectively and are less shielded. They require more energy to remove.",
+      "id": "ap-chemistry-u1-pes-order",
+      "key": 2,
+      "options": [
+        "3p, because six electrons occupy the subshell.",
+        "3p, because its electrons have lower principal quantum number.",
+        "3s, because its electrons penetrate closer to the nucleus on average.",
+        "Both have identical binding energies because their principal quantum numbers match."
+      ],
+      "skill": "u1-pes-order",
+      "stem": "A gas-phase photoelectron spectrum of argon resolves its 3s and 3p subshells. Which subshell has higher binding energy?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "The first two removals are from the valence shell. The third removal starts a lower, more tightly bound shell.",
+      "id": "ap-chemistry-u1-big-ionization-step",
+      "key": 3,
+      "options": [
+        "The atom has three valence electrons.",
+        "Its inner shell contains exactly two electrons.",
+        "Its atomic number equals three.",
+        "The atom has two valence electrons."
+      ],
+      "skill": "u1-big-ionization-step",
+      "stem": "For a main-group element, successive ionization energies show small increases for the first two electrons and a much larger increase between the second and third. What is the best inference?"
+    },
+    {
+      "calculation": "32 46 /",
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "Divide the mass of oxygen by the total mass of the compound, giving 32/46 = 16/23.",
+      "id": "ap-chemistry-u1-mass-percentage",
+      "key": 3,
+      "options": [
+        "7/23",
+        "7/16",
+        "23/16",
+        "16/23"
+      ],
+      "skill": "u1-mass-percentage",
+      "stem": "A pure compound contains 14 g of nitrogen and 32 g of oxygen in a 46 g sample. The amounts refer to the same sample. Which fraction gives its oxygen mass fraction?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "Equivalent resonance forms distribute the π bonding rather than localizing a double bond on a particular oxygen.",
+      "id": "ap-chemistry-u2-nitrate-length",
+      "key": 2,
+      "options": [
+        "Each individual resonance contributor has three N–O double bonds.",
+        "Nitrate exists as three kinds of ions that rapidly exchange oxygen atoms.",
+        "A resonance hybrid distributes π bonding over all three N–O positions.",
+        "The N–O bonds are pure ionic attractions without shared electron density."
+      ],
+      "skill": "u2-nitrate-length",
+      "stem": "Measurements show equal nitrogen–oxygen bond lengths in nitrate. Which Lewis-model interpretation accounts for this observation?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "introductory",
+      "explanation": "Four bonding regions and no nonbonding pairs surround carbon, so the molecular shape follows the tetrahedral electron-region arrangement.",
+      "id": "ap-chemistry-u2-methane-angle",
+      "key": 3,
+      "options": [
+        "Square planar",
+        "Trigonal pyramidal",
+        "Trigonal planar",
+        "Tetrahedral"
+      ],
+      "skill": "u2-methane-angle",
+      "stem": "What is the molecular geometry of CH₄, using its valence electron-pair arrangement?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "The vector sum of the two O–H dipoles is nonzero because their geometry is bent.",
+      "id": "ap-chemistry-u2-water-polar",
+      "key": 1,
+      "options": [
+        "Its oxygen has no bonding electrons.",
+        "Its bent geometry prevents the two bond dipoles from cancelling.",
+        "Its hydrogen atoms carry opposite integral charges.",
+        "The two bonds lie on a straight line and point opposite ways."
+      ],
+      "skill": "u2-water-polar",
+      "stem": "The two O–H bonds in an isolated water molecule are polar. Why does the molecule also have a net dipole?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "Coulomb attraction for equal separation grows with the magnitude of the charge product. The Mg²⁺–O²⁻ charge product is four times Na⁺–F⁻.",
+      "id": "ap-chemistry-u2-ionic-lattice",
+      "key": 1,
+      "options": [
+        "NaF, because monovalent ions always repel less.",
+        "MgO, because the ionic charge magnitudes are larger.",
+        "Both, because equal separation determines equal force.",
+        "NaF, because fluorine is more electronegative than oxygen."
+      ],
+      "skill": "u2-ionic-lattice",
+      "stem": "Both NaF and MgO adopt ionic structures in this model. If their nearest-neighbor distances were equal, which crystal would have a greater magnitude of electrostatic attraction between one adjacent cation–anion pair?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "Each C–H bond is one σ bond, and the triple bond consists of one σ bond plus two π bonds.",
+      "id": "ap-chemistry-u2-acetylene-bonds",
+      "key": 3,
+      "options": [
+        "Two",
+        "Four",
+        "Five",
+        "Three"
+      ],
+      "skill": "u2-acetylene-bonds",
+      "stem": "Consider the Lewis structure H–C≡C–H. How many σ bonds are present in the entire molecule?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "VSEPR places the four regions around the center approximately tetrahedrally, but only two of those directions contain attached atoms.",
+      "id": "ap-chemistry-u2-lone-pair-shape",
+      "key": 2,
+      "options": [
+        "Linear",
+        "T-shaped",
+        "Bent",
+        "Trigonal planar"
+      ],
+      "skill": "u2-lone-pair-shape",
+      "stem": "A central atom has two bonding regions and two lone pairs. The four electron regions are treated by VSEPR as tetrahedral. What is the molecular geometry, considering only atom positions?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "The isomers have equal electron counts, but contact area changes how strongly their temporary dipoles can interact.",
+      "id": "ap-chemistry-u3-pentane-boiling",
+      "key": 1,
+      "options": [
+        "The straight-chain molecules have more electrons because geometry changes formula mass.",
+        "The straight-chain molecules can contact more surface area, strengthening dispersion interactions.",
+        "Branching replaces dispersion with hydrogen bonds.",
+        "Boiling must break covalent carbon–carbon bonds in the straight-chain molecules."
+      ],
+      "skill": "u3-pentane-boiling",
+      "stem": "At the same external pressure, a straight-chain hydrocarbon boils above a compact branched isomer of the same formula. Which explanation is best?"
+    },
+    {
+      "calculation": "3 8 * 4 /",
+      "calculator": "permitted",
+      "difficulty": "introductory",
+      "explanation": "At fixed temperature and amount, PV is constant. Halving volume doubles pressure.",
+      "id": "ap-chemistry-u3-gas-compress",
+      "key": 3,
+      "options": [
+        "3 atm",
+        "12 atm",
+        "3/2 atm",
+        "6 atm"
+      ],
+      "skill": "u3-gas-compress",
+      "stem": "A fixed amount of ideal gas at constant temperature occupies 8 L at 3 atm. What pressure results after compression to 4 L?",
+      "unit": "atm"
+    },
+    {
+      "calculation": "2/5 3/10 +",
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "The total is the sum of the partial pressures. Convert 2/5 to 4/10 and add 3/10.",
+      "id": "ap-chemistry-u3-pressure-sum",
+      "key": 1,
+      "options": [
+        "1/10 atm",
+        "7/10 atm",
+        "3/25 atm",
+        "3/5 atm"
+      ],
+      "skill": "u3-pressure-sum",
+      "stem": "A sealed ideal-gas mixture contains helium at partial pressure 2/5 atm and neon at partial pressure 3/10 atm. What is its total pressure?",
+      "unit": "atm"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "Molarity is solute moles divided by solution volume. Only the denominator decreases in the stated model.",
+      "id": "ap-chemistry-u3-concentrate-via-solvent",
+      "key": 1,
+      "options": [
+        "Moles of sodium chloride decrease and molarity falls.",
+        "Solution volume decreases and molarity rises.",
+        "Volume remains constant and solute moles rise.",
+        "Both solution volume and molarity decrease."
+      ],
+      "skill": "u3-concentrate-via-solvent",
+      "stem": "A beaker of sodium chloride solution is heated just enough to evaporate some water. No solute escapes or precipitates. Which quantities change?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "Greater mobility under the same conditions indicates that A partitions more favorably toward the mobile phase.",
+      "id": "ap-chemistry-u3-chromatography",
+      "key": 2,
+      "options": [
+        "Dye A spends more time bound to the stationary phase.",
+        "Dye B necessarily has the lower molar mass.",
+        "Dye A spends a larger fraction of its travel time in the mobile phase.",
+        "The two dyes have equal distributions between the phases."
+      ],
+      "skill": "u3-chromatography",
+      "stem": "Under fixed chromatographic conditions, dye A on a plate travels farther from the origin than dye B, while both travel less far than the solvent front. What is the best explanation?"
+    },
+    {
+      "calculation": "25 2 * 100 /",
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "The solute amount remains unchanged. Four times the volume makes the concentration one fourth of the original.",
+      "id": "ap-chemistry-u3-dilution",
+      "key": 0,
+      "options": [
+        "1/2 mol/L",
+        "1/4 mol/L",
+        "2 mol/L",
+        "8 mol/L"
+      ],
+      "skill": "u3-dilution",
+      "stem": "Exactly 25 mL of a 2 mol/L solution is diluted with water to a final volume of 100 mL. No solute is lost. What is the final molarity?",
+      "unit": "mol/L"
+    },
+    {
+      "calculation": "3 2 * 4 + 2 /",
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "The products have 6 oxygen atoms in carbon dioxide and 4 in water. Five oxygen molecules supply the required ten atoms.",
+      "id": "ap-chemistry-u4-oxygen-balance",
+      "key": 3,
+      "options": [
+        "4",
+        "7",
+        "10",
+        "5"
+      ],
+      "skill": "u4-oxygen-balance",
+      "stem": "For the balanced complete combustion of propane, C₃H₈ + x O₂ → 3 CO₂ + 4 H₂O, what is x?"
+    },
+    {
+      "calculation": "3 4 2 / -",
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "Four moles of hydrogen consume two moles of oxygen. The original three moles of oxygen leave one mole unreacted.",
+      "id": "ap-chemistry-u4-limiting-water",
+      "key": 3,
+      "options": [
+        "0 mol",
+        "2 mol",
+        "3 mol",
+        "1 mol"
+      ],
+      "skill": "u4-limiting-water",
+      "stem": "Exactly 4 mol H₂ and 3 mol O₂ react until the limiting reactant is consumed. For 2H₂ + O₂ → 2H₂O, how much O₂ remains?",
+      "unit": "mol"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "Protonating carbonate produces carbonic acid, which breaks down into water and carbon dioxide.",
+      "id": "ap-chemistry-u4-carbonate-acid",
+      "key": 0,
+      "options": [
+        "Carbon dioxide",
+        "Oxygen",
+        "Hydrogen",
+        "Carbon monoxide"
+      ],
+      "skill": "u4-carbonate-acid",
+      "stem": "A solution of sodium carbonate is mixed with enough strong acid to convert the carbonate fully to a gaseous product and water. Which gas forms?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "introductory",
+      "explanation": "Silver and chloride form the precipitate. Sodium and nitrate remain dissolved as ions.",
+      "id": "ap-chemistry-u4-nitrate-spectator",
+      "key": 1,
+      "options": [
+        "Ag⁺ and Cl⁻",
+        "Na⁺ and NO₃⁻",
+        "Na⁺ and Cl⁻",
+        "Ag⁺ and NO₃⁻"
+      ],
+      "skill": "u4-nitrate-spectator",
+      "stem": "Solutions of AgNO₃ and NaCl form solid AgCl. Which pair consists entirely of spectator ions under ordinary dilute aqueous conditions?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "Cu²⁺ gains two electrons to form Cu. In accepting those electrons it oxidizes Zn to Zn²⁺.",
+      "id": "ap-chemistry-u4-oxidation-cu",
+      "key": 2,
+      "options": [
+        "Cu²⁺ is oxidized and acts as the reducing agent.",
+        "Cu²⁺ is reduced and acts as the reducing agent.",
+        "Cu²⁺ is reduced and acts as the oxidizing agent.",
+        "Cu²⁺ undergoes no electron transfer because solid copper is neutral."
+      ],
+      "skill": "u4-oxidation-cu",
+      "stem": "Solid zinc reacts with aqueous Cu²⁺ to produce aqueous Zn²⁺ and solid copper. Which statement correctly identifies the copper ion’s role?"
+    },
+    {
+      "calculation": "6 3 /",
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "Each mole of calcium phosphate consumes three moles of calcium ions. Divide six by three.",
+      "id": "ap-chemistry-u4-phosphate-ratio",
+      "key": 2,
+      "options": [
+        "3 mol",
+        "6 mol",
+        "2 mol",
+        "18 mol"
+      ],
+      "skill": "u4-phosphate-ratio",
+      "stem": "In complete precipitation according to 3Ca²⁺ + 2PO₄³⁻ → Ca₃(PO₄)₂(s), exactly 6 mol of calcium ions are consumed with excess phosphate. How many moles of solid formula units form?",
+      "unit": "mol"
+    },
+    {
+      "calculation": "2 1/2 1/2 * *",
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "Doubling A multiplies rate by two. Halving B contributes the square of 1/2, giving a combined factor of 1/2.",
+      "id": "ap-chemistry-u5-first-order",
+      "key": 3,
+      "options": [
+        "1/4",
+        "1",
+        "2",
+        "1/2"
+      ],
+      "skill": "u5-first-order",
+      "stem": "An observed rate follows r = k[A][B]². If [A] is doubled and [B] is halved, what is the ratio of the new initial rate to the original?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "exhibit": "rate-a",
+      "explanation": "At fixed conditions the rate rises fourfold when [A] doubles. A fourfold factor equals 2².",
+      "id": "ap-chemistry-u5-data-order",
+      "key": 3,
+      "options": [
+        "Zero order",
+        "First order",
+        "Third order",
+        "Second order"
+      ],
+      "skill": "u5-data-order",
+      "stem": "The table lists initial-rate measurements at one temperature. What is the order with respect to A?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "The catalyst alters accessible kinetic pathways without changing the reaction’s equilibrium constant at fixed temperature.",
+      "id": "ap-chemistry-u5-catalyst-equil",
+      "key": 2,
+      "options": [
+        "Only the forward rate increases and products accumulate indefinitely.",
+        "The equilibrium constant increases because activation energy falls.",
+        "Reaction pathways can run faster while equilibrium composition stays the same.",
+        "Both forward and reverse reactions cease once the catalyst is added."
+      ],
+      "skill": "u5-catalyst-equil",
+      "stem": "An equilibrated closed system receives a catalyst at fixed temperature. Which outcome is expected for an otherwise unchanged reversible reaction?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "The slow first elementary event requires a collision of A with B. The extra B used after C is formed does not change the simple rate law.",
+      "id": "ap-chemistry-u5-slow-step",
+      "key": 0,
+      "options": [
+        "k[A][B]",
+        "k[A][B]²",
+        "k[C][B]",
+        "k[D]"
+      ],
+      "skill": "u5-slow-step",
+      "stem": "A proposed mechanism has an elementary slow first step A + B → C, followed by a very fast step C + B → D. In the ideal rate-determining-step model, which rate dependence follows?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "introductory",
+      "explanation": "A higher temperature increases the fraction of molecules in the high-energy tail able to cross the activation barrier.",
+      "id": "ap-chemistry-u5-temperature-collisions",
+      "key": 1,
+      "options": [
+        "All collisions instantly become effective.",
+        "A larger fraction of collisions has enough energy to overcome the barrier.",
+        "The reaction’s activation energy necessarily becomes zero.",
+        "The reactant molecules acquire a greater molar mass."
+      ],
+      "skill": "u5-temperature-collisions",
+      "stem": "Heating a reacting mixture changes its distribution of molecular kinetic energies. Which change most directly increases the rate constant in the collision model?"
+    },
+    {
+      "calculation": "18 3 /",
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "The concentration goes 8 → 4 → 2 → 1 in three equal half-life intervals. Each interval takes 18/3 min.",
+      "id": "ap-chemistry-u5-half-lives",
+      "key": 2,
+      "options": [
+        "3 min",
+        "9 min",
+        "6 min",
+        "18 min"
+      ],
+      "skill": "u5-half-lives",
+      "stem": "In a first-order decomposition, the reactant concentration drops from 8 mol/L to 1 mol/L in 18 min. What is the half-life?",
+      "unit": "min"
+    },
+    {
+      "calculation": "25 4 * 4 *",
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "For the given specific heat, q = mcΔT = 25 × 4 × 4 J.",
+      "id": "ap-chemistry-u6-heat-water",
+      "key": 3,
+      "options": [
+        "100 J",
+        "25 J",
+        "1600 J",
+        "400 J"
+      ],
+      "skill": "u6-heat-water",
+      "stem": "An insulated cup contains 25 g of water. Its temperature rises by 4 K while absorbing heat. Use a specific heat of 4 J/(g·K). How much heat does the water absorb?",
+      "unit": "J"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "introductory",
+      "explanation": "At constant pressure under the stated assumption, heat released by the system is negative and equals its enthalpy change.",
+      "id": "ap-chemistry-u6-exothermic-system",
+      "key": 3,
+      "options": [
+        "Positive",
+        "Zero",
+        "It must alternate between positive and negative.",
+        "Negative"
+      ],
+      "skill": "u6-exothermic-system",
+      "stem": "A reacting system releases heat to its surroundings under constant pressure. Assuming only pressure–volume work is possible, what is the sign of ΔH for the system?"
+    },
+    {
+      "calculation": "40 15 -",
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "Follow A → B then reverse C → B to get B → C. Add 40 and −15 kJ/mol.",
+      "id": "ap-chemistry-u6-hess-offset",
+      "key": 2,
+      "options": [
+        "55 kJ/mol",
+        "−25 kJ/mol",
+        "25 kJ/mol",
+        "−55 kJ/mol"
+      ],
+      "skill": "u6-hess-offset",
+      "stem": "The enthalpy for A → B is +40 kJ/mol. For C → B it is +15 kJ/mol. What is ΔH for A → C?",
+      "unit": "kJ/mol"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "During equilibrium melting, the energy added changes phase proportions. It does not raise the temperature until melting is complete.",
+      "id": "ap-chemistry-u6-phase-change",
+      "key": 2,
+      "options": [
+        "Temperature rises while the liquid fraction remains fixed.",
+        "Temperature falls as the sample absorbs latent heat.",
+        "Temperature stays constant as the liquid fraction increases.",
+        "Heat input ceases because temperature is constant."
+      ],
+      "skill": "u6-phase-change",
+      "stem": "A pure solid is melting at its melting temperature under constant pressure while heat continually enters the sample. Which description applies while solid and liquid coexist in equilibrium?"
+    },
+    {
+      "calculation": "340 390 -",
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "Energy added to break bonds is positive and energy released on formation is negative. Add +340 and −390 kJ/mol.",
+      "id": "ap-chemistry-u6-bond-bookkeeping",
+      "key": 1,
+      "options": [
+        "50 kJ/mol",
+        "−50 kJ/mol",
+        "730 kJ/mol",
+        "−730 kJ/mol"
+      ],
+      "skill": "u6-bond-bookkeeping",
+      "stem": "A model estimates that breaking the required bonds costs 340 kJ/mol and forming the new bonds releases 390 kJ/mol. What is the estimated reaction enthalpy?",
+      "unit": "kJ/mol"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "The solution loses sensible heat, while the dissolution process gains it. The process is endothermic under the assumptions.",
+      "id": "ap-chemistry-u6-calorimeter-sign",
+      "key": 0,
+      "options": [
+        "Positive, because dissolution absorbs heat from the solution.",
+        "Negative, because dissolution absorbs heat from the solution.",
+        "Positive, because dissolution releases heat into the solution.",
+        "Zero, because the cup is insulated."
+      ],
+      "skill": "u6-calorimeter-sign",
+      "stem": "A solution’s temperature falls after a salt dissolves in an insulated constant-pressure cup. Treat the solution’s thermal energy as surroundings of the dissolution process and neglect the cup’s heat capacity. What sign should the dissolution enthalpy have?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "Initially Q = [B]/[A] = 2, below K = 4. The forward reaction increases the quotient toward its equilibrium value.",
+      "id": "ap-chemistry-u7-quotient-less",
+      "key": 1,
+      "options": [
+        "Net conversion of B into A occurs.",
+        "Net conversion of A into B occurs.",
+        "No net change occurs because Q equals K.",
+        "Both species are consumed in equal amounts."
+      ],
+      "skill": "u7-quotient-less",
+      "stem": "For A(aq) ⇌ B(aq), K = 4 at one temperature. The mixture starts with [A] = 1.0 mol/L and [B] = 2.0 mol/L. In the ideal concentration model, how does the mixture initially respond?"
+    },
+    {
+      "calculation": "1 2 / 1 2 / *",
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "Reversing inverts K and doubling all coefficients squares that reciprocal.",
+      "id": "ap-chemistry-u7-reverse-scale",
+      "key": 1,
+      "options": [
+        "1/2",
+        "1/4",
+        "2",
+        "4"
+      ],
+      "skill": "u7-reverse-scale",
+      "stem": "For A(g) ⇌ B(g), K = 2 at fixed temperature. What is K for 2B(g) ⇌ 2A(g) at the same temperature?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "introductory",
+      "explanation": "With excess pure solid present its activity is constant. Dissolution and crystallization exchange particles and still have equal rates at equilibrium.",
+      "id": "ap-chemistry-u7-pure-solid",
+      "key": 2,
+      "options": [
+        "Yes, because its concentration enters the Ksp expression.",
+        "Yes, because adding extra solid increases Ksp at fixed temperature.",
+        "No, because the activity of the pure solid is unchanged.",
+        "No, because dissolved ions never exchange with a solid."
+      ],
+      "skill": "u7-pure-solid",
+      "stem": "At equilibrium, solid potassium chloride is in contact with saturated aqueous solution under constant temperature. Does adding more of the same pure solid change the dissolved equilibrium concentrations if some solid was already present?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "Compression increases all partial pressures at first and raises Q because its numerator is quadratic. Q exceeds K and the net reaction proceeds toward N₂O₄.",
+      "id": "ap-chemistry-u7-compression",
+      "key": 0,
+      "options": [
+        "Toward N₂O₄, the side with fewer gas molecules.",
+        "Toward NO₂, the side with more gas molecules.",
+        "There is no shift, because K is temperature dependent only.",
+        "Toward the reactant only if the container gains a catalyst."
+      ],
+      "skill": "u7-compression",
+      "stem": "A closed vessel holds N₂O₄(g) ⇌ 2NO₂(g) at equilibrium. Rapid compression reduces its volume at constant temperature. In which direction does composition then shift?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "The dissolved concentrations are s and 2s. The solubility product is s(2s)² = 4s³.",
+      "id": "ap-chemistry-u7-solubility-mx2",
+      "key": 3,
+      "options": [
+        "2s²",
+        "2s³",
+        "s³",
+        "4s³"
+      ],
+      "skill": "u7-solubility-mx2",
+      "stem": "At a fixed temperature, MX₂(s) ⇌ M²⁺(aq) + 2X⁻(aq). If the molar solubility in pure water is s and no other reactions matter, what is Ksp in terms of s?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "Increasing chloride initially puts [Ag⁺][Cl⁻] above Ksp. Precipitation lowers dissolved silver until the product returns to Ksp.",
+      "id": "ap-chemistry-u7-common-ion",
+      "key": 0,
+      "options": [
+        "It decreases because additional Cl⁻ precipitates more AgCl.",
+        "It increases because Na⁺ raises Ksp.",
+        "It remains fixed because AgCl was already saturated.",
+        "It rises because AgCl dissolves to remove added Cl⁻."
+      ],
+      "skill": "u7-common-ion",
+      "stem": "A saturated AgCl solution is in contact with excess AgCl solid at fixed temperature. A small amount of solid NaCl is added and dissolves. What happens to dissolved Ag⁺ once equilibrium re-establishes?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "introductory",
+      "explanation": "Removal of one proton from bicarbonate gives carbonate with one additional unit of negative charge.",
+      "id": "ap-chemistry-u8-conjugate-pair",
+      "key": 3,
+      "options": [
+        "H₂O",
+        "H₃O⁺",
+        "OH⁻",
+        "CO₃²⁻"
+      ],
+      "skill": "u8-conjugate-pair",
+      "stem": "In the reaction HCO₃⁻ + H₂O ⇌ CO₃²⁻ + H₃O⁺, which species is the conjugate base of HCO₃⁻?"
+    },
+    {
+      "calculation": "10 10 *",
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "Each pH unit represents a factor of ten in hydrogen-ion concentration. X is lower by two pH units.",
+      "id": "ap-chemistry-u8-ph-100",
+      "key": 1,
+      "options": [
+        "10",
+        "100",
+        "1/100",
+        "1"
+      ],
+      "skill": "u8-ph-100",
+      "stem": "At 25 °C, solution X has pH 3 and solution Y has pH 5. Treat activity as concentration. What is the ratio [H₃O⁺]X/[H₃O⁺]Y?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "The weak base component of the buffer reacts with added hydronium and stores the extra protons in acetic acid.",
+      "id": "ap-chemistry-u8-buffer-response",
+      "key": 2,
+      "options": [
+        "Acetic acid releases extra protons.",
+        "Acetic acid converts to acetate by reacting with hydronium.",
+        "Acetate accepts protons to form acetic acid.",
+        "Water produces more hydronium to neutralize acetate."
+      ],
+      "skill": "u8-buffer-response",
+      "stem": "A buffer contains comparable amounts of acetic acid and acetate. What directly consumes most of a small added amount of strong acid?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "The equivalence point converts HF chiefly to F⁻. Fluoride is its conjugate base and accepts protons from water, generating hydroxide.",
+      "id": "ap-chemistry-u8-titrate-hf",
+      "key": 1,
+      "options": [
+        "HF, which fully dissociates to generate OH⁻",
+        "F⁻, which reacts with water to form some OH⁻",
+        "Na⁺, which donates protons to water",
+        "H₃O⁺, which is produced in stoichiometric excess"
+      ],
+      "skill": "u8-titrate-hf",
+      "stem": "At the equivalence point for titrating aqueous HF with strong base at 25 °C, which species chiefly explains why pH exceeds 7?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "The weak acid and its conjugate base have roughly equal concentrations. The log ratio in the Henderson–Hasselbalch relation is then about zero.",
+      "id": "ap-chemistry-u8-half-equivalence",
+      "key": 1,
+      "options": [
+        "pH is twice pKa.",
+        "pH approximately equals pKa.",
+        "pH is always 7.",
+        "pH is always half pKa."
+      ],
+      "skill": "u8-half-equivalence",
+      "stem": "A weak monoprotic acid is titrated with a strong base. At half the equivalence volume, assume ideal dilute behavior. What is pH relative to pKa?"
+    },
+    {
+      "calculation": "20 1/2 * 2 * 1 /",
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "The acid contains 10 mmol of H₂SO₄, and two proton equivalents require 20 mmol OH⁻. A 1 mol/L base delivers 1 mmol per mL.",
+      "id": "ap-chemistry-u8-diprotic-amount",
+      "key": 1,
+      "options": [
+        "10 mL",
+        "20 mL",
+        "5 mL",
+        "40 mL"
+      ],
+      "skill": "u8-diprotic-amount",
+      "stem": "A sample has 20 mL of 1/2 mol/L H₂SO₄. Treat both protons as neutralizable with strong base. What volume of 1 mol/L NaOH delivers two equivalents per mole of acid?",
+      "unit": "mL"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "introductory",
+      "explanation": "Mixing gives molecules of each component access to a larger volume and more possible arrangements.",
+      "id": "ap-chemistry-u9-entropy-mix",
+      "key": 1,
+      "options": [
+        "It decreases.",
+        "It increases.",
+        "It stays the same because temperature is constant.",
+        "It is undefined unless the gases react."
+      ],
+      "skill": "u9-entropy-mix",
+      "stem": "Two different ideal gases at equal temperature and pressure occupy separate regions of a sealed container. The partition is removed and they mix without reaction. What happens to total gas entropy?"
+    },
+    {
+      "calculation": "40 300 1/5 * -",
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "The entropy term is +60 kJ/mol. Subtract it from +40 using ΔG = ΔH − TΔS.",
+      "id": "ap-chemistry-u9-gibbs-calc",
+      "key": 3,
+      "options": [
+        "20 kJ/mol",
+        "40 kJ/mol",
+        "100 kJ/mol",
+        "−20 kJ/mol"
+      ],
+      "skill": "u9-gibbs-calc",
+      "stem": "At 300 K, a reaction has ΔH = +40 kJ/mol and ΔS = +1/5 kJ/(mol·K). Under these conditions what is ΔG?",
+      "unit": "kJ/mol"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "The favorable negative contribution −TΔS eventually outweighs the positive enthalpy contribution.",
+      "id": "ap-chemistry-u9-high-temp",
+      "key": 3,
+      "options": [
+        "At all positive temperatures",
+        "Only near absolute zero",
+        "Never, because ΔH is positive",
+        "At sufficiently high temperature"
+      ],
+      "skill": "u9-high-temp",
+      "stem": "Assume ΔH > 0 and ΔS > 0 and both are nearly constant over the relevant temperatures. When can a process have ΔG < 0?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "Reduction is electron gain at the cathode. Oxidation supplies electrons at the anode.",
+      "id": "ap-chemistry-u9-cell-direction",
+      "key": 1,
+      "options": [
+        "At the anode",
+        "At the cathode",
+        "In the external wire",
+        "In the salt bridge"
+      ],
+      "skill": "u9-cell-direction",
+      "stem": "During operation of a galvanic cell, where does reduction take place?"
+    },
+    {
+      "calculation": "1/2 -1/4 -",
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "Use E°cell = E°cathode − E°anode with both tabulated as reduction potentials. This yields 1/2 − (−1/4) = 3/4 V.",
+      "id": "ap-chemistry-u9-voltage-pairs",
+      "key": 3,
+      "options": [
+        "1/4 V",
+        "−3/4 V",
+        "−1/4 V",
+        "3/4 V"
+      ],
+      "skill": "u9-voltage-pairs",
+      "stem": "A standard galvanic cell uses one half-reaction of standard reduction potential +1/2 V at the cathode and another of standard reduction potential −1/4 V at the anode. What is its standard voltage?",
+      "unit": "V"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "Multiplying stoichiometry doubles the electron count and total reaction Gibbs energy. Their ratio in E° = −ΔG°/(nF) does not change.",
+      "id": "ap-chemistry-u9-voltage-stoich",
+      "key": 2,
+      "options": [
+        "Both the Gibbs energy and voltage double.",
+        "The Gibbs energy is unchanged and the voltage doubles.",
+        "The Gibbs energy doubles and the voltage is unchanged.",
+        "Both the Gibbs energy and voltage are unchanged."
+      ],
+      "skill": "u9-voltage-stoich",
+      "stem": "When a balanced galvanic cell equation is multiplied by two, how do its standard reaction Gibbs energy and standard cell voltage change?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "introductory",
+      "explanation": "Across this period additional nuclear charge is only partly offset by valence shielding. Chlorine draws its valence electrons closer.",
+      "id": "ap-chemistry-u1-periodic-radius",
+      "key": 3,
+      "options": [
+        "Sodium has a valence shell at a higher principal level than chlorine.",
+        "Chlorine has fewer protons, so the valence shell contracts.",
+        "Sodium has a larger radius because its valence electrons attract one another more strongly.",
+        "The common valence shell feels a greater effective nuclear charge in chlorine."
+      ],
+      "skill": "u1-periodic-radius",
+      "stem": "Sodium and chlorine are neutral atoms in the same period. Which explanation accounts for sodium’s larger atomic radius?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "Assign one oxygen unit. Carbon is two units, and hydrogen is three times that carbon count, or six.",
+      "id": "ap-chemistry-u1-empirical-count",
+      "key": 2,
+      "options": [
+        "C₃H₂O",
+        "C₂H₃O",
+        "C₂H₆O",
+        "C₆H₂O"
+      ],
+      "skill": "u1-empirical-count",
+      "stem": "A sample contains, by atom count, twice as much carbon as oxygen and three times as much hydrogen as carbon. Which empirical formula follows?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "More shared bonding density typically pulls the same nuclei closer together. A higher-order bond is generally shorter than a lower-order bond between the same elements.",
+      "id": "ap-chemistry-u2-nitrogen-bond",
+      "key": 2,
+      "options": [
+        "Increasing the number of lone pairs on distant atoms only",
+        "Rotating the entire molecule in empty space",
+        "Increasing the bond order",
+        "Replacing all shared electrons with distant counterions"
+      ],
+      "skill": "u2-nitrogen-bond",
+      "stem": "Which change generally makes a bond shorter when comparing the same two atoms and the same type of bond?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "Solid ions are held at lattice sites. In the liquid, the charged ions can move through the material under an electric field.",
+      "id": "ap-chemistry-u2-solid-electrical",
+      "key": 1,
+      "options": [
+        "Its ions gain new protons on melting.",
+        "Its ions become mobile in the liquid.",
+        "Its molecules develop metallic bonding upon melting.",
+        "The molten salt loses all charge carriers at its melting point."
+      ],
+      "skill": "u2-solid-electrical",
+      "stem": "A model ionic salt is a nonconductor as a solid but conducts when molten. What change in the model accounts for the onset of conduction?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "For an ideal gas, mean translational kinetic energy per particle is 3k_BT/2. The temperatures are equal.",
+      "id": "ap-chemistry-u3-kinetic-helium-argon",
+      "key": 1,
+      "options": [
+        "Helium, because its atoms move faster on average.",
+        "Neither species. Their mean translational kinetic energies are equal.",
+        "Argon, because each atom has more mass.",
+        "Argon, because its atoms have more electrons."
+      ],
+      "skill": "u3-kinetic-helium-argon",
+      "stem": "Separate samples of helium and argon both reach thermal equilibrium at 300 K. Which species has the higher mean translational kinetic energy per atom?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "Sodium chloride dissociates into ions. Sucrose dissolves mainly as neutral molecules and supplies far fewer charge carriers.",
+      "id": "ap-chemistry-u3-conductivity-dissolution",
+      "key": 2,
+      "options": [
+        "The sucrose solution, because neutral molecules carry more charge per particle.",
+        "Both conduct identically because the added mole amounts match.",
+        "The sodium chloride solution, because it supplies mobile ions.",
+        "The sucrose solution, because sodium chloride cannot conduct after dissolving."
+      ],
+      "skill": "u3-conductivity-dissolution",
+      "stem": "At the same temperature, equal volumes of water receive equal formula-unit amounts of sodium chloride or sucrose. Both solutes dissolve fully. Which solution is expected to conduct electricity better?"
+    },
+    {
+      "calculation": "3 1 -",
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "AgCl incorporates silver and chloride in a one-to-one ratio. Consuming 1 mol of chloride uses only 1 mol of silver.",
+      "id": "ap-chemistry-u4-silver-capacity",
+      "key": 3,
+      "options": [
+        "0 mol",
+        "1 mol",
+        "3 mol",
+        "2 mol"
+      ],
+      "skill": "u4-silver-capacity",
+      "stem": "When aqueous Ag⁺ and Cl⁻ form AgCl(s), 3 mol of Ag⁺ are mixed with 1 mol of Cl⁻. Assume precipitation is complete for the limiting reactant. How many moles of Ag⁺ remain?",
+      "unit": "mol"
+    },
+    {
+      "calculation": "7 2 -",
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "The manganese oxidation state is +7 in permanganate and +2 in the manganese ion. A decrease of five corresponds to gain of five electrons.",
+      "id": "ap-chemistry-u4-electron-count",
+      "key": 2,
+      "options": [
+        "2",
+        "4",
+        "5",
+        "7"
+      ],
+      "skill": "u4-electron-count",
+      "stem": "In acidic solution one MnO₄⁻ ion is reduced to Mn²⁺. What is the number of electrons gained per manganese atom?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "Instantaneous consumption rate is the negative derivative of concentration with respect to time. A flatter tangent has smaller slope magnitude.",
+      "id": "ap-chemistry-u5-initial-slope",
+      "key": 0,
+      "options": [
+        "The magnitude of its tangent slope becomes smaller.",
+        "The concentration always stays below its initial value.",
+        "A tangent line can be drawn at each point.",
+        "The graph includes the zero-time concentration."
+      ],
+      "skill": "u5-initial-slope",
+      "stem": "On a concentration–time plot, the curve for a single reactant is decreasing and flattening. Which observation directly supports a decrease in its consumption rate?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "An intermediate is generated in an early step and consumed later. X cancels when the two steps are added.",
+      "id": "ap-chemistry-u5-intermediate-identification",
+      "key": 0,
+      "options": [
+        "X",
+        "A",
+        "B",
+        "C"
+      ],
+      "skill": "u5-intermediate-identification",
+      "stem": "A two-step mechanism is A → X followed by X + B → C. Which species is a reaction intermediate?"
+    },
+    {
+      "calculation": "50 3/4 1/4 / *",
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "The amount reacting is tripled and the molar enthalpy stays constant, so heat released triples.",
+      "id": "ap-chemistry-u6-double-quantity",
+      "key": 2,
+      "options": [
+        "50 kJ",
+        "200 kJ",
+        "150 kJ",
+        "75 kJ"
+      ],
+      "skill": "u6-double-quantity",
+      "stem": "A combustion releases 50 kJ when 1/4 mol of the same fuel reacts at constant pressure. Under the same conditions, how much heat is released by 3/4 mol of fuel?",
+      "unit": "kJ"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "introductory",
+      "explanation": "The metal is hotter, so thermal energy passes into the water until the metal and water approach the same temperature.",
+      "id": "ap-chemistry-u6-cooling-contact",
+      "key": 0,
+      "options": [
+        "From the metal into the water",
+        "From the water into the metal",
+        "From both substances into the room",
+        "Heat transfer is impossible in an insulated calorimeter."
+      ],
+      "skill": "u6-cooling-contact",
+      "stem": "A metal sample at 70 °C is lowered into water at 20 °C inside a calorimeter with negligible heat exchange with the room. Which way does energy initially pass as heat?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "introductory",
+      "explanation": "Equilibrium is dynamic. Equal forward and reverse rates keep the amounts constant.",
+      "id": "ap-chemistry-u7-equal-rates",
+      "key": 2,
+      "options": [
+        "The remaining A must all become B eventually.",
+        "The forward reaction has ceased.",
+        "B becomes A at the same rate.",
+        "A becomes B faster than B becomes A."
+      ],
+      "skill": "u7-equal-rates",
+      "stem": "A closed vessel contains A ⇌ B at equilibrium. A trace label shows that some molecules of A still become B. What further observation is consistent with equilibrium?"
+    },
+    {
+      "calculation": "2 2 2 * *",
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "In the ideal concentration model K = [B]/[A]² when numerical molarities are used. Thus [B] is 2 × 2² = 8 mol/L.",
+      "id": "ap-chemistry-u7-concentration-square",
+      "key": 0,
+      "options": [
+        "8 mol/L",
+        "2 mol/L",
+        "4 mol/L",
+        "16 mol/L"
+      ],
+      "skill": "u7-concentration-square",
+      "stem": "The equilibrium constant for 2A(aq) ⇌ B(aq) is 2 when concentrations are expressed relative to 1 mol/L. If [A] is 2 mol/L at equilibrium, what [B] matches the equilibrium expression?",
+      "unit": "mol/L"
+    },
+    {
+      "calculation": "1/2 2 /",
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "Each formula unit contributes one hydroxide ion. Divide its mole amount by 2 L.",
+      "id": "ap-chemistry-u8-strong-base-count",
+      "key": 3,
+      "options": [
+        "1 mol/L",
+        "2 mol/L",
+        "1/2 mol/L",
+        "1/4 mol/L"
+      ],
+      "skill": "u8-strong-base-count",
+      "stem": "Exactly 1/2 mol of KOH is dissolved with enough water to make 2 L of solution. Assuming complete dissociation, what is the hydroxide concentration?",
+      "unit": "mol/L"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "During the steep rise near equivalence, a small added volume changes pH through the 6.3–7.6 range. More distant range endpoints would occur farther from the equivalence volume.",
+      "id": "ap-chemistry-u8-indicator-choice",
+      "key": 3,
+      "options": [
+        "pH 2.5–3.5",
+        "pH 10.5–11.5",
+        "pH 12.0–13.4",
+        "pH 6.3–7.6"
+      ],
+      "skill": "u8-indicator-choice",
+      "stem": "The pH at equivalence in a particular strong acid–strong base titration is 7 at 25 °C. The titration curve rises very steeply near pH 7 and changes slowly outside the range pH 6 to 8. Which indicator transition range best marks equivalence?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "Oxidation adds positive ions to the anode solution. Anions entering via the bridge offset the growing positive charge.",
+      "id": "ap-chemistry-u9-salt-bridge",
+      "key": 1,
+      "options": [
+        "Cations move into the anode compartment and accumulate.",
+        "Anions move into the anode compartment.",
+        "Electrons from the wire dissolve in the anode solution.",
+        "Neutral solvent molecules become electrons inside the bridge."
+      ],
+      "skill": "u9-salt-bridge",
+      "stem": "At the anode of a galvanic cell, neutral metal atoms enter solution as M²⁺. What motion of ions in the salt bridge helps preserve charge balance in the anode compartment?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "The relation ΔG° = −RT ln K requires a negative ln K when the standard Gibbs energy is positive. Therefore 0 < K < 1.",
+      "id": "ap-chemistry-u9-gibbs-equilibrium",
+      "key": 1,
+      "options": [
+        "K equals 1 exactly.",
+        "K is less than 1.",
+        "K is greater than 1.",
+        "K is negative."
+      ],
+      "skill": "u9-gibbs-equilibrium",
+      "stem": "A reaction has a positive standard Gibbs energy of reaction at this temperature. How does its equilibrium constant compare with 1?"
+    }
+  ],
+  "skills": {
+    "u1-big-ionization-step": {
+      "domain": "Atomic Structure and Properties",
+      "objective": "Connect isotope abundances, electronic structure, and periodic trends to measurements.",
+      "section": "Science",
+      "skill": "Analyze atomic evidence",
+      "unit": "1"
+    },
+    "u1-empirical-count": {
+      "domain": "Atomic Structure and Properties",
+      "objective": "Compare atomic data with electron configuration and effective nuclear charge.",
+      "section": "Science",
+      "skill": "Interpret atomic measurements",
+      "unit": "1"
+    },
+    "u1-isoelectronic": {
+      "domain": "Atomic Structure and Properties",
+      "objective": "Connect isotope abundances, electronic structure, and periodic trends to measurements.",
+      "section": "Science",
+      "skill": "Analyze atomic evidence",
+      "unit": "1"
+    },
+    "u1-mass-percentage": {
+      "domain": "Atomic Structure and Properties",
+      "objective": "Connect isotope abundances, electronic structure, and periodic trends to measurements.",
+      "section": "Mathematics",
+      "skill": "Analyze atomic evidence",
+      "unit": "1"
+    },
+    "u1-mass-spectrum": {
+      "domain": "Atomic Structure and Properties",
+      "objective": "Connect isotope abundances, electronic structure, and periodic trends to measurements.",
+      "section": "Mathematics",
+      "skill": "Analyze atomic evidence",
+      "unit": "1"
+    },
+    "u1-metal-config": {
+      "domain": "Atomic Structure and Properties",
+      "objective": "Connect isotope abundances, electronic structure, and periodic trends to measurements.",
+      "section": "Science",
+      "skill": "Analyze atomic evidence",
+      "unit": "1"
+    },
+    "u1-periodic-radius": {
+      "domain": "Atomic Structure and Properties",
+      "objective": "Compare atomic data with electron configuration and effective nuclear charge.",
+      "section": "Science",
+      "skill": "Interpret atomic measurements",
+      "unit": "1"
+    },
+    "u1-pes-order": {
+      "domain": "Atomic Structure and Properties",
+      "objective": "Connect isotope abundances, electronic structure, and periodic trends to measurements.",
+      "section": "Science",
+      "skill": "Analyze atomic evidence",
+      "unit": "1"
+    },
+    "u2-acetylene-bonds": {
+      "domain": "Compound Structure and Properties",
+      "objective": "Use bonding models, Lewis structures, polarity, and molecular geometry to explain properties.",
+      "section": "Science",
+      "skill": "Explain structure and bonding",
+      "unit": "2"
+    },
+    "u2-ionic-lattice": {
+      "domain": "Compound Structure and Properties",
+      "objective": "Use bonding models, Lewis structures, polarity, and molecular geometry to explain properties.",
+      "section": "Science",
+      "skill": "Explain structure and bonding",
+      "unit": "2"
+    },
+    "u2-lone-pair-shape": {
+      "domain": "Compound Structure and Properties",
+      "objective": "Use bonding models, Lewis structures, polarity, and molecular geometry to explain properties.",
+      "section": "Science",
+      "skill": "Explain structure and bonding",
+      "unit": "2"
+    },
+    "u2-methane-angle": {
+      "domain": "Compound Structure and Properties",
+      "objective": "Use bonding models, Lewis structures, polarity, and molecular geometry to explain properties.",
+      "section": "Science",
+      "skill": "Explain structure and bonding",
+      "unit": "2"
+    },
+    "u2-nitrate-length": {
+      "domain": "Compound Structure and Properties",
+      "objective": "Use bonding models, Lewis structures, polarity, and molecular geometry to explain properties.",
+      "section": "Science",
+      "skill": "Explain structure and bonding",
+      "unit": "2"
+    },
+    "u2-nitrogen-bond": {
+      "domain": "Compound Structure and Properties",
+      "objective": "Relate electron sharing and lattice structures to chemical behavior.",
+      "section": "Science",
+      "skill": "Interpret molecular representations",
+      "unit": "2"
+    },
+    "u2-solid-electrical": {
+      "domain": "Compound Structure and Properties",
+      "objective": "Relate electron sharing and lattice structures to chemical behavior.",
+      "section": "Science",
+      "skill": "Interpret molecular representations",
+      "unit": "2"
+    },
+    "u2-water-polar": {
+      "domain": "Compound Structure and Properties",
+      "objective": "Use bonding models, Lewis structures, polarity, and molecular geometry to explain properties.",
+      "section": "Science",
+      "skill": "Explain structure and bonding",
+      "unit": "2"
+    },
+    "u3-chromatography": {
+      "domain": "Properties of Substances and Mixtures",
+      "objective": "Relate particle-level attractions and gas or solution models to observable properties.",
+      "section": "Science",
+      "skill": "Model particle interactions",
+      "unit": "3"
+    },
+    "u3-concentrate-via-solvent": {
+      "domain": "Properties of Substances and Mixtures",
+      "objective": "Relate particle-level attractions and gas or solution models to observable properties.",
+      "section": "Science",
+      "skill": "Model particle interactions",
+      "unit": "3"
+    },
+    "u3-conductivity-dissolution": {
+      "domain": "Properties of Substances and Mixtures",
+      "objective": "Distinguish measurable gas and intermolecular properties.",
+      "section": "Science",
+      "skill": "Analyze gas and solution data",
+      "unit": "3"
+    },
+    "u3-dilution": {
+      "domain": "Properties of Substances and Mixtures",
+      "objective": "Relate particle-level attractions and gas or solution models to observable properties.",
+      "section": "Mathematics",
+      "skill": "Model particle interactions",
+      "unit": "3"
+    },
+    "u3-gas-compress": {
+      "domain": "Properties of Substances and Mixtures",
+      "objective": "Relate particle-level attractions and gas or solution models to observable properties.",
+      "section": "Mathematics",
+      "skill": "Model particle interactions",
+      "unit": "3"
+    },
+    "u3-kinetic-helium-argon": {
+      "domain": "Properties of Substances and Mixtures",
+      "objective": "Distinguish measurable gas and intermolecular properties.",
+      "section": "Science",
+      "skill": "Analyze gas and solution data",
+      "unit": "3"
+    },
+    "u3-pentane-boiling": {
+      "domain": "Properties of Substances and Mixtures",
+      "objective": "Relate particle-level attractions and gas or solution models to observable properties.",
+      "section": "Science",
+      "skill": "Model particle interactions",
+      "unit": "3"
+    },
+    "u3-pressure-sum": {
+      "domain": "Properties of Substances and Mixtures",
+      "objective": "Relate particle-level attractions and gas or solution models to observable properties.",
+      "section": "Mathematics",
+      "skill": "Model particle interactions",
+      "unit": "3"
+    },
+    "u4-carbonate-acid": {
+      "domain": "Chemical Reactions",
+      "objective": "Interpret equations and molecule ratios in precipitation, acid–base, redox, and stoichiometry.",
+      "section": "Science",
+      "skill": "Represent chemical change",
+      "unit": "4"
+    },
+    "u4-electron-count": {
+      "domain": "Chemical Reactions",
+      "objective": "Balance atoms and charge and compare measured quantities with reaction ratios.",
+      "section": "Mathematics",
+      "skill": "Track stoichiometry and charge",
+      "unit": "4"
+    },
+    "u4-limiting-water": {
+      "domain": "Chemical Reactions",
+      "objective": "Interpret equations and molecule ratios in precipitation, acid–base, redox, and stoichiometry.",
+      "section": "Mathematics",
+      "skill": "Represent chemical change",
+      "unit": "4"
+    },
+    "u4-nitrate-spectator": {
+      "domain": "Chemical Reactions",
+      "objective": "Interpret equations and molecule ratios in precipitation, acid–base, redox, and stoichiometry.",
+      "section": "Science",
+      "skill": "Represent chemical change",
+      "unit": "4"
+    },
+    "u4-oxidation-cu": {
+      "domain": "Chemical Reactions",
+      "objective": "Interpret equations and molecule ratios in precipitation, acid–base, redox, and stoichiometry.",
+      "section": "Science",
+      "skill": "Represent chemical change",
+      "unit": "4"
+    },
+    "u4-oxygen-balance": {
+      "domain": "Chemical Reactions",
+      "objective": "Interpret equations and molecule ratios in precipitation, acid–base, redox, and stoichiometry.",
+      "section": "Mathematics",
+      "skill": "Represent chemical change",
+      "unit": "4"
+    },
+    "u4-phosphate-ratio": {
+      "domain": "Chemical Reactions",
+      "objective": "Interpret equations and molecule ratios in precipitation, acid–base, redox, and stoichiometry.",
+      "section": "Mathematics",
+      "skill": "Represent chemical change",
+      "unit": "4"
+    },
+    "u4-silver-capacity": {
+      "domain": "Chemical Reactions",
+      "objective": "Balance atoms and charge and compare measured quantities with reaction ratios.",
+      "section": "Mathematics",
+      "skill": "Track stoichiometry and charge",
+      "unit": "4"
+    },
+    "u5-catalyst-equil": {
+      "domain": "Kinetics",
+      "objective": "Interpret initial-rate measurements, rate laws, reaction mechanisms, and catalytic effects.",
+      "section": "Science",
+      "skill": "Use rate evidence",
+      "unit": "5"
+    },
+    "u5-data-order": {
+      "domain": "Kinetics",
+      "objective": "Interpret initial-rate measurements, rate laws, reaction mechanisms, and catalytic effects.",
+      "section": "Science",
+      "skill": "Use rate evidence",
+      "unit": "5"
+    },
+    "u5-first-order": {
+      "domain": "Kinetics",
+      "objective": "Interpret initial-rate measurements, rate laws, reaction mechanisms, and catalytic effects.",
+      "section": "Mathematics",
+      "skill": "Use rate evidence",
+      "unit": "5"
+    },
+    "u5-half-lives": {
+      "domain": "Kinetics",
+      "objective": "Interpret initial-rate measurements, rate laws, reaction mechanisms, and catalytic effects.",
+      "section": "Mathematics",
+      "skill": "Use rate evidence",
+      "unit": "5"
+    },
+    "u5-initial-slope": {
+      "domain": "Kinetics",
+      "objective": "Infer kinetic behavior from measured concentration changes and mechanism models.",
+      "section": "Science",
+      "skill": "Evaluate reaction progress",
+      "unit": "5"
+    },
+    "u5-intermediate-identification": {
+      "domain": "Kinetics",
+      "objective": "Infer kinetic behavior from measured concentration changes and mechanism models.",
+      "section": "Science",
+      "skill": "Evaluate reaction progress",
+      "unit": "5"
+    },
+    "u5-slow-step": {
+      "domain": "Kinetics",
+      "objective": "Interpret initial-rate measurements, rate laws, reaction mechanisms, and catalytic effects.",
+      "section": "Science",
+      "skill": "Use rate evidence",
+      "unit": "5"
+    },
+    "u5-temperature-collisions": {
+      "domain": "Kinetics",
+      "objective": "Interpret initial-rate measurements, rate laws, reaction mechanisms, and catalytic effects.",
+      "section": "Science",
+      "skill": "Use rate evidence",
+      "unit": "5"
+    },
+    "u6-bond-bookkeeping": {
+      "domain": "Thermochemistry",
+      "objective": "Model energy transfer using calorimetry, enthalpy, and bond-energy arguments.",
+      "section": "Mathematics",
+      "skill": "Account for thermal energy",
+      "unit": "6"
+    },
+    "u6-calorimeter-sign": {
+      "domain": "Thermochemistry",
+      "objective": "Model energy transfer using calorimetry, enthalpy, and bond-energy arguments.",
+      "section": "Science",
+      "skill": "Account for thermal energy",
+      "unit": "6"
+    },
+    "u6-cooling-contact": {
+      "domain": "Thermochemistry",
+      "objective": "Relate calorimeter measurements and enthalpy changes to proportional quantities.",
+      "section": "Science",
+      "skill": "Interpret heat transfer",
+      "unit": "6"
+    },
+    "u6-double-quantity": {
+      "domain": "Thermochemistry",
+      "objective": "Relate calorimeter measurements and enthalpy changes to proportional quantities.",
+      "section": "Mathematics",
+      "skill": "Interpret heat transfer",
+      "unit": "6"
+    },
+    "u6-exothermic-system": {
+      "domain": "Thermochemistry",
+      "objective": "Model energy transfer using calorimetry, enthalpy, and bond-energy arguments.",
+      "section": "Science",
+      "skill": "Account for thermal energy",
+      "unit": "6"
+    },
+    "u6-heat-water": {
+      "domain": "Thermochemistry",
+      "objective": "Model energy transfer using calorimetry, enthalpy, and bond-energy arguments.",
+      "section": "Mathematics",
+      "skill": "Account for thermal energy",
+      "unit": "6"
+    },
+    "u6-hess-offset": {
+      "domain": "Thermochemistry",
+      "objective": "Model energy transfer using calorimetry, enthalpy, and bond-energy arguments.",
+      "section": "Mathematics",
+      "skill": "Account for thermal energy",
+      "unit": "6"
+    },
+    "u6-phase-change": {
+      "domain": "Thermochemistry",
+      "objective": "Model energy transfer using calorimetry, enthalpy, and bond-energy arguments.",
+      "section": "Science",
+      "skill": "Account for thermal energy",
+      "unit": "6"
+    },
+    "u7-common-ion": {
+      "domain": "Equilibrium",
+      "objective": "Use reaction quotients, equilibrium constants, and perturbations to infer chemical outcomes.",
+      "section": "Science",
+      "skill": "Analyze equilibrium shifts",
+      "unit": "7"
+    },
+    "u7-compression": {
+      "domain": "Equilibrium",
+      "objective": "Use reaction quotients, equilibrium constants, and perturbations to infer chemical outcomes.",
+      "section": "Science",
+      "skill": "Analyze equilibrium shifts",
+      "unit": "7"
+    },
+    "u7-concentration-square": {
+      "domain": "Equilibrium",
+      "objective": "Distinguish dynamic equilibrium from zero reaction rates and infer shifts.",
+      "section": "Mathematics",
+      "skill": "Interpret paired rate and concentration evidence",
+      "unit": "7"
+    },
+    "u7-equal-rates": {
+      "domain": "Equilibrium",
+      "objective": "Distinguish dynamic equilibrium from zero reaction rates and infer shifts.",
+      "section": "Science",
+      "skill": "Interpret paired rate and concentration evidence",
+      "unit": "7"
+    },
+    "u7-pure-solid": {
+      "domain": "Equilibrium",
+      "objective": "Use reaction quotients, equilibrium constants, and perturbations to infer chemical outcomes.",
+      "section": "Science",
+      "skill": "Analyze equilibrium shifts",
+      "unit": "7"
+    },
+    "u7-quotient-less": {
+      "domain": "Equilibrium",
+      "objective": "Use reaction quotients, equilibrium constants, and perturbations to infer chemical outcomes.",
+      "section": "Science",
+      "skill": "Analyze equilibrium shifts",
+      "unit": "7"
+    },
+    "u7-reverse-scale": {
+      "domain": "Equilibrium",
+      "objective": "Use reaction quotients, equilibrium constants, and perturbations to infer chemical outcomes.",
+      "section": "Mathematics",
+      "skill": "Analyze equilibrium shifts",
+      "unit": "7"
+    },
+    "u7-solubility-mx2": {
+      "domain": "Equilibrium",
+      "objective": "Use reaction quotients, equilibrium constants, and perturbations to infer chemical outcomes.",
+      "section": "Science",
+      "skill": "Analyze equilibrium shifts",
+      "unit": "7"
+    },
+    "u8-buffer-response": {
+      "domain": "Acids and Bases",
+      "objective": "Use proton-transfer models and solution data to interpret pH, titrations, and buffers.",
+      "section": "Science",
+      "skill": "Explain acid–base equilibria",
+      "unit": "8"
+    },
+    "u8-conjugate-pair": {
+      "domain": "Acids and Bases",
+      "objective": "Use proton-transfer models and solution data to interpret pH, titrations, and buffers.",
+      "section": "Science",
+      "skill": "Explain acid–base equilibria",
+      "unit": "8"
+    },
+    "u8-diprotic-amount": {
+      "domain": "Acids and Bases",
+      "objective": "Use proton-transfer models and solution data to interpret pH, titrations, and buffers.",
+      "section": "Mathematics",
+      "skill": "Explain acid–base equilibria",
+      "unit": "8"
+    },
+    "u8-half-equivalence": {
+      "domain": "Acids and Bases",
+      "objective": "Use proton-transfer models and solution data to interpret pH, titrations, and buffers.",
+      "section": "Science",
+      "skill": "Explain acid–base equilibria",
+      "unit": "8"
+    },
+    "u8-indicator-choice": {
+      "domain": "Acids and Bases",
+      "objective": "Use strong electrolytes and proton-transfer equilibria to interpret solution behavior.",
+      "section": "Science",
+      "skill": "Evaluate acid and base perturbations",
+      "unit": "8"
+    },
+    "u8-ph-100": {
+      "domain": "Acids and Bases",
+      "objective": "Use proton-transfer models and solution data to interpret pH, titrations, and buffers.",
+      "section": "Mathematics",
+      "skill": "Explain acid–base equilibria",
+      "unit": "8"
+    },
+    "u8-strong-base-count": {
+      "domain": "Acids and Bases",
+      "objective": "Use strong electrolytes and proton-transfer equilibria to interpret solution behavior.",
+      "section": "Mathematics",
+      "skill": "Evaluate acid and base perturbations",
+      "unit": "8"
+    },
+    "u8-titrate-hf": {
+      "domain": "Acids and Bases",
+      "objective": "Use proton-transfer models and solution data to interpret pH, titrations, and buffers.",
+      "section": "Science",
+      "skill": "Explain acid–base equilibria",
+      "unit": "8"
+    },
+    "u9-cell-direction": {
+      "domain": "Thermodynamics and Electrochemistry",
+      "objective": "Use entropy, Gibbs energy, and electrochemical conventions to evaluate processes.",
+      "section": "Science",
+      "skill": "Connect energetic favorability and redox",
+      "unit": "9"
+    },
+    "u9-entropy-mix": {
+      "domain": "Thermodynamics and Electrochemistry",
+      "objective": "Use entropy, Gibbs energy, and electrochemical conventions to evaluate processes.",
+      "section": "Science",
+      "skill": "Connect energetic favorability and redox",
+      "unit": "9"
+    },
+    "u9-gibbs-calc": {
+      "domain": "Thermodynamics and Electrochemistry",
+      "objective": "Use entropy, Gibbs energy, and electrochemical conventions to evaluate processes.",
+      "section": "Mathematics",
+      "skill": "Connect energetic favorability and redox",
+      "unit": "9"
+    },
+    "u9-gibbs-equilibrium": {
+      "domain": "Thermodynamics and Electrochemistry",
+      "objective": "Track ion migration and chemical driving forces in operating cells.",
+      "section": "Science",
+      "skill": "Analyze electrochemical cell changes",
+      "unit": "9"
+    },
+    "u9-high-temp": {
+      "domain": "Thermodynamics and Electrochemistry",
+      "objective": "Use entropy, Gibbs energy, and electrochemical conventions to evaluate processes.",
+      "section": "Science",
+      "skill": "Connect energetic favorability and redox",
+      "unit": "9"
+    },
+    "u9-salt-bridge": {
+      "domain": "Thermodynamics and Electrochemistry",
+      "objective": "Track ion migration and chemical driving forces in operating cells.",
+      "section": "Science",
+      "skill": "Analyze electrochemical cell changes",
+      "unit": "9"
+    },
+    "u9-voltage-pairs": {
+      "domain": "Thermodynamics and Electrochemistry",
+      "objective": "Use entropy, Gibbs energy, and electrochemical conventions to evaluate processes.",
+      "section": "Mathematics",
+      "skill": "Connect energetic favorability and redox",
+      "unit": "9"
+    },
+    "u9-voltage-stoich": {
+      "domain": "Thermodynamics and Electrochemistry",
+      "objective": "Use entropy, Gibbs energy, and electrochemical conventions to evaluate processes.",
+      "section": "Science",
+      "skill": "Connect energetic favorability and redox",
+      "unit": "9"
+    }
+  },
+  "version": 1
+}
