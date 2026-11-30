@@ -86,7 +86,7 @@ struct PracticeHomeView: View {
             } message: {
                 Text("Earnly shares selected SAT math question types with Groq to prepare future sessions. Your answers and practice history stay on this device. Turn AI practice off here to remove generated questions that haven’t been assigned.")
             }
-            Text("Groq-hosted AI practice is optional and available to adults. You can always practice from the offline bank.")
+            Text("Groq-hosted AI practice is optional. You can always practice from the offline bank.")
                 .font(EarnlyFont.secondary).foregroundStyle(EarnlyColor.inkSecondary)
             if let error = model.satConsentError {
                 Text(error).font(EarnlyFont.secondary).foregroundStyle(EarnlyColor.inkSecondary)
