@@ -78,7 +78,7 @@ struct PracticeHomeView: View {
             ))
             .disabled(model.isChangingSATConsent)
             .confirmationDialog("Allow AI-personalized practice?", isPresented: $isConfirmingSATConsent, titleVisibility: .visible) {
-                Button("I’m 18 or older and agree") { Task { await model.setSATConsent(true) } }
+                Button("Yes") { Task { await model.setSATConsent(true) } }
                 Button("Keep practice offline", role: .cancel) {}
             } message: {
                 Text("Earnly shares selected SAT math question types with Groq to prepare future sessions. Your answers and practice history stay on this device. Turn AI practice off here to remove generated questions that haven’t been assigned.")

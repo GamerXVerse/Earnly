@@ -38,7 +38,7 @@ The public API returned application JSON without redirects or Vercel authenticat
 | Backend | Clean npm install and TypeScript type check passed. Seven tests passed, including mocked provider and attestation flows and a compiled route-loading test. |
 | Signed iOS Release | Archive, signature checks, and production entitlement checks passed. Installed and launched on the connected iPhone. |
 
-Earnly still starts practice using the offline question bank. The app requires the existing adult self-attestation and opt-in before sending any learning-derived topics. Rewards and monitoring can proceed independently of the network.
+Earnly still starts practice using the offline question bank. At the time of this verification, the app requested adult self-attestation and opt-in before sending any learning-derived topics. See the [implementation guide](groq-personalization-implementation.md#privacy-and-production-limits) for the current consent flow. Rewards and monitoring can proceed independently of the network.
 
 Production App Attest enrollment and live Groq inference require an eligible user to opt in on the iPhone. The install and launch succeeded. An authenticated generation result and its appearance in the device’s practice session are pending confirmation. Simulator and mocked tests do not establish a live provider result.
 
