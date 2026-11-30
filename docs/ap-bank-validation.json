@@ -1,0 +1,200 @@
+{
+  "independentHumanEducatorReviews": 0,
+  "productionActivated": false,
+  "rejectedItemsInFinalSet": 0,
+  "remaining": 1445,
+  "schemaVersion": 1,
+  "sharedValidator": {
+    "exactDuplicates": 0,
+    "legacySATTemplatePairs": 308,
+    "offlineSessionResults": {
+      "biology": 10,
+      "calculus-ab": 10,
+      "chemistry": 10,
+      "computer-science-a": 10,
+      "physics-1": 10,
+      "precalculus": 10,
+      "us-history": 10
+    },
+    "unexpectedNearDuplicates": 0
+  },
+  "status": "validatedDevelopmentContent",
+  "subjects": {
+    "biology": {
+      "calculator": {},
+      "difficulty": {
+        "advanced": 15,
+        "intermediate": 24,
+        "introductory": 10
+      },
+      "remaining": 201,
+      "target": 250,
+      "units": {
+        "1": 6,
+        "2": 6,
+        "3": 6,
+        "4": 6,
+        "5": 6,
+        "6": 6,
+        "7": 6,
+        "8": 7
+      },
+      "validated": 49,
+      "verification": {
+        "editorialReview": 49
+      }
+    },
+    "calculus-ab": {
+      "calculator": {
+        "notPermitted": 66
+      },
+      "difficulty": {
+        "advanced": 17,
+        "intermediate": 32,
+        "introductory": 17
+      },
+      "remaining": 234,
+      "target": 300,
+      "units": {
+        "1": 10,
+        "2": 8,
+        "3": 7,
+        "4": 8,
+        "5": 9,
+        "6": 9,
+        "7": 7,
+        "8": 8
+      },
+      "validated": 66,
+      "verification": {
+        "editorialReview": 22,
+        "exactRational": 44
+      }
+    },
+    "chemistry": {
+      "calculator": {
+        "permitted": 72
+      },
+      "difficulty": {
+        "advanced": 26,
+        "intermediate": 34,
+        "introductory": 12
+      },
+      "remaining": 178,
+      "target": 250,
+      "units": {
+        "1": 8,
+        "2": 8,
+        "3": 8,
+        "4": 8,
+        "5": 8,
+        "6": 8,
+        "7": 8,
+        "8": 8,
+        "9": 8
+      },
+      "validated": 72,
+      "verification": {
+        "editorialReview": 49,
+        "exactRational": 23
+      }
+    },
+    "computer-science-a": {
+      "calculator": {},
+      "difficulty": {
+        "advanced": 13,
+        "intermediate": 25,
+        "introductory": 12
+      },
+      "remaining": 250,
+      "target": 300,
+      "units": {
+        "1": 11,
+        "2": 14,
+        "3": 9,
+        "4": 16
+      },
+      "validated": 50,
+      "verification": {
+        "javaCompileError": 3,
+        "javaOutput": 47
+      }
+    },
+    "physics-1": {
+      "calculator": {
+        "permitted": 80
+      },
+      "difficulty": {
+        "advanced": 31,
+        "intermediate": 37,
+        "introductory": 12
+      },
+      "remaining": 170,
+      "target": 250,
+      "units": {
+        "1": 10,
+        "2": 10,
+        "3": 10,
+        "4": 10,
+        "5": 10,
+        "6": 10,
+        "7": 10,
+        "8": 10
+      },
+      "validated": 80,
+      "verification": {
+        "editorialReview": 41,
+        "exactRational": 39
+      }
+    },
+    "precalculus": {
+      "calculator": {
+        "notPermitted": 54
+      },
+      "difficulty": {
+        "advanced": 16,
+        "intermediate": 28,
+        "introductory": 10
+      },
+      "remaining": 196,
+      "target": 250,
+      "units": {
+        "1": 18,
+        "2": 18,
+        "3": 18
+      },
+      "validated": 54,
+      "verification": {
+        "editorialReview": 20,
+        "exactRational": 34
+      }
+    },
+    "us-history": {
+      "calculator": {},
+      "difficulty": {
+        "advanced": 25,
+        "intermediate": 39,
+        "introductory": 20
+      },
+      "remaining": 216,
+      "target": 300,
+      "units": {
+        "1": 6,
+        "2": 6,
+        "3": 10,
+        "4": 10,
+        "5": 10,
+        "6": 10,
+        "7": 10,
+        "8": 14,
+        "9": 8
+      },
+      "validated": 84,
+      "verification": {
+        "editorialReview": 84
+      }
+    }
+  },
+  "target": 1900,
+  "total": 455
+}
