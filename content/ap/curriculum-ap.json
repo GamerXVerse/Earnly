@@ -1,0 +1,3225 @@
+{
+  "exams": {
+    "ap:biology": {
+      "file": "ap-biology",
+      "skills": {
+        "amplification": {
+          "domain": "Signal Transduction",
+          "objective": "Identify amplification at a step in a signaling cascade.",
+          "section": "Biology",
+          "skill": "Visual Representations",
+          "unit": "4"
+        },
+        "analogous-wings": {
+          "domain": "Common Ancestry",
+          "objective": "Distinguish convergent traits from a homologous origin.",
+          "section": "Biology",
+          "skill": "Concept Explanation",
+          "unit": "7"
+        },
+        "behavior-cue": {
+          "domain": "Responses to the Environment",
+          "objective": "Design a test that separates a cue from temperature effects.",
+          "section": "Biology",
+          "skill": "Questions and Methods",
+          "unit": "8"
+        },
+        "buffer-response": {
+          "domain": "Properties of Water",
+          "objective": "Explain the role of buffer in an investigation.",
+          "section": "Biology",
+          "skill": "Questions and Methods",
+          "unit": "1"
+        },
+        "carrier-plateau": {
+          "domain": "Facilitated Diffusion",
+          "objective": "Interpret saturation in transport through a membrane protein.",
+          "section": "Biology",
+          "skill": "Argumentation",
+          "unit": "2"
+        },
+        "cell-specific-rna": {
+          "domain": "Cell Specialization",
+          "objective": "Infer differential expression from transcription evidence.",
+          "section": "Biology",
+          "skill": "Argumentation",
+          "unit": "6"
+        },
+        "checkpoint-contents": {
+          "domain": "Cell Cycle",
+          "objective": "Relate DNA content to replication across phases.",
+          "section": "Biology",
+          "skill": "Visual Representations",
+          "unit": "4"
+        },
+        "chemical-storage": {
+          "domain": "Photosynthesis",
+          "objective": "Connect light reactions to carbon fixation.",
+          "section": "Biology",
+          "skill": "Concept Explanation",
+          "unit": "3"
+        },
+        "codominance": {
+          "domain": "Non-Mendelian Genetics",
+          "objective": "Distinguish simultaneous expression from an intermediate phenotype.",
+          "section": "Biology",
+          "skill": "Concept Explanation",
+          "unit": "5"
+        },
+        "common-ancestor": {
+          "domain": "Phylogeny",
+          "objective": "Interpret relatedness using most recent shared ancestry.",
+          "section": "Biology",
+          "skill": "Visual Representations",
+          "unit": "7"
+        },
+        "complement-lipid": {
+          "domain": "Properties of Biological Macromolecules",
+          "objective": "Relate amphipathic structure to assembly in water.",
+          "section": "Biology",
+          "skill": "Concept Explanation",
+          "unit": "1"
+        },
+        "density-dependence": {
+          "domain": "Density and Population Growth",
+          "objective": "Recognize a population limit whose effect varies with density.",
+          "section": "Biology",
+          "skill": "Concept Explanation",
+          "unit": "8"
+        },
+        "dialysis-bags": {
+          "domain": "Tonicity and Osmoregulation",
+          "objective": "Interpret mass changes in an osmosis model.",
+          "section": "Biology",
+          "skill": "Representing and Describing Data",
+          "unit": "2"
+        },
+        "divergence": {
+          "domain": "Speciation",
+          "objective": "Identify evidence for reproductive isolation.",
+          "section": "Biology",
+          "skill": "Argumentation",
+          "unit": "7"
+        },
+        "dna-checkpoint": {
+          "domain": "Regulation of Cell Cycle",
+          "objective": "Relate a checkpoint to DNA integrity before division.",
+          "section": "Biology",
+          "skill": "Concept Explanation",
+          "unit": "4"
+        },
+        "energy-transfer": {
+          "domain": "Energy Flow Through Ecosystems",
+          "objective": "Trace why less energy reaches higher trophic levels.",
+          "section": "Biology",
+          "skill": "Concept Explanation",
+          "unit": "8"
+        },
+        "epigenetic-data": {
+          "domain": "Regulation of Gene Expression",
+          "objective": "Design a comparison that separates a regulatory mark from sequence differences.",
+          "section": "Biology",
+          "skill": "Questions and Methods",
+          "unit": "6"
+        },
+        "fat-bends": {
+          "domain": "Properties of Biological Macromolecules",
+          "objective": "Relate bond configuration to lipid packing.",
+          "section": "Biology",
+          "skill": "Concept Explanation",
+          "unit": "1"
+        },
+        "founder": {
+          "domain": "Population Genetics",
+          "objective": "Distinguish founder effects from selection.",
+          "section": "Biology",
+          "skill": "Concept Explanation",
+          "unit": "7"
+        },
+        "gradient-loss": {
+          "domain": "Cellular Respiration",
+          "objective": "Connect membrane gradients to ATP synthesis.",
+          "section": "Biology",
+          "skill": "Concept Explanation",
+          "unit": "3"
+        },
+        "grazer-change": {
+          "domain": "Community Ecology",
+          "objective": "Distinguish an observed treatment effect from claims about a broad environment.",
+          "section": "Biology",
+          "skill": "Argumentation",
+          "unit": "8"
+        },
+        "hardy-baseline": {
+          "domain": "Hardy-Weinberg Equilibrium",
+          "objective": "Apply an equilibrium allele-frequency model.",
+          "section": "Biology",
+          "skill": "Statistical Tests and Data Analysis",
+          "unit": "7"
+        },
+        "independent-families": {
+          "domain": "Mendelian Genetics",
+          "objective": "Distinguish independent offspring events from expected proportions.",
+          "section": "Biology",
+          "skill": "Statistical Tests and Data Analysis",
+          "unit": "5"
+        },
+        "light-rates": {
+          "domain": "Photosynthesis",
+          "objective": "Use a plateau to propose a testable alternative limitation.",
+          "section": "Biology",
+          "skill": "Argumentation",
+          "unit": "3"
+        },
+        "linkage": {
+          "domain": "Non-Mendelian Genetics",
+          "objective": "Use offspring proportions to explain physical linkage.",
+          "section": "Biology",
+          "skill": "Argumentation",
+          "unit": "5"
+        },
+        "negative-feedback": {
+          "domain": "Feedback",
+          "objective": "Identify a response that opposes the original perturbation.",
+          "section": "Biology",
+          "skill": "Argumentation",
+          "unit": "4"
+        },
+        "noncompetitive-model": {
+          "domain": "Enzymes",
+          "objective": "Use maximal-rate evidence to evaluate an inhibition model.",
+          "section": "Biology",
+          "skill": "Argumentation",
+          "unit": "3"
+        },
+        "nondisjunction": {
+          "domain": "Meiosis",
+          "objective": "Contrast gamete patterns after nondisjunction in meiosis I and II.",
+          "section": "Biology",
+          "skill": "Visual Representations",
+          "unit": "5"
+        },
+        "nutrient-evidence": {
+          "domain": "Disruptions to Ecosystems",
+          "objective": "Use a matched comparison to connect resource inputs and community response.",
+          "section": "Biology",
+          "skill": "Argumentation",
+          "unit": "8"
+        },
+        "organelle-origin": {
+          "domain": "Origins of Cell Compartmentalization",
+          "objective": "Evaluate evidence for endosymbiotic ancestry.",
+          "section": "Biology",
+          "skill": "Argumentation",
+          "unit": "2"
+        },
+        "oxidation-acceptor": {
+          "domain": "Cellular Respiration",
+          "objective": "Identify the terminal electron acceptor in aerobic respiration.",
+          "section": "Biology",
+          "skill": "Concept Explanation",
+          "unit": "3"
+        },
+        "peptide-cleavage": {
+          "domain": "Structure of Biological Macromolecules",
+          "objective": "Distinguish hydrolysis from dehydration reactions.",
+          "section": "Biology",
+          "skill": "Concept Explanation",
+          "unit": "1"
+        },
+        "ph-optimum": {
+          "domain": "Environmental Impacts on Enzyme Function",
+          "objective": "Explain changes in enzyme activity without equating pH with temperature.",
+          "section": "Biology",
+          "skill": "Concept Explanation",
+          "unit": "3"
+        },
+        "population-net": {
+          "domain": "Population Ecology",
+          "objective": "Apply a closed-population accounting model.",
+          "section": "Biology",
+          "skill": "Statistical Tests and Data Analysis",
+          "unit": "8"
+        },
+        "promoter-loss": {
+          "domain": "Regulation of Gene Expression",
+          "objective": "Predict transcript changes after removal of a regulatory DNA region.",
+          "section": "Biology",
+          "skill": "Argumentation",
+          "unit": "6"
+        },
+        "recovery-function": {
+          "domain": "Disruptions to Ecosystems",
+          "objective": "Measure an ecosystem process separately from species presence.",
+          "section": "Biology",
+          "skill": "Questions and Methods",
+          "unit": "8"
+        },
+        "reproductive-success": {
+          "domain": "Natural Selection",
+          "objective": "Apply reproductive fitness rather than strength or lifespan.",
+          "section": "Biology",
+          "skill": "Concept Explanation",
+          "unit": "7"
+        },
+        "secretory-route": {
+          "domain": "Cell Structure and Function",
+          "objective": "Trace processing and export of a secreted protein.",
+          "section": "Biology",
+          "skill": "Concept Explanation",
+          "unit": "2"
+        },
+        "segregation-alleles": {
+          "domain": "Mendelian Genetics",
+          "objective": "Connect the segregation of alleles to homolog movement.",
+          "section": "Biology",
+          "skill": "Concept Explanation",
+          "unit": "5"
+        },
+        "signal-receptor": {
+          "domain": "Signal Transduction",
+          "objective": "Explain specificity in a cellular response.",
+          "section": "Biology",
+          "skill": "Concept Explanation",
+          "unit": "4"
+        },
+        "silent-change": {
+          "domain": "Mutations",
+          "objective": "Use degeneracy of the genetic code to explain a substitution.",
+          "section": "Biology",
+          "skill": "Concept Explanation",
+          "unit": "6"
+        },
+        "sodium-gradient": {
+          "domain": "Active Transport",
+          "objective": "Distinguish primary from secondary active transport.",
+          "section": "Biology",
+          "skill": "Concept Explanation",
+          "unit": "2"
+        },
+        "spindle-phase": {
+          "domain": "Cell Cycle",
+          "objective": "Distinguish attachment from separation during mitosis.",
+          "section": "Biology",
+          "skill": "Visual Representations",
+          "unit": "4"
+        },
+        "splicing": {
+          "domain": "Transcription and RNA Processing",
+          "objective": "Distinguish splicing products from translation products.",
+          "section": "Biology",
+          "skill": "Concept Explanation",
+          "unit": "6"
+        },
+        "surface-cubes": {
+          "domain": "Cell Size",
+          "objective": "Use surface-area-to-volume scaling to reason about exchange.",
+          "section": "Biology",
+          "skill": "Visual Representations",
+          "unit": "2"
+        },
+        "template-reading": {
+          "domain": "DNA and RNA Structure",
+          "objective": "Infer an RNA sequence from an oriented DNA template.",
+          "section": "Biology",
+          "skill": "Concept Explanation",
+          "unit": "6"
+        },
+        "terminal-base": {
+          "domain": "Nucleic Acids",
+          "objective": "Connect complementarity with strand orientation.",
+          "section": "Biology",
+          "skill": "Visual Representations",
+          "unit": "1"
+        },
+        "test-cross": {
+          "domain": "Mendelian Genetics",
+          "objective": "Design a cross to distinguish two possible genotypes.",
+          "section": "Biology",
+          "skill": "Questions and Methods",
+          "unit": "5"
+        },
+        "water-meniscus": {
+          "domain": "Properties of Water",
+          "objective": "Connect water polarity to observable behavior.",
+          "section": "Biology",
+          "skill": "Concept Explanation",
+          "unit": "1"
+        }
+      }
+    },
+    "ap:calculus-ab": {
+      "file": "ap-calculus-ab",
+      "skills": {
+        "u1-cancel-factor": {
+          "domain": "Algebraic limits",
+          "objective": "Evaluate a limit by removing a common factor",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "1"
+        },
+        "u1-continuous-join": {
+          "domain": "Continuity",
+          "objective": "Choose a parameter to make a piecewise function continuous",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "1"
+        },
+        "u1-discontinuous-value": {
+          "domain": "Limits from local behavior",
+          "objective": "Distinguish a function value from its limit",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "1"
+        },
+        "u1-infinite-degree": {
+          "domain": "Limits at infinity",
+          "objective": "Determine horizontal behavior by dominant terms",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "1"
+        },
+        "u1-ivt-assumptions": {
+          "domain": "Intermediate value theorem",
+          "objective": "Identify the continuity hypothesis for a guaranteed crossing",
+          "section": "Conceptual reasoning",
+          "skill": "Justification",
+          "unit": "1"
+        },
+        "u1-one-sided-pole": {
+          "domain": "Infinite limits",
+          "objective": "Use factor signs to distinguish one-sided behavior",
+          "section": "Conceptual reasoning",
+          "skill": "Communicating mathematical reasoning",
+          "unit": "1"
+        },
+        "u1-rationalize-root": {
+          "domain": "Algebraic limits",
+          "objective": "Use conjugates to evaluate a radical quotient",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "1"
+        },
+        "u1-removable-hole": {
+          "domain": "Types of discontinuities",
+          "objective": "Classify a gap that can be fixed by changing one point",
+          "section": "Conceptual reasoning",
+          "skill": "Communicating mathematical reasoning",
+          "unit": "1"
+        },
+        "u1-squeeze-quadratic": {
+          "domain": "Squeeze theorem",
+          "objective": "Determine a limit from an upper and lower bound",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "1"
+        },
+        "u1-two-trends-data": {
+          "domain": "One-sided limits",
+          "objective": "Infer distinct one-sided trends from an ordered table",
+          "section": "Conceptual reasoning",
+          "skill": "Connecting representations",
+          "unit": "1"
+        },
+        "u2-cusp-derivative": {
+          "domain": "Differentiability",
+          "objective": "Compare the one-sided derivatives at a corner",
+          "section": "Conceptual reasoning",
+          "skill": "Communicating mathematical reasoning",
+          "unit": "2"
+        },
+        "u2-derivative-table-estimate": {
+          "domain": "Numerical representations of derivatives",
+          "objective": "Use a centered secant slope to estimate a derivative",
+          "section": "Mathematics",
+          "skill": "Connecting representations",
+          "unit": "2"
+        },
+        "u2-difference-quotient": {
+          "domain": "Derivative definition",
+          "objective": "Evaluate an instantaneous rate from a difference quotient",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "2"
+        },
+        "u2-exp-slope-line": {
+          "domain": "Tangent lines",
+          "objective": "Recover the intercept of an exponential tangent line",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "2"
+        },
+        "u2-product-jet": {
+          "domain": "Product rule",
+          "objective": "Use both measured function values and derivatives",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "2"
+        },
+        "u2-quotient-snapshot": {
+          "domain": "Quotient rule",
+          "objective": "Evaluate the derivative of a quotient from local data",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "2"
+        },
+        "u2-secant-v-tangent": {
+          "domain": "Rate representations",
+          "objective": "Distinguish average from instantaneous slope",
+          "section": "Conceptual reasoning",
+          "skill": "Communicating mathematical reasoning",
+          "unit": "2"
+        },
+        "u2-trig-rate": {
+          "domain": "Trigonometric derivatives",
+          "objective": "Evaluate a derivative with a sine and cosine term",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "2"
+        },
+        "u3-higher-trig": {
+          "domain": "Higher derivatives",
+          "objective": "Combine chain-rule factors in a second derivative",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "3"
+        },
+        "u3-imp-circle": {
+          "domain": "Implicit differentiation",
+          "objective": "Find a tangent slope to a level curve",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "3"
+        },
+        "u3-inverse-data": {
+          "domain": "Inverse functions",
+          "objective": "Find the derivative of an inverse from paired input and output",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "3"
+        },
+        "u3-inverse-trig-rate": {
+          "domain": "Inverse trigonometric derivatives",
+          "objective": "Apply the chain rule to inverse tangent",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "3"
+        },
+        "u3-linked-inputs": {
+          "domain": "Chain rule",
+          "objective": "Infer an inner derivative from two related derivative values",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "3"
+        },
+        "u3-logs-chain": {
+          "domain": "Composite derivatives",
+          "objective": "Differentiate a logarithm whose argument is a function",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "3"
+        },
+        "u3-nested-square": {
+          "domain": "Chain rule",
+          "objective": "Evaluate the derivative of a polynomial composition",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "3"
+        },
+        "u4-balloon-radius": {
+          "domain": "Related rates",
+          "objective": "Use a known diameter to recover a spherical volume rate",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "4"
+        },
+        "u4-ladder-endpoint": {
+          "domain": "Related rates",
+          "objective": "Relate perpendicular distances that have a constant hypotenuse",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "4"
+        },
+        "u4-linear-approx": {
+          "domain": "Local linearity",
+          "objective": "Use tangent data to estimate a nearby value",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "4"
+        },
+        "u4-local-overestimate": {
+          "domain": "Linearization",
+          "objective": "Use concavity to compare a tangent estimate with the curve",
+          "section": "Conceptual reasoning",
+          "skill": "Justification",
+          "unit": "4"
+        },
+        "u4-rate-dimension": {
+          "domain": "Interpreting derivatives",
+          "objective": "Identify units of an instantaneous rate",
+          "section": "Conceptual reasoning",
+          "skill": "Communicating mathematical reasoning",
+          "unit": "4"
+        },
+        "u4-related-rectangle": {
+          "domain": "Related rates",
+          "objective": "Find an area rate from two changing side lengths",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "4"
+        },
+        "u4-speed-v-direction": {
+          "domain": "Comparing velocity and acceleration",
+          "objective": "Determine whether speed grows or shrinks in a stated direction",
+          "section": "Conceptual reasoning",
+          "skill": "Communicating mathematical reasoning",
+          "unit": "4"
+        },
+        "u4-velocity-change": {
+          "domain": "Motion",
+          "objective": "Compute acceleration from a position model",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "4"
+        },
+        "u5-closed-endpoints": {
+          "domain": "Absolute extrema",
+          "objective": "Compare endpoints and critical points on a closed interval",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "5"
+        },
+        "u5-fence-river": {
+          "domain": "Optimization",
+          "objective": "Maximize a constrained area with a quadratic model",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "5"
+        },
+        "u5-flat-no-turn": {
+          "domain": "First derivative test",
+          "objective": "Distinguish a zero derivative from a local extremum",
+          "section": "Conceptual reasoning",
+          "skill": "Communicating mathematical reasoning",
+          "unit": "5"
+        },
+        "u5-graph-concavity-bars": {
+          "domain": "Graphical interpretation",
+          "objective": "Infer concavity from increasing derivative values",
+          "section": "Conceptual reasoning",
+          "skill": "Connecting representations",
+          "unit": "5"
+        },
+        "u5-inflection-check": {
+          "domain": "Concavity",
+          "objective": "Distinguish zeros of a second derivative from concavity changes",
+          "section": "Conceptual reasoning",
+          "skill": "Communicating mathematical reasoning",
+          "unit": "5"
+        },
+        "u5-interpret-derivative-sign": {
+          "domain": "Increasing and decreasing behavior",
+          "objective": "Separate function sign from increasing or decreasing behavior",
+          "section": "Conceptual reasoning",
+          "skill": "Communicating mathematical reasoning",
+          "unit": "5"
+        },
+        "u5-mvt-line": {
+          "domain": "Mean value theorem",
+          "objective": "Locate a point with a prescribed secant slope",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "5"
+        },
+        "u5-rolle-conditions": {
+          "domain": "Rolle's theorem",
+          "objective": "Check which assumption fails at a kink",
+          "section": "Conceptual reasoning",
+          "skill": "Justification",
+          "unit": "5"
+        },
+        "u5-second-derivative-test": {
+          "domain": "Second derivative test",
+          "objective": "Use derivative data to classify a local minimum",
+          "section": "Conceptual reasoning",
+          "skill": "Justification",
+          "unit": "5"
+        },
+        "u6-definite-poly": {
+          "domain": "Definite integrals",
+          "objective": "Apply an antiderivative at both endpoints",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "6"
+        },
+        "u6-ftc-lower": {
+          "domain": "Accumulation functions",
+          "objective": "Differentiate an integral with a decreasing lower bound",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "6"
+        },
+        "u6-ftc-upper": {
+          "domain": "Accumulation functions",
+          "objective": "Differentiate an integral whose endpoint is a composition",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "6"
+        },
+        "u6-improper-comparison-bounds": {
+          "domain": "Bounding an integral",
+          "objective": "Use pointwise inequalities to bound signed accumulation",
+          "section": "Conceptual reasoning",
+          "skill": "Communicating mathematical reasoning",
+          "unit": "6"
+        },
+        "u6-left-approx-monotone": {
+          "domain": "Riemann sum bounds",
+          "objective": "Infer an approximation direction from monotonicity",
+          "section": "Conceptual reasoning",
+          "skill": "Communicating mathematical reasoning",
+          "unit": "6"
+        },
+        "u6-reversed-parts": {
+          "domain": "Definite integral properties",
+          "objective": "Combine adjacent integrals and reverse orientation",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "6"
+        },
+        "u6-riemann-sign": {
+          "domain": "Riemann sums",
+          "objective": "Separate signed area from geometric area",
+          "section": "Conceptual reasoning",
+          "skill": "Communicating mathematical reasoning",
+          "unit": "6"
+        },
+        "u6-substitution-powers": {
+          "domain": "Substitution",
+          "objective": "Adjust bounds under a change of variables",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "6"
+        },
+        "u6-trapezoid-uneven": {
+          "domain": "Riemann sums",
+          "objective": "Apply the trapezoidal rule to unequal subintervals",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "6"
+        },
+        "u7-exponential-rate-initial": {
+          "domain": "Exponential models",
+          "objective": "Find a proportionality constant from an observed rate",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "7"
+        },
+        "u7-growth-ratio": {
+          "domain": "Exponential change",
+          "objective": "Use one doubling interval to predict a later population ratio",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "7"
+        },
+        "u7-separable-square": {
+          "domain": "Separation of variables",
+          "objective": "Apply an initial condition to a separable equation",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "7"
+        },
+        "u7-slope-field-direction": {
+          "domain": "Reasoning with slope fields",
+          "objective": "Locate where a solution is increasing from the signs of field segments",
+          "section": "Conceptual reasoning",
+          "skill": "Communicating mathematical reasoning",
+          "unit": "7"
+        },
+        "u7-slope-field-zero": {
+          "domain": "Slope fields",
+          "objective": "Interpret zero-slope locations of an autonomous equation",
+          "section": "Conceptual reasoning",
+          "skill": "Communicating mathematical reasoning",
+          "unit": "7"
+        },
+        "u7-tank-de-model": {
+          "domain": "Modeling with differential equations",
+          "objective": "Translate a proportional change statement into a differential equation",
+          "section": "Conceptual reasoning",
+          "skill": "Communicating mathematical reasoning",
+          "unit": "7"
+        },
+        "u7-verify-solution": {
+          "domain": "Verifying solutions",
+          "objective": "Substitute a proposed solution and check the initial value",
+          "section": "Conceptual reasoning",
+          "skill": "Communicating mathematical reasoning",
+          "unit": "7"
+        },
+        "u8-area-difference": {
+          "domain": "Areas between curves",
+          "objective": "Integrate the upper function minus the lower function",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "8"
+        },
+        "u8-average-function": {
+          "domain": "Average value",
+          "objective": "Divide signed accumulation by interval length",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "8"
+        },
+        "u8-bucket-net-input": {
+          "domain": "Accumulation in context",
+          "objective": "Combine integrated inflow and outflow with a starting amount",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "8"
+        },
+        "u8-disk-offset": {
+          "domain": "Volumes of revolution",
+          "objective": "Measure washer radii from an axis above the region",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "8"
+        },
+        "u8-motion-distance": {
+          "domain": "Accumulation in motion",
+          "objective": "Split total distance at a change in direction",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "8"
+        },
+        "u8-square-sections": {
+          "domain": "Known cross sections",
+          "objective": "Recover volume from square cross-sectional area",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "8"
+        },
+        "u8-triangle-section": {
+          "domain": "Known cross sections",
+          "objective": "Use an equilateral triangle's area with a linear side",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "8"
+        },
+        "u8-washer-revolution": {
+          "domain": "Volumes of revolution",
+          "objective": "Use squared radii for a washer",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "8"
+        }
+      }
+    },
+    "ap:chemistry": {
+      "file": "ap-chemistry",
+      "skills": {
+        "u1-big-ionization-step": {
+          "domain": "Atomic Structure and Properties",
+          "objective": "Connect isotope abundances, electronic structure, and periodic trends to measurements.",
+          "section": "Science",
+          "skill": "Analyze atomic evidence",
+          "unit": "1"
+        },
+        "u1-empirical-count": {
+          "domain": "Atomic Structure and Properties",
+          "objective": "Compare atomic data with electron configuration and effective nuclear charge.",
+          "section": "Science",
+          "skill": "Interpret atomic measurements",
+          "unit": "1"
+        },
+        "u1-isoelectronic": {
+          "domain": "Atomic Structure and Properties",
+          "objective": "Connect isotope abundances, electronic structure, and periodic trends to measurements.",
+          "section": "Science",
+          "skill": "Analyze atomic evidence",
+          "unit": "1"
+        },
+        "u1-mass-percentage": {
+          "domain": "Atomic Structure and Properties",
+          "objective": "Connect isotope abundances, electronic structure, and periodic trends to measurements.",
+          "section": "Mathematics",
+          "skill": "Analyze atomic evidence",
+          "unit": "1"
+        },
+        "u1-mass-spectrum": {
+          "domain": "Atomic Structure and Properties",
+          "objective": "Connect isotope abundances, electronic structure, and periodic trends to measurements.",
+          "section": "Mathematics",
+          "skill": "Analyze atomic evidence",
+          "unit": "1"
+        },
+        "u1-metal-config": {
+          "domain": "Atomic Structure and Properties",
+          "objective": "Connect isotope abundances, electronic structure, and periodic trends to measurements.",
+          "section": "Science",
+          "skill": "Analyze atomic evidence",
+          "unit": "1"
+        },
+        "u1-periodic-radius": {
+          "domain": "Atomic Structure and Properties",
+          "objective": "Compare atomic data with electron configuration and effective nuclear charge.",
+          "section": "Science",
+          "skill": "Interpret atomic measurements",
+          "unit": "1"
+        },
+        "u1-pes-order": {
+          "domain": "Atomic Structure and Properties",
+          "objective": "Connect isotope abundances, electronic structure, and periodic trends to measurements.",
+          "section": "Science",
+          "skill": "Analyze atomic evidence",
+          "unit": "1"
+        },
+        "u2-acetylene-bonds": {
+          "domain": "Compound Structure and Properties",
+          "objective": "Use bonding models, Lewis structures, polarity, and molecular geometry to explain properties.",
+          "section": "Science",
+          "skill": "Explain structure and bonding",
+          "unit": "2"
+        },
+        "u2-ionic-lattice": {
+          "domain": "Compound Structure and Properties",
+          "objective": "Use bonding models, Lewis structures, polarity, and molecular geometry to explain properties.",
+          "section": "Science",
+          "skill": "Explain structure and bonding",
+          "unit": "2"
+        },
+        "u2-lone-pair-shape": {
+          "domain": "Compound Structure and Properties",
+          "objective": "Use bonding models, Lewis structures, polarity, and molecular geometry to explain properties.",
+          "section": "Science",
+          "skill": "Explain structure and bonding",
+          "unit": "2"
+        },
+        "u2-methane-angle": {
+          "domain": "Compound Structure and Properties",
+          "objective": "Use bonding models, Lewis structures, polarity, and molecular geometry to explain properties.",
+          "section": "Science",
+          "skill": "Explain structure and bonding",
+          "unit": "2"
+        },
+        "u2-nitrate-length": {
+          "domain": "Compound Structure and Properties",
+          "objective": "Use bonding models, Lewis structures, polarity, and molecular geometry to explain properties.",
+          "section": "Science",
+          "skill": "Explain structure and bonding",
+          "unit": "2"
+        },
+        "u2-nitrogen-bond": {
+          "domain": "Compound Structure and Properties",
+          "objective": "Relate electron sharing and lattice structures to chemical behavior.",
+          "section": "Science",
+          "skill": "Interpret molecular representations",
+          "unit": "2"
+        },
+        "u2-solid-electrical": {
+          "domain": "Compound Structure and Properties",
+          "objective": "Relate electron sharing and lattice structures to chemical behavior.",
+          "section": "Science",
+          "skill": "Interpret molecular representations",
+          "unit": "2"
+        },
+        "u2-water-polar": {
+          "domain": "Compound Structure and Properties",
+          "objective": "Use bonding models, Lewis structures, polarity, and molecular geometry to explain properties.",
+          "section": "Science",
+          "skill": "Explain structure and bonding",
+          "unit": "2"
+        },
+        "u3-chromatography": {
+          "domain": "Properties of Substances and Mixtures",
+          "objective": "Relate particle-level attractions and gas or solution models to observable properties.",
+          "section": "Science",
+          "skill": "Model particle interactions",
+          "unit": "3"
+        },
+        "u3-concentrate-via-solvent": {
+          "domain": "Properties of Substances and Mixtures",
+          "objective": "Relate particle-level attractions and gas or solution models to observable properties.",
+          "section": "Science",
+          "skill": "Model particle interactions",
+          "unit": "3"
+        },
+        "u3-conductivity-dissolution": {
+          "domain": "Properties of Substances and Mixtures",
+          "objective": "Distinguish measurable gas and intermolecular properties.",
+          "section": "Science",
+          "skill": "Analyze gas and solution data",
+          "unit": "3"
+        },
+        "u3-dilution": {
+          "domain": "Properties of Substances and Mixtures",
+          "objective": "Relate particle-level attractions and gas or solution models to observable properties.",
+          "section": "Mathematics",
+          "skill": "Model particle interactions",
+          "unit": "3"
+        },
+        "u3-gas-compress": {
+          "domain": "Properties of Substances and Mixtures",
+          "objective": "Relate particle-level attractions and gas or solution models to observable properties.",
+          "section": "Mathematics",
+          "skill": "Model particle interactions",
+          "unit": "3"
+        },
+        "u3-kinetic-helium-argon": {
+          "domain": "Properties of Substances and Mixtures",
+          "objective": "Distinguish measurable gas and intermolecular properties.",
+          "section": "Science",
+          "skill": "Analyze gas and solution data",
+          "unit": "3"
+        },
+        "u3-pentane-boiling": {
+          "domain": "Properties of Substances and Mixtures",
+          "objective": "Relate particle-level attractions and gas or solution models to observable properties.",
+          "section": "Science",
+          "skill": "Model particle interactions",
+          "unit": "3"
+        },
+        "u3-pressure-sum": {
+          "domain": "Properties of Substances and Mixtures",
+          "objective": "Relate particle-level attractions and gas or solution models to observable properties.",
+          "section": "Mathematics",
+          "skill": "Model particle interactions",
+          "unit": "3"
+        },
+        "u4-carbonate-acid": {
+          "domain": "Chemical Reactions",
+          "objective": "Interpret equations and molecule ratios in precipitation, acid–base, redox, and stoichiometry.",
+          "section": "Science",
+          "skill": "Represent chemical change",
+          "unit": "4"
+        },
+        "u4-electron-count": {
+          "domain": "Chemical Reactions",
+          "objective": "Balance atoms and charge and compare measured quantities with reaction ratios.",
+          "section": "Mathematics",
+          "skill": "Track stoichiometry and charge",
+          "unit": "4"
+        },
+        "u4-limiting-water": {
+          "domain": "Chemical Reactions",
+          "objective": "Interpret equations and molecule ratios in precipitation, acid–base, redox, and stoichiometry.",
+          "section": "Mathematics",
+          "skill": "Represent chemical change",
+          "unit": "4"
+        },
+        "u4-nitrate-spectator": {
+          "domain": "Chemical Reactions",
+          "objective": "Interpret equations and molecule ratios in precipitation, acid–base, redox, and stoichiometry.",
+          "section": "Science",
+          "skill": "Represent chemical change",
+          "unit": "4"
+        },
+        "u4-oxidation-cu": {
+          "domain": "Chemical Reactions",
+          "objective": "Interpret equations and molecule ratios in precipitation, acid–base, redox, and stoichiometry.",
+          "section": "Science",
+          "skill": "Represent chemical change",
+          "unit": "4"
+        },
+        "u4-oxygen-balance": {
+          "domain": "Chemical Reactions",
+          "objective": "Interpret equations and molecule ratios in precipitation, acid–base, redox, and stoichiometry.",
+          "section": "Mathematics",
+          "skill": "Represent chemical change",
+          "unit": "4"
+        },
+        "u4-phosphate-ratio": {
+          "domain": "Chemical Reactions",
+          "objective": "Interpret equations and molecule ratios in precipitation, acid–base, redox, and stoichiometry.",
+          "section": "Mathematics",
+          "skill": "Represent chemical change",
+          "unit": "4"
+        },
+        "u4-silver-capacity": {
+          "domain": "Chemical Reactions",
+          "objective": "Balance atoms and charge and compare measured quantities with reaction ratios.",
+          "section": "Mathematics",
+          "skill": "Track stoichiometry and charge",
+          "unit": "4"
+        },
+        "u5-catalyst-equil": {
+          "domain": "Kinetics",
+          "objective": "Interpret initial-rate measurements, rate laws, reaction mechanisms, and catalytic effects.",
+          "section": "Science",
+          "skill": "Use rate evidence",
+          "unit": "5"
+        },
+        "u5-data-order": {
+          "domain": "Kinetics",
+          "objective": "Interpret initial-rate measurements, rate laws, reaction mechanisms, and catalytic effects.",
+          "section": "Science",
+          "skill": "Use rate evidence",
+          "unit": "5"
+        },
+        "u5-first-order": {
+          "domain": "Kinetics",
+          "objective": "Interpret initial-rate measurements, rate laws, reaction mechanisms, and catalytic effects.",
+          "section": "Mathematics",
+          "skill": "Use rate evidence",
+          "unit": "5"
+        },
+        "u5-half-lives": {
+          "domain": "Kinetics",
+          "objective": "Interpret initial-rate measurements, rate laws, reaction mechanisms, and catalytic effects.",
+          "section": "Mathematics",
+          "skill": "Use rate evidence",
+          "unit": "5"
+        },
+        "u5-initial-slope": {
+          "domain": "Kinetics",
+          "objective": "Infer kinetic behavior from measured concentration changes and mechanism models.",
+          "section": "Science",
+          "skill": "Evaluate reaction progress",
+          "unit": "5"
+        },
+        "u5-intermediate-identification": {
+          "domain": "Kinetics",
+          "objective": "Infer kinetic behavior from measured concentration changes and mechanism models.",
+          "section": "Science",
+          "skill": "Evaluate reaction progress",
+          "unit": "5"
+        },
+        "u5-slow-step": {
+          "domain": "Kinetics",
+          "objective": "Interpret initial-rate measurements, rate laws, reaction mechanisms, and catalytic effects.",
+          "section": "Science",
+          "skill": "Use rate evidence",
+          "unit": "5"
+        },
+        "u5-temperature-collisions": {
+          "domain": "Kinetics",
+          "objective": "Interpret initial-rate measurements, rate laws, reaction mechanisms, and catalytic effects.",
+          "section": "Science",
+          "skill": "Use rate evidence",
+          "unit": "5"
+        },
+        "u6-bond-bookkeeping": {
+          "domain": "Thermochemistry",
+          "objective": "Model energy transfer using calorimetry, enthalpy, and bond-energy arguments.",
+          "section": "Mathematics",
+          "skill": "Account for thermal energy",
+          "unit": "6"
+        },
+        "u6-calorimeter-sign": {
+          "domain": "Thermochemistry",
+          "objective": "Model energy transfer using calorimetry, enthalpy, and bond-energy arguments.",
+          "section": "Science",
+          "skill": "Account for thermal energy",
+          "unit": "6"
+        },
+        "u6-cooling-contact": {
+          "domain": "Thermochemistry",
+          "objective": "Relate calorimeter measurements and enthalpy changes to proportional quantities.",
+          "section": "Science",
+          "skill": "Interpret heat transfer",
+          "unit": "6"
+        },
+        "u6-double-quantity": {
+          "domain": "Thermochemistry",
+          "objective": "Relate calorimeter measurements and enthalpy changes to proportional quantities.",
+          "section": "Mathematics",
+          "skill": "Interpret heat transfer",
+          "unit": "6"
+        },
+        "u6-exothermic-system": {
+          "domain": "Thermochemistry",
+          "objective": "Model energy transfer using calorimetry, enthalpy, and bond-energy arguments.",
+          "section": "Science",
+          "skill": "Account for thermal energy",
+          "unit": "6"
+        },
+        "u6-heat-water": {
+          "domain": "Thermochemistry",
+          "objective": "Model energy transfer using calorimetry, enthalpy, and bond-energy arguments.",
+          "section": "Mathematics",
+          "skill": "Account for thermal energy",
+          "unit": "6"
+        },
+        "u6-hess-offset": {
+          "domain": "Thermochemistry",
+          "objective": "Model energy transfer using calorimetry, enthalpy, and bond-energy arguments.",
+          "section": "Mathematics",
+          "skill": "Account for thermal energy",
+          "unit": "6"
+        },
+        "u6-phase-change": {
+          "domain": "Thermochemistry",
+          "objective": "Model energy transfer using calorimetry, enthalpy, and bond-energy arguments.",
+          "section": "Science",
+          "skill": "Account for thermal energy",
+          "unit": "6"
+        },
+        "u7-common-ion": {
+          "domain": "Equilibrium",
+          "objective": "Use reaction quotients, equilibrium constants, and perturbations to infer chemical outcomes.",
+          "section": "Science",
+          "skill": "Analyze equilibrium shifts",
+          "unit": "7"
+        },
+        "u7-compression": {
+          "domain": "Equilibrium",
+          "objective": "Use reaction quotients, equilibrium constants, and perturbations to infer chemical outcomes.",
+          "section": "Science",
+          "skill": "Analyze equilibrium shifts",
+          "unit": "7"
+        },
+        "u7-concentration-square": {
+          "domain": "Equilibrium",
+          "objective": "Distinguish dynamic equilibrium from zero reaction rates and infer shifts.",
+          "section": "Mathematics",
+          "skill": "Interpret paired rate and concentration evidence",
+          "unit": "7"
+        },
+        "u7-equal-rates": {
+          "domain": "Equilibrium",
+          "objective": "Distinguish dynamic equilibrium from zero reaction rates and infer shifts.",
+          "section": "Science",
+          "skill": "Interpret paired rate and concentration evidence",
+          "unit": "7"
+        },
+        "u7-pure-solid": {
+          "domain": "Equilibrium",
+          "objective": "Use reaction quotients, equilibrium constants, and perturbations to infer chemical outcomes.",
+          "section": "Science",
+          "skill": "Analyze equilibrium shifts",
+          "unit": "7"
+        },
+        "u7-quotient-less": {
+          "domain": "Equilibrium",
+          "objective": "Use reaction quotients, equilibrium constants, and perturbations to infer chemical outcomes.",
+          "section": "Science",
+          "skill": "Analyze equilibrium shifts",
+          "unit": "7"
+        },
+        "u7-reverse-scale": {
+          "domain": "Equilibrium",
+          "objective": "Use reaction quotients, equilibrium constants, and perturbations to infer chemical outcomes.",
+          "section": "Mathematics",
+          "skill": "Analyze equilibrium shifts",
+          "unit": "7"
+        },
+        "u7-solubility-mx2": {
+          "domain": "Equilibrium",
+          "objective": "Use reaction quotients, equilibrium constants, and perturbations to infer chemical outcomes.",
+          "section": "Science",
+          "skill": "Analyze equilibrium shifts",
+          "unit": "7"
+        },
+        "u8-buffer-response": {
+          "domain": "Acids and Bases",
+          "objective": "Use proton-transfer models and solution data to interpret pH, titrations, and buffers.",
+          "section": "Science",
+          "skill": "Explain acid–base equilibria",
+          "unit": "8"
+        },
+        "u8-conjugate-pair": {
+          "domain": "Acids and Bases",
+          "objective": "Use proton-transfer models and solution data to interpret pH, titrations, and buffers.",
+          "section": "Science",
+          "skill": "Explain acid–base equilibria",
+          "unit": "8"
+        },
+        "u8-diprotic-amount": {
+          "domain": "Acids and Bases",
+          "objective": "Use proton-transfer models and solution data to interpret pH, titrations, and buffers.",
+          "section": "Mathematics",
+          "skill": "Explain acid–base equilibria",
+          "unit": "8"
+        },
+        "u8-half-equivalence": {
+          "domain": "Acids and Bases",
+          "objective": "Use proton-transfer models and solution data to interpret pH, titrations, and buffers.",
+          "section": "Science",
+          "skill": "Explain acid–base equilibria",
+          "unit": "8"
+        },
+        "u8-indicator-choice": {
+          "domain": "Acids and Bases",
+          "objective": "Use strong electrolytes and proton-transfer equilibria to interpret solution behavior.",
+          "section": "Science",
+          "skill": "Evaluate acid and base perturbations",
+          "unit": "8"
+        },
+        "u8-ph-100": {
+          "domain": "Acids and Bases",
+          "objective": "Use proton-transfer models and solution data to interpret pH, titrations, and buffers.",
+          "section": "Mathematics",
+          "skill": "Explain acid–base equilibria",
+          "unit": "8"
+        },
+        "u8-strong-base-count": {
+          "domain": "Acids and Bases",
+          "objective": "Use strong electrolytes and proton-transfer equilibria to interpret solution behavior.",
+          "section": "Mathematics",
+          "skill": "Evaluate acid and base perturbations",
+          "unit": "8"
+        },
+        "u8-titrate-hf": {
+          "domain": "Acids and Bases",
+          "objective": "Use proton-transfer models and solution data to interpret pH, titrations, and buffers.",
+          "section": "Science",
+          "skill": "Explain acid–base equilibria",
+          "unit": "8"
+        },
+        "u9-cell-direction": {
+          "domain": "Thermodynamics and Electrochemistry",
+          "objective": "Use entropy, Gibbs energy, and electrochemical conventions to evaluate processes.",
+          "section": "Science",
+          "skill": "Connect energetic favorability and redox",
+          "unit": "9"
+        },
+        "u9-entropy-mix": {
+          "domain": "Thermodynamics and Electrochemistry",
+          "objective": "Use entropy, Gibbs energy, and electrochemical conventions to evaluate processes.",
+          "section": "Science",
+          "skill": "Connect energetic favorability and redox",
+          "unit": "9"
+        },
+        "u9-gibbs-calc": {
+          "domain": "Thermodynamics and Electrochemistry",
+          "objective": "Use entropy, Gibbs energy, and electrochemical conventions to evaluate processes.",
+          "section": "Mathematics",
+          "skill": "Connect energetic favorability and redox",
+          "unit": "9"
+        },
+        "u9-gibbs-equilibrium": {
+          "domain": "Thermodynamics and Electrochemistry",
+          "objective": "Track ion migration and chemical driving forces in operating cells.",
+          "section": "Science",
+          "skill": "Analyze electrochemical cell changes",
+          "unit": "9"
+        },
+        "u9-high-temp": {
+          "domain": "Thermodynamics and Electrochemistry",
+          "objective": "Use entropy, Gibbs energy, and electrochemical conventions to evaluate processes.",
+          "section": "Science",
+          "skill": "Connect energetic favorability and redox",
+          "unit": "9"
+        },
+        "u9-salt-bridge": {
+          "domain": "Thermodynamics and Electrochemistry",
+          "objective": "Track ion migration and chemical driving forces in operating cells.",
+          "section": "Science",
+          "skill": "Analyze electrochemical cell changes",
+          "unit": "9"
+        },
+        "u9-voltage-pairs": {
+          "domain": "Thermodynamics and Electrochemistry",
+          "objective": "Use entropy, Gibbs energy, and electrochemical conventions to evaluate processes.",
+          "section": "Mathematics",
+          "skill": "Connect energetic favorability and redox",
+          "unit": "9"
+        },
+        "u9-voltage-stoich": {
+          "domain": "Thermodynamics and Electrochemistry",
+          "objective": "Use entropy, Gibbs energy, and electrochemical conventions to evaluate processes.",
+          "section": "Science",
+          "skill": "Connect energetic favorability and redox",
+          "unit": "9"
+        }
+      }
+    },
+    "ap:computer-science-a": {
+      "file": "ap-computer-science-a",
+      "skills": {
+        "adjacent-differences": {
+          "domain": "Array traversal",
+          "objective": "Guard neighboring index access while comparing adjacent elements.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "4"
+        },
+        "array-default": {
+          "domain": "Array initialization",
+          "objective": "Identify the default element value in a new primitive array.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "4"
+        },
+        "branch-order": {
+          "domain": "Chained conditionals",
+          "objective": "Trace the first matching branch in an else-if chain.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "2"
+        },
+        "clamp": {
+          "domain": "Compound updates",
+          "objective": "Trace a piecewise process with staged corrections.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "2"
+        },
+        "class-counter": {
+          "domain": "Static variables",
+          "objective": "Trace state that is shared by all instances of a class.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "3"
+        },
+        "column-sum": {
+          "domain": "Two-dimensional traversal",
+          "objective": "Hold a column fixed while changing the row.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "4"
+        },
+        "constructor-shadow": {
+          "domain": "Constructors",
+          "objective": "Distinguish an instance field from its same-named parameter.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "3"
+        },
+        "countdown": {
+          "domain": "While loops",
+          "objective": "Predict post-loop state after a decreasing update.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "2"
+        },
+        "counter-condition": {
+          "domain": "Nested selection",
+          "objective": "Track independent if statements after a state mutation.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "2"
+        },
+        "digits-sum": {
+          "domain": "Repeated division",
+          "objective": "Extract decimal digits using quotient and remainder.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "2"
+        },
+        "double-promote": {
+          "domain": "Mixed arithmetic",
+          "objective": "Predict promotion before division in a mixed expression.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "1"
+        },
+        "empty-inner": {
+          "domain": "Nested loops",
+          "objective": "Recognize when the inner loop starts outside its iteration range.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "2"
+        },
+        "error-access": {
+          "domain": "Encapsulation",
+          "objective": "Identify when access to a private field is illegal.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "3"
+        },
+        "error-narrow": {
+          "domain": "Assignment and conversion",
+          "objective": "Recognize loss of precision in an assignment.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "1"
+        },
+        "error-scope": {
+          "domain": "Variable scope",
+          "objective": "Identify the scope boundary of a local declaration.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "2"
+        },
+        "exclusive-range": {
+          "domain": "Selection",
+          "objective": "Apply strict and inclusive range boundaries.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "2"
+        },
+        "fill-prefix": {
+          "domain": "Array mutation",
+          "objective": "Trace forward traversal when reads can see earlier writes.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "4"
+        },
+        "first-max-tie": {
+          "domain": "Collection algorithms",
+          "objective": "Explain how a strict comparison handles tied maxima.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "4"
+        },
+        "first-position": {
+          "domain": "Array search",
+          "objective": "Interpret an algorithm that remembers the first match.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "4"
+        },
+        "for-each-copy": {
+          "domain": "Enhanced for loops",
+          "objective": "Identify why changing a primitive iteration variable leaves the array intact.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "4"
+        },
+        "glyph-index": {
+          "domain": "String traversal",
+          "objective": "Interpret the exclusive endpoint of substring.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "1"
+        },
+        "independent-state": {
+          "domain": "Instance variables",
+          "objective": "Separate state belonging to distinct instances.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "3"
+        },
+        "list-insert": {
+          "domain": "ArrayList operations",
+          "objective": "Distinguish positional insertion from replacement.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "4"
+        },
+        "list-remove-index": {
+          "domain": "ArrayList operations",
+          "objective": "Apply index movement immediately after an element is removed.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "4"
+        },
+        "list-set-return": {
+          "domain": "ArrayList operations",
+          "objective": "Interpret the difference between the old and new value of set.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "4"
+        },
+        "logical-negation": {
+          "domain": "Boolean equivalence",
+          "objective": "Apply De Morgan reasoning at a boundary.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "2"
+        },
+        "merge-two": {
+          "domain": "Recursive searching and sorting",
+          "objective": "Trace the comparison step that merges sorted runs.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "4"
+        },
+        "method-argument": {
+          "domain": "Method arguments",
+          "objective": "Evaluate argument expressions before a library call.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "1"
+        },
+        "negative-cast": {
+          "domain": "Numeric conversion",
+          "objective": "Explain truncation toward zero for negative operands.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "1"
+        },
+        "nested-marks": {
+          "domain": "Nested iteration",
+          "objective": "Count work when the inner bound depends on the outer index.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "2"
+        },
+        "numeric-cast": {
+          "domain": "Numeric conversion",
+          "objective": "Locate where an explicit cast changes the computation.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "1"
+        },
+        "object-alias": {
+          "domain": "Object state",
+          "objective": "Trace mutation through two references to one object.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "3"
+        },
+        "one-insertion-pass": {
+          "domain": "Sorting algorithms",
+          "objective": "Trace the insertion step after a sorted prefix.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "4"
+        },
+        "primitive-passing": {
+          "domain": "Parameter passing",
+          "objective": "Distinguish assignment to a parameter from assignment to a caller variable.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "3"
+        },
+        "read-only": {
+          "domain": "Accessors",
+          "objective": "Distinguish a derived return value from a stored field update.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "3"
+        },
+        "reassign-index": {
+          "domain": "For-loops",
+          "objective": "Combine an index update in the loop body with the update expression.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "2"
+        },
+        "receipt-quotient": {
+          "domain": "Primitive expressions",
+          "objective": "Distinguish integer division from conversion after evaluation.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "1"
+        },
+        "rectangular-diagonal": {
+          "domain": "Two-dimensional arrays",
+          "objective": "Index the main diagonal of a rectangular array safely.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "4"
+        },
+        "reference-array": {
+          "domain": "Arrays and references",
+          "objective": "Distinguish rebinding from modifying a referenced array.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "4"
+        },
+        "remainder-padding": {
+          "domain": "Remainder and division",
+          "objective": "Use remainder to model the next multiple.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "1"
+        },
+        "remove-reverse": {
+          "domain": "Algorithms on lists",
+          "objective": "Traverse backward to avoid skipping adjacent removals.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "4"
+        },
+        "reversal": {
+          "domain": "String algorithms",
+          "objective": "Trace reverse traversal using substring boundaries.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "2"
+        },
+        "sequence-search": {
+          "domain": "Array algorithms",
+          "objective": "Trace a binary search with a target at an upper boundary.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "4"
+        },
+        "setter-validation": {
+          "domain": "Mutator methods",
+          "objective": "Read how a validation guard limits state changes.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "3"
+        },
+        "short-circuit": {
+          "domain": "Boolean expressions",
+          "objective": "Explain why conditional evaluation can avoid division by zero.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "2"
+        },
+        "strict-update": {
+          "domain": "Compound conditions",
+          "objective": "Track a changing bound in a loop test.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "2"
+        },
+        "string-immutable": {
+          "domain": "String objects",
+          "objective": "Explain why a String method call does not mutate the receiver.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "1"
+        },
+        "substring-search": {
+          "domain": "String methods",
+          "objective": "Combine index search with a translated substring index.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "1"
+        },
+        "text-plus": {
+          "domain": "String methods and concatenation",
+          "objective": "Trace left-associated evaluation with a String operand.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "1"
+        },
+        "this-assignment": {
+          "domain": "Instance fields",
+          "objective": "Interpret this when a parameter and field share a name.",
+          "section": "Programming",
+          "skill": "Analyze Code",
+          "unit": "3"
+        }
+      }
+    },
+    "ap:physics-1": {
+      "file": "ap-physics-1",
+      "skills": {
+        "u1-compare-paths": {
+          "domain": "Kinematics",
+          "objective": "Convert motion descriptions between vectors, rates and graphs.",
+          "section": "Science",
+          "skill": "Compare representations",
+          "unit": "1"
+        },
+        "u1-decreasing-velocity": {
+          "domain": "Kinematics",
+          "objective": "Connect position, velocity and acceleration to coordinate choices and motion data.",
+          "section": "Science",
+          "skill": "Represent motion",
+          "unit": "1"
+        },
+        "u1-ledge": {
+          "domain": "Kinematics",
+          "objective": "Connect position, velocity and acceleration to coordinate choices and motion data.",
+          "section": "Mathematics",
+          "skill": "Represent motion",
+          "unit": "1"
+        },
+        "u1-position-sampling": {
+          "domain": "Kinematics",
+          "objective": "Connect position, velocity and acceleration to coordinate choices and motion data.",
+          "section": "Science",
+          "skill": "Represent motion",
+          "unit": "1"
+        },
+        "u1-relative-ferry": {
+          "domain": "Kinematics",
+          "objective": "Convert motion descriptions between vectors, rates and graphs.",
+          "section": "Mathematics",
+          "skill": "Compare representations",
+          "unit": "1"
+        },
+        "u1-round-trip": {
+          "domain": "Kinematics",
+          "objective": "Connect position, velocity and acceleration to coordinate choices and motion data.",
+          "section": "Science",
+          "skill": "Represent motion",
+          "unit": "1"
+        },
+        "u1-sign-convention": {
+          "domain": "Kinematics",
+          "objective": "Connect position, velocity and acceleration to coordinate choices and motion data.",
+          "section": "Science",
+          "skill": "Represent motion",
+          "unit": "1"
+        },
+        "u1-stop-position": {
+          "domain": "Kinematics",
+          "objective": "Connect position, velocity and acceleration to coordinate choices and motion data.",
+          "section": "Mathematics",
+          "skill": "Represent motion",
+          "unit": "1"
+        },
+        "u1-toss-apex": {
+          "domain": "Kinematics",
+          "objective": "Convert motion descriptions between vectors, rates and graphs.",
+          "section": "Science",
+          "skill": "Compare representations",
+          "unit": "1"
+        },
+        "u1-two-ramp-speeds": {
+          "domain": "Kinematics",
+          "objective": "Convert motion descriptions between vectors, rates and graphs.",
+          "section": "Mathematics",
+          "skill": "Compare representations",
+          "unit": "1"
+        },
+        "u2-centripetal-bucket": {
+          "domain": "Force and Translational Dynamics",
+          "objective": "Predict motion and permissible forces within explicitly defined mechanical systems.",
+          "section": "Science",
+          "skill": "Evaluate forces",
+          "unit": "2"
+        },
+        "u2-gravity-distance": {
+          "domain": "Force and Translational Dynamics",
+          "objective": "Predict motion and permissible forces within explicitly defined mechanical systems.",
+          "section": "Mathematics",
+          "skill": "Evaluate forces",
+          "unit": "2"
+        },
+        "u2-incline-normal": {
+          "domain": "Force and Translational Dynamics",
+          "objective": "Identify external forces, use free-body reasoning, and apply Newton’s laws.",
+          "section": "Mathematics",
+          "skill": "Apply force models",
+          "unit": "2"
+        },
+        "u2-mutual-carts": {
+          "domain": "Force and Translational Dynamics",
+          "objective": "Identify external forces, use free-body reasoning, and apply Newton’s laws.",
+          "section": "Science",
+          "skill": "Apply force models",
+          "unit": "2"
+        },
+        "u2-spring-scale": {
+          "domain": "Force and Translational Dynamics",
+          "objective": "Identify external forces, use free-body reasoning, and apply Newton’s laws.",
+          "section": "Mathematics",
+          "skill": "Apply force models",
+          "unit": "2"
+        },
+        "u2-static-block": {
+          "domain": "Force and Translational Dynamics",
+          "objective": "Identify external forces, use free-body reasoning, and apply Newton’s laws.",
+          "section": "Science",
+          "skill": "Apply force models",
+          "unit": "2"
+        },
+        "u2-strings-support": {
+          "domain": "Force and Translational Dynamics",
+          "objective": "Predict motion and permissible forces within explicitly defined mechanical systems.",
+          "section": "Science",
+          "skill": "Evaluate forces",
+          "unit": "2"
+        },
+        "u2-top-loop": {
+          "domain": "Force and Translational Dynamics",
+          "objective": "Identify external forces, use free-body reasoning, and apply Newton’s laws.",
+          "section": "Science",
+          "skill": "Apply force models",
+          "unit": "2"
+        },
+        "u2-traction-bound": {
+          "domain": "Force and Translational Dynamics",
+          "objective": "Predict motion and permissible forces within explicitly defined mechanical systems.",
+          "section": "Mathematics",
+          "skill": "Evaluate forces",
+          "unit": "2"
+        },
+        "u2-twice-radius": {
+          "domain": "Force and Translational Dynamics",
+          "objective": "Identify external forces, use free-body reasoning, and apply Newton’s laws.",
+          "section": "Mathematics",
+          "skill": "Apply force models",
+          "unit": "2"
+        },
+        "u3-elastic-trajectory": {
+          "domain": "Work, Energy, and Power",
+          "objective": "Use system boundaries and the work–energy relation to distinguish work, energy, and power.",
+          "section": "Science",
+          "skill": "Track transfers",
+          "unit": "3"
+        },
+        "u3-force-displacement": {
+          "domain": "Work, Energy, and Power",
+          "objective": "Use system boundaries and the work–energy relation to distinguish work, energy, and power.",
+          "section": "Mathematics",
+          "skill": "Track transfers",
+          "unit": "3"
+        },
+        "u3-momentary-power": {
+          "domain": "Work, Energy, and Power",
+          "objective": "Combine energy stores, variable-force work and rate arguments.",
+          "section": "Science",
+          "skill": "Model energy storage and transfer",
+          "unit": "3"
+        },
+        "u3-ramp-energy": {
+          "domain": "Work, Energy, and Power",
+          "objective": "Use system boundaries and the work–energy relation to distinguish work, energy, and power.",
+          "section": "Mathematics",
+          "skill": "Track transfers",
+          "unit": "3"
+        },
+        "u3-rough-return": {
+          "domain": "Work, Energy, and Power",
+          "objective": "Combine energy stores, variable-force work and rate arguments.",
+          "section": "Science",
+          "skill": "Model energy storage and transfer",
+          "unit": "3"
+        },
+        "u3-speed-power": {
+          "domain": "Work, Energy, and Power",
+          "objective": "Combine energy stores, variable-force work and rate arguments.",
+          "section": "Mathematics",
+          "skill": "Model energy storage and transfer",
+          "unit": "3"
+        },
+        "u3-spring-release": {
+          "domain": "Work, Energy, and Power",
+          "objective": "Combine energy stores, variable-force work and rate arguments.",
+          "section": "Mathematics",
+          "skill": "Model energy storage and transfer",
+          "unit": "3"
+        },
+        "u3-stairs-power": {
+          "domain": "Work, Energy, and Power",
+          "objective": "Use system boundaries and the work–energy relation to distinguish work, energy, and power.",
+          "section": "Science",
+          "skill": "Track transfers",
+          "unit": "3"
+        },
+        "u3-varying-force": {
+          "domain": "Work, Energy, and Power",
+          "objective": "Use system boundaries and the work–energy relation to distinguish work, energy, and power.",
+          "section": "Mathematics",
+          "skill": "Track transfers",
+          "unit": "3"
+        },
+        "u3-work-sign": {
+          "domain": "Work, Energy, and Power",
+          "objective": "Use system boundaries and the work–energy relation to distinguish work, energy, and power.",
+          "section": "Science",
+          "skill": "Track transfers",
+          "unit": "3"
+        },
+        "u4-bounce-direction": {
+          "domain": "Linear Momentum",
+          "objective": "Analyze impulse, vector momentum, and collisions with explicit system boundaries.",
+          "section": "Mathematics",
+          "skill": "Use system momentum",
+          "unit": "4"
+        },
+        "u4-cart-external": {
+          "domain": "Linear Momentum",
+          "objective": "Analyze impulse, vector momentum, and collisions with explicit system boundaries.",
+          "section": "Science",
+          "skill": "Use system momentum",
+          "unit": "4"
+        },
+        "u4-equal-mass-elastic": {
+          "domain": "Linear Momentum",
+          "objective": "Use force–time records and relative velocity reasoning to infer momentum changes.",
+          "section": "Science",
+          "skill": "Interpret collision data",
+          "unit": "4"
+        },
+        "u4-exploding-puck": {
+          "domain": "Linear Momentum",
+          "objective": "Analyze impulse, vector momentum, and collisions with explicit system boundaries.",
+          "section": "Science",
+          "skill": "Use system momentum",
+          "unit": "4"
+        },
+        "u4-impulse-west": {
+          "domain": "Linear Momentum",
+          "objective": "Analyze impulse, vector momentum, and collisions with explicit system boundaries.",
+          "section": "Mathematics",
+          "skill": "Use system momentum",
+          "unit": "4"
+        },
+        "u4-join-head-on": {
+          "domain": "Linear Momentum",
+          "objective": "Analyze impulse, vector momentum, and collisions with explicit system boundaries.",
+          "section": "Mathematics",
+          "skill": "Use system momentum",
+          "unit": "4"
+        },
+        "u4-recoil-masses": {
+          "domain": "Linear Momentum",
+          "objective": "Use force–time records and relative velocity reasoning to infer momentum changes.",
+          "section": "Science",
+          "skill": "Interpret collision data",
+          "unit": "4"
+        },
+        "u4-safety-net": {
+          "domain": "Linear Momentum",
+          "objective": "Analyze impulse, vector momentum, and collisions with explicit system boundaries.",
+          "section": "Science",
+          "skill": "Use system momentum",
+          "unit": "4"
+        },
+        "u4-separate-systems": {
+          "domain": "Linear Momentum",
+          "objective": "Use force–time records and relative velocity reasoning to infer momentum changes.",
+          "section": "Science",
+          "skill": "Interpret collision data",
+          "unit": "4"
+        },
+        "u4-triangular-pulse": {
+          "domain": "Linear Momentum",
+          "objective": "Use force–time records and relative velocity reasoning to infer momentum changes.",
+          "section": "Mathematics",
+          "skill": "Interpret collision data",
+          "unit": "4"
+        },
+        "u5-beam-equilibrium": {
+          "domain": "Torque and Rotational Dynamics",
+          "objective": "Connect torque, angular acceleration, equilibrium, and mass distribution.",
+          "section": "Mathematics",
+          "skill": "Analyze rotational dynamics",
+          "unit": "5"
+        },
+        "u5-couple-motion": {
+          "domain": "Torque and Rotational Dynamics",
+          "objective": "Connect torque, angular acceleration, equilibrium, and mass distribution.",
+          "section": "Science",
+          "skill": "Analyze rotational dynamics",
+          "unit": "5"
+        },
+        "u5-hinge-axis": {
+          "domain": "Torque and Rotational Dynamics",
+          "objective": "Connect torque, angular acceleration, equilibrium, and mass distribution.",
+          "section": "Science",
+          "skill": "Analyze rotational dynamics",
+          "unit": "5"
+        },
+        "u5-matching-angular-accel": {
+          "domain": "Torque and Rotational Dynamics",
+          "objective": "Use torque balance and angular kinematics to predict forces and motion.",
+          "section": "Mathematics",
+          "skill": "Analyze fixed-axis systems",
+          "unit": "5"
+        },
+        "u5-rotation-sensor": {
+          "domain": "Torque and Rotational Dynamics",
+          "objective": "Use torque balance and angular kinematics to predict forces and motion.",
+          "section": "Mathematics",
+          "skill": "Analyze fixed-axis systems",
+          "unit": "5"
+        },
+        "u5-shift-masses": {
+          "domain": "Torque and Rotational Dynamics",
+          "objective": "Connect torque, angular acceleration, equilibrium, and mass distribution.",
+          "section": "Mathematics",
+          "skill": "Analyze rotational dynamics",
+          "unit": "5"
+        },
+        "u5-shift-pivot": {
+          "domain": "Torque and Rotational Dynamics",
+          "objective": "Use torque balance and angular kinematics to predict forces and motion.",
+          "section": "Science",
+          "skill": "Analyze fixed-axis systems",
+          "unit": "5"
+        },
+        "u5-spool-accel": {
+          "domain": "Torque and Rotational Dynamics",
+          "objective": "Connect torque, angular acceleration, equilibrium, and mass distribution.",
+          "section": "Mathematics",
+          "skill": "Analyze rotational dynamics",
+          "unit": "5"
+        },
+        "u5-suspend-sign": {
+          "domain": "Torque and Rotational Dynamics",
+          "objective": "Use torque balance and angular kinematics to predict forces and motion.",
+          "section": "Science",
+          "skill": "Analyze fixed-axis systems",
+          "unit": "5"
+        },
+        "u5-zero-torque": {
+          "domain": "Torque and Rotational Dynamics",
+          "objective": "Connect torque, angular acceleration, equilibrium, and mass distribution.",
+          "section": "Science",
+          "skill": "Analyze rotational dynamics",
+          "unit": "5"
+        },
+        "u6-angular-impulse": {
+          "domain": "Energy and Momentum of Rotating Systems",
+          "objective": "Apply angular impulse, rolling constraints, and rotational energy models.",
+          "section": "Mathematics",
+          "skill": "Track angular momentum",
+          "unit": "6"
+        },
+        "u6-catch-axis": {
+          "domain": "Energy and Momentum of Rotating Systems",
+          "objective": "Apply angular impulse, rolling constraints, and rotational energy models.",
+          "section": "Science",
+          "skill": "Track angular momentum",
+          "unit": "6"
+        },
+        "u6-collapse-rotation": {
+          "domain": "Energy and Momentum of Rotating Systems",
+          "objective": "Apply angular impulse, rolling constraints, and rotational energy models.",
+          "section": "Science",
+          "skill": "Track angular momentum",
+          "unit": "6"
+        },
+        "u6-energy-speed-ratio": {
+          "domain": "Energy and Momentum of Rotating Systems",
+          "objective": "Compare rotating mechanical systems and apply axial conservation laws.",
+          "section": "Mathematics",
+          "skill": "Connect angular and linear dynamics",
+          "unit": "6"
+        },
+        "u6-energy-spin": {
+          "domain": "Energy and Momentum of Rotating Systems",
+          "objective": "Apply angular impulse, rolling constraints, and rotational energy models.",
+          "section": "Mathematics",
+          "skill": "Track angular momentum",
+          "unit": "6"
+        },
+        "u6-ground-contact": {
+          "domain": "Energy and Momentum of Rotating Systems",
+          "objective": "Compare rotating mechanical systems and apply axial conservation laws.",
+          "section": "Mathematics",
+          "skill": "Connect angular and linear dynamics",
+          "unit": "6"
+        },
+        "u6-negative-torque": {
+          "domain": "Energy and Momentum of Rotating Systems",
+          "objective": "Compare rotating mechanical systems and apply axial conservation laws.",
+          "section": "Science",
+          "skill": "Connect angular and linear dynamics",
+          "unit": "6"
+        },
+        "u6-orbiting-mass": {
+          "domain": "Energy and Momentum of Rotating Systems",
+          "objective": "Compare rotating mechanical systems and apply axial conservation laws.",
+          "section": "Science",
+          "skill": "Connect angular and linear dynamics",
+          "unit": "6"
+        },
+        "u6-roller-shapes": {
+          "domain": "Energy and Momentum of Rotating Systems",
+          "objective": "Apply angular impulse, rolling constraints, and rotational energy models.",
+          "section": "Science",
+          "skill": "Track angular momentum",
+          "unit": "6"
+        },
+        "u6-rolling-speed": {
+          "domain": "Energy and Momentum of Rotating Systems",
+          "objective": "Apply angular impulse, rolling constraints, and rotational energy models.",
+          "section": "Mathematics",
+          "skill": "Track angular momentum",
+          "unit": "6"
+        },
+        "u7-amplitude-period": {
+          "domain": "Oscillations",
+          "objective": "Connect position, speed, energy, and period for ideal spring and pendulum motion.",
+          "section": "Science",
+          "skill": "Model periodic motion",
+          "unit": "7"
+        },
+        "u7-equilibrium-crossing": {
+          "domain": "Oscillations",
+          "objective": "Connect position, speed, energy, and period for ideal spring and pendulum motion.",
+          "section": "Science",
+          "skill": "Model periodic motion",
+          "unit": "7"
+        },
+        "u7-extract-period": {
+          "domain": "Oscillations",
+          "objective": "Infer oscillator parameters from periods, positions, and energy models.",
+          "section": "Mathematics",
+          "skill": "Analyze ideal oscillator data",
+          "unit": "7"
+        },
+        "u7-infer-stiffness": {
+          "domain": "Oscillations",
+          "objective": "Connect position, speed, energy, and period for ideal spring and pendulum motion.",
+          "section": "Science",
+          "skill": "Model periodic motion",
+          "unit": "7"
+        },
+        "u7-oscillator-point": {
+          "domain": "Oscillations",
+          "objective": "Infer oscillator parameters from periods, positions, and energy models.",
+          "section": "Science",
+          "skill": "Analyze ideal oscillator data",
+          "unit": "7"
+        },
+        "u7-pendulum-length": {
+          "domain": "Oscillations",
+          "objective": "Connect position, speed, energy, and period for ideal spring and pendulum motion.",
+          "section": "Mathematics",
+          "skill": "Model periodic motion",
+          "unit": "7"
+        },
+        "u7-position-energy": {
+          "domain": "Oscillations",
+          "objective": "Connect position, speed, energy, and period for ideal spring and pendulum motion.",
+          "section": "Mathematics",
+          "skill": "Model periodic motion",
+          "unit": "7"
+        },
+        "u7-spring-mass-change": {
+          "domain": "Oscillations",
+          "objective": "Infer oscillator parameters from periods, positions, and energy models.",
+          "section": "Mathematics",
+          "skill": "Analyze ideal oscillator data",
+          "unit": "7"
+        },
+        "u7-springs-parallel": {
+          "domain": "Oscillations",
+          "objective": "Infer oscillator parameters from periods, positions, and energy models.",
+          "section": "Science",
+          "skill": "Analyze ideal oscillator data",
+          "unit": "7"
+        },
+        "u7-travel-phase": {
+          "domain": "Oscillations",
+          "objective": "Connect position, speed, energy, and period for ideal spring and pendulum motion.",
+          "section": "Mathematics",
+          "skill": "Model periodic motion",
+          "unit": "7"
+        },
+        "u8-archimedes-scale": {
+          "domain": "Fluids",
+          "objective": "Analyze pressure, buoyancy, and conservation of mass or energy in fluids.",
+          "section": "Science",
+          "skill": "Apply fluid models",
+          "unit": "8"
+        },
+        "u8-bottom-pressure": {
+          "domain": "Fluids",
+          "objective": "Analyze pressure, buoyancy, and conservation of mass or energy in fluids.",
+          "section": "Mathematics",
+          "skill": "Apply fluid models",
+          "unit": "8"
+        },
+        "u8-buoyancy-depth": {
+          "domain": "Fluids",
+          "objective": "Distinguish hydrostatic, buoyant, and flowing-fluid predictions.",
+          "section": "Science",
+          "skill": "Compare fluid environments",
+          "unit": "8"
+        },
+        "u8-connected-column": {
+          "domain": "Fluids",
+          "objective": "Distinguish hydrostatic, buoyant, and flowing-fluid predictions.",
+          "section": "Science",
+          "skill": "Compare fluid environments",
+          "unit": "8"
+        },
+        "u8-discharge-stream": {
+          "domain": "Fluids",
+          "objective": "Distinguish hydrostatic, buoyant, and flowing-fluid predictions.",
+          "section": "Mathematics",
+          "skill": "Compare fluid environments",
+          "unit": "8"
+        },
+        "u8-floating-fraction": {
+          "domain": "Fluids",
+          "objective": "Analyze pressure, buoyancy, and conservation of mass or energy in fluids.",
+          "section": "Mathematics",
+          "skill": "Apply fluid models",
+          "unit": "8"
+        },
+        "u8-hose-neck": {
+          "domain": "Fluids",
+          "objective": "Analyze pressure, buoyancy, and conservation of mass or energy in fluids.",
+          "section": "Mathematics",
+          "skill": "Apply fluid models",
+          "unit": "8"
+        },
+        "u8-piston-ratio": {
+          "domain": "Fluids",
+          "objective": "Analyze pressure, buoyancy, and conservation of mass or energy in fluids.",
+          "section": "Mathematics",
+          "skill": "Apply fluid models",
+          "unit": "8"
+        },
+        "u8-pressure-narrow": {
+          "domain": "Fluids",
+          "objective": "Analyze pressure, buoyancy, and conservation of mass or energy in fluids.",
+          "section": "Science",
+          "skill": "Apply fluid models",
+          "unit": "8"
+        },
+        "u8-two-fluid-column": {
+          "domain": "Fluids",
+          "objective": "Distinguish hydrostatic, buoyant, and flowing-fluid predictions.",
+          "section": "Mathematics",
+          "skill": "Compare fluid environments",
+          "unit": "8"
+        }
+      }
+    },
+    "ap:precalculus": {
+      "file": "ap-precalculus",
+      "skills": {
+        "u1-asymptote-hole": {
+          "domain": "Rational functions",
+          "objective": "Distinguish holes from vertical asymptotes",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "1"
+        },
+        "u1-average-rate": {
+          "domain": "Change in tandem",
+          "objective": "Find average rate of change for a nonlinear function",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "1"
+        },
+        "u1-choose-quadratic-samples": {
+          "domain": "Model selection",
+          "objective": "Select a model family from first and second differences",
+          "section": "Conceptual reasoning",
+          "skill": "Connecting representations",
+          "unit": "1"
+        },
+        "u1-degree-intercept": {
+          "domain": "Polynomial structure",
+          "objective": "Recover a scale factor from specified roots and an intercept",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "1"
+        },
+        "u1-end-behavior": {
+          "domain": "Polynomial end behavior",
+          "objective": "Use degree parity and leading sign to determine the ends",
+          "section": "Conceptual reasoning",
+          "skill": "Communicating mathematical reasoning",
+          "unit": "1"
+        },
+        "u1-even-composition": {
+          "domain": "Polynomial transformations",
+          "objective": "Identify symmetry from the action of replacing x with −x",
+          "section": "Conceptual reasoning",
+          "skill": "Communicating mathematical reasoning",
+          "unit": "1"
+        },
+        "u1-first-differences": {
+          "domain": "Change in tandem",
+          "objective": "Interpret finite differences from evenly spaced samples",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "1"
+        },
+        "u1-higher-root": {
+          "domain": "Zeros and multiplicities",
+          "objective": "Identify the zero at which a polynomial crosses with flattening",
+          "section": "Conceptual reasoning",
+          "skill": "Communicating mathematical reasoning",
+          "unit": "1"
+        },
+        "u1-integer-domain": {
+          "domain": "Modeling and interpretation",
+          "objective": "Restrict an algebraic model to a meaningful domain",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "1"
+        },
+        "u1-linear-rate-comparison": {
+          "domain": "Rates of change",
+          "objective": "Compare interval slopes of a quadratic",
+          "section": "Conceptual reasoning",
+          "skill": "Communicating mathematical reasoning",
+          "unit": "1"
+        },
+        "u1-near-hole": {
+          "domain": "Function properties",
+          "objective": "Identify a horizontal asymptote alongside a removable discontinuity",
+          "section": "Conceptual reasoning",
+          "skill": "Communicating mathematical reasoning",
+          "unit": "1"
+        },
+        "u1-parameter-slant": {
+          "domain": "Rational end behavior",
+          "objective": "Use polynomial division to infer a parameter from a slant asymptote",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "1"
+        },
+        "u1-quotient-asymptote": {
+          "domain": "Rational end behavior",
+          "objective": "Determine whether a graph has a horizontal asymptote",
+          "section": "Conceptual reasoning",
+          "skill": "Communicating mathematical reasoning",
+          "unit": "1"
+        },
+        "u1-rational-inequality": {
+          "domain": "Rational signs",
+          "objective": "Locate a sign interval without multiplying by an expression of unknown sign",
+          "section": "Conceptual reasoning",
+          "skill": "Communicating mathematical reasoning",
+          "unit": "1"
+        },
+        "u1-rational-intercepts": {
+          "domain": "Rational graphs",
+          "objective": "Find the zero after distinguishing excluded inputs",
+          "section": "Conceptual reasoning",
+          "skill": "Communicating mathematical reasoning",
+          "unit": "1"
+        },
+        "u1-recover-transform": {
+          "domain": "Function transformations",
+          "objective": "Relate a landmark's coordinates to a multistep transformation",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "1"
+        },
+        "u1-reflection-input": {
+          "domain": "Transformations",
+          "objective": "Identify a horizontal reflection and a horizontal translation",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "1"
+        },
+        "u1-residual": {
+          "domain": "Model validation",
+          "objective": "Calculate a signed residual and link its sign to the data",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "1"
+        },
+        "u2-change-base": {
+          "domain": "Logarithmic functions",
+          "objective": "Connect reciprocal logarithms through change of base",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "2"
+        },
+        "u2-exp-interval-fit": {
+          "domain": "Exponential model parameters",
+          "objective": "Extract a per-step growth factor from points two steps apart",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "2"
+        },
+        "u2-exponential-lower-threshold": {
+          "domain": "Exponential inequalities",
+          "objective": "Account for the reversal caused by a decay model",
+          "section": "Conceptual reasoning",
+          "skill": "Communicating mathematical reasoning",
+          "unit": "2"
+        },
+        "u2-fractional-doubling": {
+          "domain": "Exponential modeling",
+          "objective": "Infer a subinterval growth factor from the full interval",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "2"
+        },
+        "u2-geo-explicit": {
+          "domain": "Geometric sequences",
+          "objective": "Calculate a sequence term using common ratio and position",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "2"
+        },
+        "u2-geometric-negative": {
+          "domain": "Geometric sequences",
+          "objective": "Identify how a negative ratio affects sign and magnitude",
+          "section": "Conceptual reasoning",
+          "skill": "Communicating mathematical reasoning",
+          "unit": "2"
+        },
+        "u2-intersection-exponents": {
+          "domain": "Exponential equations",
+          "objective": "Write powers with a common base",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "2"
+        },
+        "u2-inverse-undo": {
+          "domain": "Inverse functions",
+          "objective": "Order the inverse operations for a shifted exponential",
+          "section": "Conceptual reasoning",
+          "skill": "Communicating mathematical reasoning",
+          "unit": "2"
+        },
+        "u2-linearize-exp": {
+          "domain": "Linearizing data",
+          "objective": "Interpret the vertical intercept of a logarithmically transformed model",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "2"
+        },
+        "u2-log-power": {
+          "domain": "Logarithmic definitions",
+          "objective": "Convert a logarithmic expression to an exponent equation",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "2"
+        },
+        "u2-log-property": {
+          "domain": "Logarithmic manipulation",
+          "objective": "Use the product and power rules to simplify a sum",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "2"
+        },
+        "u2-log-root-screen": {
+          "domain": "Logarithmic equations",
+          "objective": "Screen algebraic solutions against both logarithm domains",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "2"
+        },
+        "u2-log-shift-domain": {
+          "domain": "Logarithmic functions",
+          "objective": "Find the combined domain for a difference of logarithms",
+          "section": "Conceptual reasoning",
+          "skill": "Communicating mathematical reasoning",
+          "unit": "2"
+        },
+        "u2-matched-initial-models": {
+          "domain": "Comparing linear and exponential models",
+          "objective": "Evaluate models with an identical first step at a later time",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "2"
+        },
+        "u2-model-selection": {
+          "domain": "Comparing models",
+          "objective": "Infer an exponential pattern from ratios rather than differences",
+          "section": "Conceptual reasoning",
+          "skill": "Communicating mathematical reasoning",
+          "unit": "2"
+        },
+        "u2-percent-decay": {
+          "domain": "Exponential models",
+          "objective": "Translate percent decay to a multiplicative factor",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "2"
+        },
+        "u2-range-down-growth": {
+          "domain": "Exponential transformations",
+          "objective": "Use sign and translation to determine the range",
+          "section": "Conceptual reasoning",
+          "skill": "Communicating mathematical reasoning",
+          "unit": "2"
+        },
+        "u2-sequence-terms-known": {
+          "domain": "Arithmetic and geometric sequences",
+          "objective": "Recover a missing positive term from neighboring geometric terms",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "2"
+        },
+        "u3-cycles-per-minute": {
+          "domain": "Periodic modeling",
+          "objective": "Convert a cycle count to angular frequency",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "3"
+        },
+        "u3-identity-transform": {
+          "domain": "Trigonometric identities",
+          "objective": "Select a double-angle rewriting useful for graph interpretation",
+          "section": "Conceptual reasoning",
+          "skill": "Communicating mathematical reasoning",
+          "unit": "3"
+        },
+        "u3-inverse-sine-range": {
+          "domain": "Inverse trigonometric functions",
+          "objective": "Respect the principal range of arcsine",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "3"
+        },
+        "u3-midline-and-amplitude": {
+          "domain": "Sinusoidal modeling",
+          "objective": "Recover the midline from the extrema",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "3"
+        },
+        "u3-negative-radius": {
+          "domain": "Polar coordinates",
+          "objective": "Interpret a negative radial coordinate geometrically",
+          "section": "Conceptual reasoning",
+          "skill": "Communicating mathematical reasoning",
+          "unit": "3"
+        },
+        "u3-period-from-omega": {
+          "domain": "Sinusoidal functions",
+          "objective": "Read angular frequency to find the period",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "3"
+        },
+        "u3-period-model-landmarks": {
+          "domain": "Sinusoidal modeling",
+          "objective": "Use successive maxima to find a cycle length",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "3"
+        },
+        "u3-phase-time-model": {
+          "domain": "Phase and period",
+          "objective": "Fit a sine model to an upward midline crossing and a known period",
+          "section": "Conceptual reasoning",
+          "skill": "Communicating mathematical reasoning",
+          "unit": "3"
+        },
+        "u3-polar-cardioid-axis": {
+          "domain": "Polar graphs",
+          "objective": "Identify a polar curve's maximal radius from the cosine range",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "3"
+        },
+        "u3-polar-circle": {
+          "domain": "Polar function representations",
+          "objective": "Translate a trigonometric polar equation to a Cartesian locus",
+          "section": "Conceptual reasoning",
+          "skill": "Communicating mathematical reasoning",
+          "unit": "3"
+        },
+        "u3-polar-distance-between": {
+          "domain": "Polar coordinates",
+          "objective": "Use radial distances on perpendicular rays",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "3"
+        },
+        "u3-sine-flattened-table": {
+          "domain": "Reading sinusoidal tables",
+          "objective": "Use equally spaced landmarks to infer one complete cycle",
+          "section": "Mathematics",
+          "skill": "Connecting representations",
+          "unit": "3"
+        },
+        "u3-sine-reflect-phase": {
+          "domain": "Trigonometric transformations",
+          "objective": "Determine initial direction after a negative vertical scale",
+          "section": "Conceptual reasoning",
+          "skill": "Communicating mathematical reasoning",
+          "unit": "3"
+        },
+        "u3-solving-trig": {
+          "domain": "Trigonometric equations",
+          "objective": "Count all solutions within an interval while respecting endpoints",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "3"
+        },
+        "u3-tangent-asymptote": {
+          "domain": "Tangent functions",
+          "objective": "Find the nearest vertical asymptote from a shifted argument",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "3"
+        },
+        "u3-triangle-sine-verify": {
+          "domain": "Trigonometric function values",
+          "objective": "Determine tangent using signed sine and cosine",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "3"
+        },
+        "u3-trig-principal-range": {
+          "domain": "Inverse trigonometric functions",
+          "objective": "Identify the inverse cosine principal value for a reflected angle",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "3"
+        },
+        "u3-unit-circle-quadrant": {
+          "domain": "Unit circle",
+          "objective": "Use quadrant signs with the reference angle",
+          "section": "Mathematics",
+          "skill": "Implementing mathematical processes",
+          "unit": "3"
+        }
+      }
+    },
+    "ap:us-history": {
+      "file": "ap-us-history",
+      "skills": {
+        "ada-effects": {
+          "domain": "9.1 · Continuity and change in civil rights",
+          "objective": "Identify evidence for evaluating the effects of disability rights legislation",
+          "section": "History",
+          "skill": "Claims and evidence",
+          "unit": "9"
+        },
+        "ada-scope": {
+          "domain": "9.1 · Continuity and change in civil rights",
+          "objective": "Explain which groups or institutions were affected by expanded federal disability civil rights protections",
+          "section": "History",
+          "skill": "Continuity and change",
+          "unit": "9"
+        },
+        "allotment-contrast": {
+          "domain": "6.3 · Federal policy toward American Indians",
+          "objective": "Compare allocation of public lands with allotment of Native reservation lands",
+          "section": "History",
+          "skill": "Comparison",
+          "unit": "6"
+        },
+        "allotment-mechanism": {
+          "domain": "6.3 · Federal policy toward American Indians",
+          "objective": "Explain how allotment changed land tenure on reservations",
+          "section": "History",
+          "skill": "Continuity and change",
+          "unit": "6"
+        },
+        "aumf-compare": {
+          "domain": "9.6 · Challenges of the 21st Century",
+          "objective": "Distinguish authorization for force from procedural regulation of engagements",
+          "section": "History",
+          "skill": "Comparison",
+          "unit": "9"
+        },
+        "aumf-scope": {
+          "domain": "9.6 · Challenges of the 21st Century",
+          "objective": "Connect statutory military authority to the actors and events named in the authorization",
+          "section": "History",
+          "skill": "Sourcing and situation",
+          "unit": "9"
+        },
+        "ballot-enforcement": {
+          "domain": "8.10 · The civil rights movement",
+          "objective": "Explain the federal enforcement mechanism in the Voting Rights Act",
+          "section": "History",
+          "skill": "Continuity and change",
+          "unit": "8"
+        },
+        "ballot-measurement": {
+          "domain": "8.10 · The civil rights movement",
+          "objective": "Design an evidence-based test of the law’s effect on registration",
+          "section": "History",
+          "skill": "Claims and evidence",
+          "unit": "8"
+        },
+        "brown-holding": {
+          "domain": "8.6 · Early Steps in the Civil Rights Movement",
+          "objective": "Identify the Court's equal-protection ruling in public education",
+          "section": "History",
+          "skill": "Developments and processes",
+          "unit": "8"
+        },
+        "brown-implementation": {
+          "domain": "8.6 · Early Steps in the Civil Rights Movement",
+          "objective": "Distinguish a judicial ruling from the pace of compliance",
+          "section": "History",
+          "skill": "Claims and evidence",
+          "unit": "8"
+        },
+        "cahokia-compare": {
+          "domain": "1.2 · Native American societies before European contact",
+          "objective": "Compare forms of monumental construction in precontact societies",
+          "section": "History",
+          "skill": "Comparison",
+          "unit": "1"
+        },
+        "cahokia-region": {
+          "domain": "1.2 · Native American societies before European contact",
+          "objective": "Identify a major feature of Mississippian settlement",
+          "section": "History",
+          "skill": "Developments and processes",
+          "unit": "1"
+        },
+        "chaco-inference": {
+          "domain": "1.2 · Native American societies before European contact",
+          "objective": "Infer the level of coordination visible in precontact architecture",
+          "section": "History",
+          "skill": "Claims and evidence",
+          "unit": "1"
+        },
+        "chaco-limits": {
+          "domain": "1.2 · Native American societies before European contact",
+          "objective": "Distinguish material evidence from a claim about governance",
+          "section": "History",
+          "skill": "Sourcing and situation",
+          "unit": "1"
+        },
+        "citizenship-equality": {
+          "domain": "5.10 · Reconstruction",
+          "objective": "Distinguish text about legal protection from evidence of enforcement",
+          "section": "History",
+          "skill": "Claims and evidence",
+          "unit": "5"
+        },
+        "citizenship-federalism": {
+          "domain": "5.10 · Reconstruction",
+          "objective": "Explain how the Reconstruction amendment limited state authority",
+          "section": "History",
+          "skill": "Continuity and change",
+          "unit": "5"
+        },
+        "compact-arrangement": {
+          "domain": "2.3 · The British colonies",
+          "objective": "Identify how English colonists arranged local government",
+          "section": "History",
+          "skill": "Developments and processes",
+          "unit": "2"
+        },
+        "compact-representation": {
+          "domain": "2.3 · The British colonies",
+          "objective": "Evaluate what a founding agreement can establish about political participation",
+          "section": "History",
+          "skill": "Sourcing and situation",
+          "unit": "2"
+        },
+        "confederation-change": {
+          "domain": "3.9 · The Articles of Confederation and the Constitution",
+          "objective": "Compare national fiscal authority across the founding charters",
+          "section": "History",
+          "skill": "Comparison",
+          "unit": "3"
+        },
+        "confederation-tradeoff": {
+          "domain": "3.9 · The Articles of Confederation and the Constitution",
+          "objective": "Explain how a change in revenue authority addressed a weakness of the Confederation",
+          "section": "History",
+          "skill": "Causation",
+          "unit": "3"
+        },
+        "containment-context": {
+          "domain": "8.2 · The Cold War from 1945 to 1980",
+          "objective": "Connect regional aid proposals to emerging Cold War strategy",
+          "section": "History",
+          "skill": "Contextualization",
+          "unit": "8"
+        },
+        "containment-proposal": {
+          "domain": "8.2 · The Cold War from 1945 to 1980",
+          "objective": "Identify the policy instrument proposed in the Truman Doctrine address",
+          "section": "History",
+          "skill": "Developments and processes",
+          "unit": "8"
+        },
+        "declaration-principle": {
+          "domain": "3.4 · The American Revolution",
+          "objective": "Identify the political principles invoked to justify independence",
+          "section": "History",
+          "skill": "Developments and processes",
+          "unit": "3"
+        },
+        "declaration-scope": {
+          "domain": "3.4 · The American Revolution",
+          "objective": "Distinguish a political manifesto from evidence about implementation",
+          "section": "History",
+          "skill": "Sourcing and situation",
+          "unit": "3"
+        },
+        "emancipation-scope": {
+          "domain": "5.9 · Government policies during the Civil War",
+          "objective": "Explain the territorial limits of wartime emancipation policy",
+          "section": "History",
+          "skill": "Developments and processes",
+          "unit": "5"
+        },
+        "emancipation-strategy": {
+          "domain": "5.9 · Government policies during the Civil War",
+          "objective": "Analyze the relationship between emancipation and Union military policy",
+          "section": "History",
+          "skill": "Causation",
+          "unit": "5"
+        },
+        "epa-causal-caution": {
+          "domain": "8.13 · The Environment and Natural Resources from 1968 to 1980",
+          "objective": "Evaluate inference from the coincident timing of protest and policymaking",
+          "section": "History",
+          "skill": "Claims and evidence",
+          "unit": "8"
+        },
+        "epa-institution": {
+          "domain": "8.13 · The Environment and Natural Resources from 1968 to 1980",
+          "objective": "Identify an institutional response to public environmental concern",
+          "section": "History",
+          "skill": "Developments and processes",
+          "unit": "8"
+        },
+        "exclusion-classification": {
+          "domain": "6.9 · Immigration and migration in the Gilded Age",
+          "objective": "Identify the group targeted by the 1882 immigration restriction",
+          "section": "History",
+          "skill": "Developments and processes",
+          "unit": "6"
+        },
+        "exclusion-significance": {
+          "domain": "6.9 · Immigration and migration in the Gilded Age",
+          "objective": "Explain one change in federal immigration policy during industrial growth",
+          "section": "History",
+          "skill": "Continuity and change",
+          "unit": "6"
+        },
+        "food-drug-contrast": {
+          "domain": "7.4 · The Progressives",
+          "objective": "Compare Progressive regulation of product quality with earlier regulation of carrier rates",
+          "section": "History",
+          "skill": "Comparison",
+          "unit": "7"
+        },
+        "food-drug-jurisdiction": {
+          "domain": "7.4 · The Progressives",
+          "objective": "Identify the commercial jurisdiction of a Progressive consumer-protection law",
+          "section": "History",
+          "skill": "Developments and processes",
+          "unit": "7"
+        },
+        "gi-bill-application": {
+          "domain": "8.4 · The economy after 1945",
+          "objective": "Distinguish national benefits from evidence on regional and racial access",
+          "section": "History",
+          "skill": "Claims and evidence",
+          "unit": "8"
+        },
+        "gi-bill-market": {
+          "domain": "8.4 · The economy after 1945",
+          "objective": "Connect veteran benefits to changes in access to higher education and housing",
+          "section": "History",
+          "skill": "Causation",
+          "unit": "8"
+        },
+        "guadalupe-border": {
+          "domain": "5.3 · The Mexican–American War",
+          "objective": "Identify the boundary settlement associated with Texas",
+          "section": "History",
+          "skill": "Developments and processes",
+          "unit": "5"
+        },
+        "guadalupe-citizens": {
+          "domain": "5.3 · The Mexican–American War",
+          "objective": "Explain how territorial transfer raised questions about inhabitants’ rights",
+          "section": "History",
+          "skill": "Contextualization",
+          "unit": "5"
+        },
+        "homestead-cost": {
+          "domain": "5.2 · Westward expansion and federal land policy",
+          "objective": "Distinguish a legal settlement incentive from a claim about equitable distribution",
+          "section": "History",
+          "skill": "Claims and evidence",
+          "unit": "5"
+        },
+        "homestead-incentive": {
+          "domain": "5.2 · Westward expansion and federal land policy",
+          "objective": "Identify the inducement created by federal homesteading requirements",
+          "section": "History",
+          "skill": "Developments and processes",
+          "unit": "5"
+        },
+        "inf-interpretation": {
+          "domain": "9.3 · The end of the Cold War",
+          "objective": "Distinguish bilateral arms control from a claim about the causes of the Cold War’s end",
+          "section": "History",
+          "skill": "Claims and evidence",
+          "unit": "9"
+        },
+        "inf-scope": {
+          "domain": "9.3 · The end of the Cold War",
+          "objective": "Identify the type of arms controlled by the INF Treaty",
+          "section": "History",
+          "skill": "Developments and processes",
+          "unit": "9"
+        },
+        "insurance-change": {
+          "domain": "7.10 · The New Deal",
+          "objective": "Explain how Social Security changed government responsibility for economic security",
+          "section": "History",
+          "skill": "Continuity and change",
+          "unit": "7"
+        },
+        "insurance-limits": {
+          "domain": "7.10 · The New Deal",
+          "objective": "Identify evidence needed to assess coverage under the original New Deal law",
+          "section": "History",
+          "skill": "Claims and evidence",
+          "unit": "7"
+        },
+        "kansas-nebraska-change": {
+          "domain": "5.6 · Failure of Compromise",
+          "objective": "Contrast the territorial rules of the Kansas–Nebraska Act with the Missouri Compromise",
+          "section": "History",
+          "skill": "Comparison",
+          "unit": "5"
+        },
+        "kansas-nebraska-politics": {
+          "domain": "5.6 · Failure of Compromise",
+          "objective": "Explain why a territorial popular decision sharpened political contest",
+          "section": "History",
+          "skill": "Causation",
+          "unit": "5"
+        },
+        "letter-circulation": {
+          "domain": "1.3 · European exploration in the Americas",
+          "objective": "Explain how printed reports expanded awareness of European voyages",
+          "section": "History",
+          "skill": "Developments and processes",
+          "unit": "1"
+        },
+        "letter-perspective": {
+          "domain": "1.3 · European exploration in the Americas",
+          "objective": "Evaluate how the aims of an explorer shape evidence about intercultural encounters",
+          "section": "History",
+          "skill": "Sourcing and situation",
+          "unit": "1"
+        },
+        "missouri-map": {
+          "domain": "4.3 · Regional interests and sectional conflict",
+          "objective": "Use geographic criteria to interpret congressional rules about slavery",
+          "section": "History",
+          "skill": "Developments and processes",
+          "unit": "4"
+        },
+        "missouri-tradeoff": {
+          "domain": "4.3 · Regional interests and sectional conflict",
+          "objective": "Explain why territorial compromise did not settle the national conflict over slavery",
+          "section": "History",
+          "skill": "Causation",
+          "unit": "4"
+        },
+        "monroe-boundary": {
+          "domain": "4.4 · America on the World Stage",
+          "objective": "Identify the distinction Monroe drew between existing colonies and new European intervention",
+          "section": "History",
+          "skill": "Developments and processes",
+          "unit": "4"
+        },
+        "monroe-policy": {
+          "domain": "4.4 · America on the World Stage",
+          "objective": "Situate the Monroe Doctrine in the era of Latin American independence",
+          "section": "History",
+          "skill": "Contextualization",
+          "unit": "4"
+        },
+        "nafta-analysis": {
+          "domain": "9.4 · A changing economy",
+          "objective": "Identify evidence needed to test a claim about economic effects of trade liberalization",
+          "section": "History",
+          "skill": "Claims and evidence",
+          "unit": "9"
+        },
+        "nafta-integration": {
+          "domain": "9.4 · A changing economy",
+          "objective": "Explain how NAFTA changed the framework for regional exchange",
+          "section": "History",
+          "skill": "Developments and processes",
+          "unit": "9"
+        },
+        "northwest-authority": {
+          "domain": "3.12 · Movement in the Early Republic",
+          "objective": "Distinguish an ordinance about U.S. territorial administration from evidence of tribal land rights",
+          "section": "History",
+          "skill": "Claims and evidence",
+          "unit": "3"
+        },
+        "northwest-status": {
+          "domain": "3.12 · Movement in the Early Republic",
+          "objective": "Explain how the Northwest Ordinance organized movement and government in the early republic",
+          "section": "History",
+          "skill": "Developments and processes",
+          "unit": "3"
+        },
+        "order-9066-citizenship": {
+          "domain": "7.12 · World War II and American society",
+          "objective": "Explain wartime tensions over civil liberties and citizenship",
+          "section": "History",
+          "skill": "Contextualization",
+          "unit": "7"
+        },
+        "order-9066-implementation": {
+          "domain": "7.12 · World War II and American society",
+          "objective": "Distinguish executive authorization from military implementation",
+          "section": "History",
+          "skill": "Sourcing and situation",
+          "unit": "7"
+        },
+        "paris1763-budget": {
+          "domain": "3.2 · The Seven Years’ War",
+          "objective": "Relate war financing and new territory to postwar taxation",
+          "section": "History",
+          "skill": "Causation",
+          "unit": "3"
+        },
+        "paris1763-political-map": {
+          "domain": "3.2 · The Seven Years’ War",
+          "objective": "Identify a change in imperial claims after the Seven Years’ War",
+          "section": "History",
+          "skill": "Developments and processes",
+          "unit": "3"
+        },
+        "pendleton-appointments": {
+          "domain": "6.13 · Politics in the Gilded Age",
+          "objective": "Identify a mechanism of merit-based civil service reform",
+          "section": "History",
+          "skill": "Developments and processes",
+          "unit": "6"
+        },
+        "pendleton-political-change": {
+          "domain": "6.13 · Politics in the Gilded Age",
+          "objective": "Explain why limited merit rules reduced but did not eliminate patronage",
+          "section": "History",
+          "skill": "Causation",
+          "unit": "6"
+        },
+        "purchase-limit": {
+          "domain": "4.4 · The United States on the world stage",
+          "objective": "Distinguish diplomatic claims from evidence of Indigenous consent",
+          "section": "History",
+          "skill": "Sourcing and situation",
+          "unit": "4"
+        },
+        "purchase-method": {
+          "domain": "4.4 · The United States on the world stage",
+          "objective": "Distinguish purchase by treaty from other mechanisms of territorial expansion",
+          "section": "History",
+          "skill": "Developments and processes",
+          "unit": "4"
+        },
+        "railroads-effect": {
+          "domain": "6.12 · Government and industry in the Gilded Age",
+          "objective": "Evaluate whether a regulatory statute changed railroad behavior",
+          "section": "History",
+          "skill": "Claims and evidence",
+          "unit": "6"
+        },
+        "railroads-goal": {
+          "domain": "6.12 · Government and industry in the Gilded Age",
+          "objective": "Identify the immediate object of interstate railroad regulation",
+          "section": "History",
+          "skill": "Developments and processes",
+          "unit": "6"
+        },
+        "recovery-comparison": {
+          "domain": "8.2 · The Cold War from 1945 to 1980",
+          "objective": "Compare regional recovery aid with bilateral support under the Truman Doctrine",
+          "section": "History",
+          "skill": "Comparison",
+          "unit": "8"
+        },
+        "recovery-tool": {
+          "domain": "8.2 · The Cold War from 1945 to 1980",
+          "objective": "Recognize the use of economic policy in early Cold War foreign relations",
+          "section": "History",
+          "skill": "Developments and processes",
+          "unit": "8"
+        },
+        "removal-corroboration": {
+          "domain": "4.8 · Jackson and federal power",
+          "objective": "Identify evidence to test a president's claim about removal",
+          "section": "History",
+          "skill": "Claims and evidence",
+          "unit": "4"
+        },
+        "removal-purpose": {
+          "domain": "4.8 · Jackson and federal power",
+          "objective": "Explain how a presidential message justified Indian removal",
+          "section": "History",
+          "skill": "Sourcing and situation",
+          "unit": "4"
+        },
+        "revolt-agency": {
+          "domain": "2.5 · Interactions between American Indians and Europeans",
+          "objective": "Explain how the Pueblo Revolt demonstrates Indigenous political agency",
+          "section": "History",
+          "skill": "Claims and evidence",
+          "unit": "2"
+        },
+        "revolt-timescale": {
+          "domain": "2.5 · Interactions between American Indians and Europeans",
+          "objective": "Explain why the time frame changes judgments about colonial resistance",
+          "section": "History",
+          "skill": "Continuity and change",
+          "unit": "2"
+        },
+        "sedition-context": {
+          "domain": "3.10 · The development of an American political identity",
+          "objective": "Connect early federal restrictions to international tensions",
+          "section": "History",
+          "skill": "Contextualization",
+          "unit": "3"
+        },
+        "sedition-rights": {
+          "domain": "3.10 · The development of an American political identity",
+          "objective": "Explain tension between early federal legislation and constitutional rights",
+          "section": "History",
+          "skill": "Comparison",
+          "unit": "3"
+        },
+        "seneca-law": {
+          "domain": "4.11 · An Age of Reform",
+          "objective": "Distinguish reform advocacy from a formal change in federal voting rights",
+          "section": "History",
+          "skill": "Continuity and change",
+          "unit": "4"
+        },
+        "seneca-template": {
+          "domain": "4.11 · An Age of Reform",
+          "objective": "Analyze how reformers used the form of a founding document to make a new argument",
+          "section": "History",
+          "skill": "Sourcing and situation",
+          "unit": "4"
+        },
+        "sherman-enforcement": {
+          "domain": "6.12 · Controversies over the role of government in the Gilded Age",
+          "objective": "Evaluate why the statutory text is insufficient to establish economic effects",
+          "section": "History",
+          "skill": "Claims and evidence",
+          "unit": "6"
+        },
+        "sherman-mechanism": {
+          "domain": "6.12 · Controversies over the role of government in the Gilded Age",
+          "objective": "Explain the federal policy response to business combinations",
+          "section": "History",
+          "skill": "Continuity and change",
+          "unit": "6"
+        },
+        "suffrage-barrier": {
+          "domain": "7.4 · The Progressives",
+          "objective": "Identify the electoral barrier directly addressed in 1920",
+          "section": "History",
+          "skill": "Developments and processes",
+          "unit": "7"
+        },
+        "suffrage-limits": {
+          "domain": "7.4 · The Progressives",
+          "objective": "Distinguish extension of formal rights from proof of practical access",
+          "section": "History",
+          "skill": "Claims and evidence",
+          "unit": "7"
+        },
+        "tobacco-evidence": {
+          "domain": "2.4 · Labor and trade in the British colonies",
+          "objective": "Identify the evidence needed to test a claim about staple-crop specialization",
+          "section": "History",
+          "skill": "Claims and evidence",
+          "unit": "2"
+        },
+        "tobacco-tension": {
+          "domain": "2.4 · Labor and trade in the British colonies",
+          "objective": "Explain how the demand for a staple crop affected colonial priorities",
+          "section": "History",
+          "skill": "Causation",
+          "unit": "2"
+        },
+        "wagner-bargaining": {
+          "domain": "7.10 · The New Deal",
+          "objective": "Identify the labor rights addressed by the Wagner Act",
+          "section": "History",
+          "skill": "Developments and processes",
+          "unit": "7"
+        },
+        "wagner-contrast": {
+          "domain": "7.10 · The New Deal",
+          "objective": "Distinguish New Deal labor relations policy from social insurance",
+          "section": "History",
+          "skill": "Comparison",
+          "unit": "7"
+        },
+        "war-powers-authority": {
+          "domain": "8.8 · Vietnam and limits on executive authority",
+          "objective": "Explain congressional aims in enacting the War Powers Resolution",
+          "section": "History",
+          "skill": "Developments and processes",
+          "unit": "8"
+        },
+        "war-powers-limits": {
+          "domain": "8.8 · Vietnam and limits on executive authority",
+          "objective": "Distinguish legal rules from evidence of presidential compliance",
+          "section": "History",
+          "skill": "Claims and evidence",
+          "unit": "8"
+        }
+      }
+    }
+  },
+  "schemaVersion": 1
+}
