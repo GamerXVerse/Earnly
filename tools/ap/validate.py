@@ -74,6 +74,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--java-home", required=True, type=lambda value: Path(value).resolve())
     parser.add_argument("--write-report", action="store_true")
+    parser.add_argument("--active", action="store_true", help="Verify the release bundle against the AP source shards")
     args = parser.parse_args()
     build = ROOT / ".build"
     build.mkdir(exist_ok=True)
@@ -96,7 +97,7 @@ def main():
             filename = f"ap-{subject}"
             shard = read(AP / (filename + ".json"))
             exam = f"ap:{subject}"
-            if exam in manifest["exams"]:
+            if not args.active and exam in manifest["exams"]:
                 raise ValueError(f"Refusing to replace existing exam {exam}")
             fragment["exams"][exam] = {"file": filename, "skills": shard["skills"]}
             units, difficulty, verification, calculator = Counter(), Counter(), Counter(), Counter()
@@ -133,13 +134,21 @@ def main():
                 "units": dict(units), "difficulty": dict(difficulty), "verification": dict(verification),
                 "calculator": dict(calculator),
             }
-            write(assets / (filename + ".json"), {key: shard[key] for key in ("version", "questions", "passages", "exhibits")})
-        manifest["exams"].update(fragment["exams"])
-        write(assets / "curriculum.json", manifest)
+            resource = {key: shard[key] for key in ("version", "questions", "passages", "exhibits")}
+            path = assets / (filename + ".json")
+            if args.active:
+                if read(path) != resource or manifest["exams"].get(exam) != fragment["exams"][exam]:
+                    raise ValueError(f"Active bundle differs from approved AP shard: {exam}")
+            else:
+                write(path, resource)
+        if not args.active:
+            manifest["exams"].update(fragment["exams"])
+            write(assets / "curriculum.json", manifest)
         shutil.copy(ROOT / "tools/ap/Probe.swift", package / "tools/ValidateQuestionBank/main.swift")
+        practice_exams = [*TARGETS, "sat", "psat", "act"] if args.active else list(TARGETS)
         result = subprocess.check_output(
             ["swift", "run", "-c", "release", "--package-path", str(package),
-             "--scratch-path", str(build / "ap-swift"), "ValidateQuestionBank", str(scratch), *TARGETS],
+             "--scratch-path", str(build / "ap-swift"), "ValidateQuestionBank", str(scratch), *practice_exams],
             text=True, timeout=180,
         )
         verified = json.loads(result)
@@ -152,6 +161,15 @@ def main():
         report["total"] = sum(entry["validated"] for entry in report["subjects"].values())
         report["target"] = sum(entry["target"] for entry in report["subjects"].values())
         report["remaining"] = report["target"] - report["total"]
+        if args.active:
+            if fragment != read(AP / "curriculum-ap.json"):
+                raise ValueError("AP manifest fragment differs from source shards")
+            if args.write_report:
+                write(ROOT / "docs/combined-offline-validation.json", report)
+            elif report != read(ROOT / "docs/combined-offline-validation.json"):
+                raise ValueError("Combined offline report differs from the committed version")
+            print(f"Verified {verified['catalog']['total']} bundled questions and {len(practice_exams)} offline exam sessions")
+            return
         if args.write_report:
             write(AP / "curriculum-ap.json", fragment)
             write(ROOT / "docs/ap-bank-validation.json", report)

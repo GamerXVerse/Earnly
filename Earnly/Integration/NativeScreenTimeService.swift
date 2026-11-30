@@ -186,7 +186,11 @@ final class NativeScreenTimeService: ScreenTimeServicing {
         let exams = Self.exams(from: profile)
         try await translated {
             let current = await engine.system.studyProfile()
-            try await engine.saveStudyProfile(StudyProfile(exams: exams, preferredDifficulty: current.preferredDifficulty))
+            let legacy = current.exams.filter { exam in
+                guard case let .ap(code) = exam else { return false }
+                return !PreviewAPSubject.allCases.contains { $0.systemCode == code }
+            }
+            try await engine.saveStudyProfile(StudyProfile(exams: exams.union(legacy), preferredDifficulty: current.preferredDifficulty))
         }
     }
 
@@ -282,7 +286,9 @@ final class NativeScreenTimeService: ScreenTimeServicing {
             id: question.id, label: "\(question.exam.title) · \(question.topic)",
             stem: question.stem, options: question.options.map { PracticeOption(id: $0.id, text: $0.text) },
             correctAnswerID: question.correctAnswerID, explanation: question.explanation,
-            provenance: question.satMetadata?.provenance, passage: question.passage, exhibit: question.exhibit
+            provenance: question.satMetadata?.provenance, passage: question.passage, exhibit: question.exhibit,
+            calculator: question.content?.calculator, sources: question.content?.sources ?? [],
+            isCodePassage: question.content?.isCodePassage == true
         )
     }
 
@@ -343,18 +349,5 @@ private struct NativeSelectionPicker: View {
             }
         }
         .tint(EarnlyColor.brandText)
-    }
-}
-
-private extension PreviewAPSubject {
-    var systemCode: String {
-        switch self {
-        case .calculusAB: "calculus-ab"
-        case .biology: "biology"
-        case .chemistry: "chemistry"
-        case .englishLanguage: "english-language"
-        case .psychology: "psychology"
-        case .usHistory: "us-history"
-        }
     }
 }

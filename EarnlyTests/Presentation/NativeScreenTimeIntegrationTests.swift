@@ -110,8 +110,27 @@ final class NativeScreenTimeIntegrationTests: XCTestCase {
         let profile = PreviewStudyProfile(selectedExams: [.sat, .ap], selectedAPSubjects: [.calculusAB])
         XCTAssertEqual(NativeScreenTimeService.exams(from: profile), [.sat, .ap(subjectCode: "calculus-ab")])
         XCTAssertFalse(PreviewStudyProfile(selectedExams: [.ap]).hasConcreteExam)
+        XCTAssertEqual(Set(PreviewAPSubject.available.map(\.systemCode)), Set(APSubject.allCases.map(\.rawValue)))
+        for subject in PreviewAPSubject.available {
+            let apOnly = PreviewStudyProfile()
+            apOnly.toggle(subject)
+            XCTAssertTrue(apOnly.hasConcreteExam)
+            XCTAssertEqual(NativeScreenTimeService.exams(from: apOnly), [.ap(subjectCode: subject.systemCode)])
+        }
         XCTAssertEqual(ServiceFailure.from(PracticeError.insufficientQuestions(required: 10, available: 2)),
                        .insufficientQuestions(required: 10, available: 2))
+    }
+
+    func testAPPracticePresentationPreservesCodeCalculatorAndSources() throws {
+        let bank = try ExamBank.loadBundled()
+        let java = try XCTUnwrap(bank.questions.first { $0.id == "ap-computer-science-a-receipt-quotient" })
+        let javaView = NativeScreenTimeService.practiceQuestion(java)
+        XCTAssertTrue(javaView.isCodePassage)
+        XCTAssertEqual(javaView.passage, java.passage)
+        let history = try XCTUnwrap(bank.questions.first { $0.exam == .ap(subjectCode: "us-history") })
+        XCTAssertFalse(NativeScreenTimeService.practiceQuestion(history).sources.isEmpty)
+        let calculus = try XCTUnwrap(bank.questions.first { $0.exam == .ap(subjectCode: "calculus-ab") })
+        XCTAssertNotNil(NativeScreenTimeService.practiceQuestion(calculus).calculator)
     }
 
     func testInterruptedMonitoringOffersRetryEvenWithPendingReward() {

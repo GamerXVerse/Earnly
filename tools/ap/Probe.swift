@@ -7,7 +7,13 @@ let bank = try ExamBank.loadBundled()
 let report = try bank.validationReport()
 var completed: [String: Int] = [:]
 for subject in subjects {
-    let exam = ExamType.ap(subjectCode: subject)
+    let exam: ExamType
+    switch subject {
+    case "sat": exam = .sat
+    case "psat": exam = .psat
+    case "act": exam = .act
+    default: exam = .ap(subjectCode: subject)
+    }
     let file = directory.appendingPathComponent(subject + ".json")
     let system = try EarnlySystem(fileURL: file, questions: bank, provenance: .simulated)
     try await system.saveStudyProfile(.init(exams: [exam]))

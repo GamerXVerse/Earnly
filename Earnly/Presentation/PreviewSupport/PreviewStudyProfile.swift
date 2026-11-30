@@ -1,3 +1,4 @@
+import EarnlySystems
 import Foundation
 import Observation
 
@@ -28,13 +29,32 @@ enum PreviewExam: String, CaseIterable, Identifiable, Hashable {
 
 enum PreviewAPSubject: String, CaseIterable, Identifiable, Hashable {
     case calculusAB = "Calculus AB"
+    case precalculus = "Precalculus"
+    case computerScienceA = "Computer Science A"
     case biology = "Biology"
+    case physics1 = "Physics 1"
     case chemistry = "Chemistry"
     case englishLanguage = "English Language"
     case psychology = "Psychology"
     case usHistory = "U.S. History"
 
     var id: String { rawValue }
+
+    var systemCode: String {
+        switch self {
+        case .calculusAB: APSubject.calculusAB.rawValue
+        case .precalculus: APSubject.precalculus.rawValue
+        case .computerScienceA: APSubject.computerScienceA.rawValue
+        case .biology: APSubject.biology.rawValue
+        case .physics1: APSubject.physics1.rawValue
+        case .chemistry: APSubject.chemistry.rawValue
+        case .englishLanguage: "english-language"
+        case .psychology: "psychology"
+        case .usHistory: APSubject.usHistory.rawValue
+        }
+    }
+
+    static let available = allCases.filter { ExamBank().isAvailable(.ap(subjectCode: $0.systemCode)) }
 }
 
 @Observable
@@ -74,7 +94,11 @@ final class PreviewStudyProfile {
     }
 
     var hasConcreteExam: Bool {
-        !selectedExams.subtracting([.ap]).isEmpty
+        supportedExamCount > 0
+    }
+
+    var supportedExamCount: Int {
+        selectedExams.subtracting([.ap]).count + selectedAPSubjects.intersection(PreviewAPSubject.available).count
     }
 
     /// Ordered selections for display.
@@ -98,7 +122,9 @@ final class PreviewStudyProfile {
 
     var examSummary: String {
         let names = orderedExams.map { exam -> String in
-            if exam == .ap, !selectedAPSubjects.isEmpty { return "AP (\(selectedAPSubjects.count))" }
+            if exam == .ap, !selectedAPSubjects.isEmpty {
+                return selectedAPSubjects.map { "AP \($0.rawValue)" }.sorted().joined(separator: ", ")
+            }
             return exam.title
         }
         return names.isEmpty ? "None selected" : names.joined(separator: ", ")

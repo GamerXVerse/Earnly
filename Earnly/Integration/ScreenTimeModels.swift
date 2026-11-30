@@ -102,6 +102,9 @@ struct PracticeQuestion: Equatable, Identifiable {
     var provenance: SATProvenance? = nil
     var passage: String? = nil
     var exhibit: QuestionExhibit? = nil
+    var calculator: QuestionContent.Calculator? = nil
+    var sources: [URL] = []
+    var isCodePassage = false
 }
 
 struct PracticeAttempt: Equatable {

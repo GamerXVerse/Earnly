@@ -1,0 +1,1304 @@
+{
+  "exhibits": {
+    "position": {
+      "columns": [
+        "Time (s)",
+        "Position (m)"
+      ],
+      "format": "table",
+      "rows": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "4"
+        ],
+        [
+          "3",
+          "9"
+        ]
+      ],
+      "title": "Track measurements"
+    }
+  },
+  "passages": {},
+  "questions": [
+    {
+      "calculation": "2 -6 0 + 2 / 6 2 / * +",
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "Stopping takes 3 s. The mean velocity is −3 m/s, so the displacement is −9 m and the final position is −7 m.",
+      "id": "ap-physics-1-u1-stop-position",
+      "key": 1,
+      "options": [
+        "−9 m",
+        "−7 m",
+        "−16 m",
+        "11 m"
+      ],
+      "skill": "u1-stop-position",
+      "stem": "A cart starts at x = 2 m with velocity −6 m/s. Its acceleration is constant at +2 m/s². What is its position when it first comes to rest?",
+      "unit": "m"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "introductory",
+      "explanation": "Average velocity is net displacement divided by interval duration. Returning to the start makes the numerator zero.",
+      "id": "ap-physics-1-u1-round-trip",
+      "key": 0,
+      "options": [
+        "Average velocity",
+        "Average speed",
+        "Total distance traveled",
+        "Time elapsed"
+      ],
+      "skill": "u1-round-trip",
+      "stem": "A walker returns to her starting position after following a trail for 24 minutes. Which metric necessarily equals zero for the complete trip?"
+    },
+    {
+      "calculation": "5 2 *",
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "Gravity acts vertically, so horizontal velocity stays 5 m/s. Multiply by the 2 s in flight.",
+      "id": "ap-physics-1-u1-ledge",
+      "key": 1,
+      "options": [
+        "5 m",
+        "10 m",
+        "20 m",
+        "40 m"
+      ],
+      "skill": "u1-ledge",
+      "stem": "A ball rolls horizontally from a ledge at 5 m/s. It is in flight for 2 s before striking the floor. Neglect air resistance. What is its horizontal displacement?",
+      "unit": "m"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "The slope is negative throughout. Equal positive and negative areas under the velocity curve cancel.",
+      "id": "ap-physics-1-u1-decreasing-velocity",
+      "key": 2,
+      "options": [
+        "The acceleration is zero and the net displacement is zero.",
+        "The acceleration is negative and the net displacement is negative.",
+        "The acceleration is negative and the net displacement is zero.",
+        "The acceleration is positive and the net displacement is positive."
+      ],
+      "skill": "u1-decreasing-velocity",
+      "stem": "An object moves along an axis with a velocity–time graph that is a straight line from +3 m/s at t = 0 to −3 m/s at t = 6 s. Which statement about the interval is correct?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "exhibit": "position",
+      "explanation": "Each one-second displacement increases by 2 m, from 1 m to 3 m to 5 m. The data fit x = t² with constant positive acceleration.",
+      "id": "ap-physics-1-u1-position-sampling",
+      "key": 2,
+      "options": [
+        "Constant negative acceleration",
+        "Constant positive velocity",
+        "Constant positive acceleration",
+        "A stationary object with measurement noise less than 0.1 m"
+      ],
+      "skill": "u1-position-sampling",
+      "stem": "A tracker takes position measurements at equal times as shown in the table. Which model fits all four readings?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "Motion is toward decreasing position. The velocity becomes more negative as the skateboarder speeds up, so the acceleration is negative too.",
+      "id": "ap-physics-1-u1-sign-convention",
+      "key": 2,
+      "options": [
+        "Velocity is negative and acceleration is positive.",
+        "Velocity is positive and acceleration is negative.",
+        "Both are negative.",
+        "Both are positive."
+      ],
+      "skill": "u1-sign-convention",
+      "stem": "A skateboarder moves down a slope and speeds up. The positive coordinate points uphill. What signs do the velocity and acceleration have during this interval?"
+    },
+    {
+      "calculation": "3 10 2 - *",
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "For upward positive, T − 30 = 3(−2). The scale reads the resulting tension of 24 N.",
+      "id": "ap-physics-1-u2-spring-scale",
+      "key": 3,
+      "options": [
+        "30 N",
+        "36 N",
+        "6 N",
+        "24 N"
+      ],
+      "skill": "u2-spring-scale",
+      "stem": "A 3 kg object hangs from a scale in an elevator accelerating downward at 2 m/s². Use g = 10 m/s². What does the scale read?",
+      "unit": "N"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "introductory",
+      "explanation": "A massless spring between the carts must have equal and opposite forces on its ends, so it exerts equally large forces on the carts. Their accelerations can differ.",
+      "id": "ap-physics-1-u2-mutual-carts",
+      "key": 0,
+      "options": [
+        "The magnitudes are equal.",
+        "The lighter cart experiences the greater force.",
+        "The heavier cart experiences the greater force.",
+        "Only the heavier cart experiences a spring force."
+      ],
+      "skill": "u2-mutual-carts",
+      "stem": "Two carts of unequal mass repel through a compressed spring. At the instant the spring pushes both carts, how do the magnitudes of their spring forces compare if the spring has negligible mass?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "The block has zero horizontal acceleration, so static friction balances the horizontal pull. Its magnitude is 5 N, regardless of how much greater its static limit might be.",
+      "id": "ap-physics-1-u2-static-block",
+      "key": 1,
+      "options": [
+        "0 N",
+        "5 N",
+        "10 N",
+        "The block’s weight"
+      ],
+      "skill": "u2-static-block",
+      "stem": "A block remains at rest on a horizontal table while pulled to the right by a 5 N horizontal force. At that moment, what is the magnitude of static friction?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "At the threshold, the normal force has fallen to zero. The downward gravitational force then supplies the entire inward force.",
+      "id": "ap-physics-1-u2-top-loop",
+      "key": 0,
+      "options": [
+        "Gravity alone provides the required inward acceleration.",
+        "Gravity is zero at the top.",
+        "The normal force is upward and exactly balances weight.",
+        "The cart’s acceleration is zero at that point."
+      ],
+      "skill": "u2-top-loop",
+      "stem": "A cart passes the top of a vertical loop on the inside of its track. Which condition describes the limiting speed for maintaining contact at the top?"
+    },
+    {
+      "calculation": "20 1/2 *",
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "Only the component of weight perpendicular to the ramp is balanced by the normal force. It is 20 cos 60° = 10 N.",
+      "id": "ap-physics-1-u2-incline-normal",
+      "key": 0,
+      "options": [
+        "10 N",
+        "20 N",
+        "30 N",
+        "40 N"
+      ],
+      "skill": "u2-incline-normal",
+      "stem": "A block of weight 20 N is supported by a planar ramp inclined 60° above level. It does not accelerate perpendicular to the ramp. No forces besides gravity and the ramp contact act. What is the normal force?",
+      "unit": "N"
+    },
+    {
+      "calculation": "1/2 1/2 * 2 /",
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "Radial acceleration scales as v²/r. Halving speed supplies a factor 1/4, and doubling radius supplies a factor 1/2.",
+      "id": "ap-physics-1-u2-twice-radius",
+      "key": 0,
+      "options": [
+        "1/8",
+        "1/4",
+        "1/2",
+        "2"
+      ],
+      "skill": "u2-twice-radius",
+      "stem": "A sensor shows that a puck traveling at constant speed in a horizontal circle has radial acceleration a. A second run doubles the circle’s radius and halves the speed. What is the ratio of the second radial acceleration to a?"
+    },
+    {
+      "calculation": "7 6 *",
+      "calculator": "permitted",
+      "difficulty": "introductory",
+      "explanation": "The pull is in the direction of motion, so the work is 7 N times 6 m.",
+      "id": "ap-physics-1-u3-force-displacement",
+      "key": 1,
+      "options": [
+        "13 J",
+        "42 J",
+        "1 J",
+        "84 J"
+      ],
+      "skill": "u3-force-displacement",
+      "stem": "A robot pulls a box 6 m along a floor with a steady horizontal pull of 7 N. What work does the pull do?",
+      "unit": "J"
+    },
+    {
+      "calculation": "24 6 + 10 3 * /",
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "The gravitational energy decrease is 24 J + 6 J = 30 J. Setting m(10)(3) equal to 30 gives 1 kg.",
+      "id": "ap-physics-1-u3-ramp-energy",
+      "key": 2,
+      "options": [
+        "2 kg",
+        "3 kg",
+        "1 kg",
+        "6 kg"
+      ],
+      "skill": "u3-ramp-energy",
+      "stem": "A sled descends from rest through a vertical drop of 3 m. It gains 24 J of kinetic energy while friction transfers 6 J out of mechanical energy. Use g = 10 m/s². What mass is the sled?",
+      "unit": "kg"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "Both motors perform equal work and A does so in half the time. Average power doubles.",
+      "id": "ap-physics-1-u3-stairs-power",
+      "key": 0,
+      "options": [
+        "A delivers twice B’s power.",
+        "A delivers half B’s power.",
+        "A and B deliver equal power.",
+        "A delivers four times B’s power."
+      ],
+      "skill": "u3-stairs-power",
+      "stem": "Two identical motors lift identical loads through the same height at steady speed. Motor A takes half as long as B. Ignoring losses, how do their average mechanical powers compare?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "The component along the displacement is zero, so the force contributes no work.",
+      "id": "ap-physics-1-u3-work-sign",
+      "key": 3,
+      "options": [
+        "Positive work equal to force times displacement",
+        "Negative work equal to minus force times displacement",
+        "Work equal to force divided by displacement",
+        "Zero"
+      ],
+      "skill": "u3-work-sign",
+      "stem": "A force acts horizontally to the east while its point of application moves directly north. How much work does this force do on that displacement?"
+    },
+    {
+      "calculation": "5 12 * 2 /",
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "The net work equals the area under the force curve, a triangle of base 5 m and height 12 N. The work–energy theorem gives the 30 J increase.",
+      "id": "ap-physics-1-u3-varying-force",
+      "key": 3,
+      "options": [
+        "12 J",
+        "60 J",
+        "17 J",
+        "30 J"
+      ],
+      "skill": "u3-varying-force",
+      "stem": "A horizontal force is the only force doing work on a box. Its force–position graph rises linearly from 0 N at x = 0 to 12 N at x = 5 m, then drops to zero. What is the increase in kinetic energy during this displacement?",
+      "unit": "J"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "Internal elastic forces transfer energy from motion to spring deformation. No external work changes system mechanical energy.",
+      "id": "ap-physics-1-u3-elastic-trajectory",
+      "key": 1,
+      "options": [
+        "Total mechanical energy decreases because speed decreases.",
+        "Total mechanical energy stays constant as spring potential energy increases.",
+        "Spring potential energy decreases while kinetic energy increases.",
+        "Total mechanical energy increases as the spring force gets larger."
+      ],
+      "skill": "u3-elastic-trajectory",
+      "stem": "A marble enters an ideal spring launcher with a nonzero speed and compresses the spring until it stops momentarily. Ignore friction. For the system containing the marble and spring, which description is correct over the compression?"
+    },
+    {
+      "calculation": " -8 3 *",
+      "calculator": "permitted",
+      "difficulty": "introductory",
+      "explanation": "Impulse is signed force times time. The force is −8 N, giving −24 N·s.",
+      "id": "ap-physics-1-u4-impulse-west",
+      "key": 2,
+      "options": [
+        "24 N·s",
+        "−11 N·s",
+        "−24 N·s",
+        "11 N·s"
+      ],
+      "skill": "u4-impulse-west",
+      "stem": "A constant horizontal force of 8 N west acts for 3 s on a cart. If east is positive, what is the horizontal impulse?",
+      "unit": "N·s"
+    },
+    {
+      "calculation": "2 5 * 3 1 * - 2 3 + /",
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "Total initial momentum is 10 − 3 = 7 kg·m/s, which is divided by combined mass 5 kg after impact.",
+      "id": "ap-physics-1-u4-join-head-on",
+      "key": 1,
+      "options": [
+        "13/5 m/s",
+        "7/5 m/s",
+        "−7/5 m/s",
+        "7 m/s"
+      ],
+      "skill": "u4-join-head-on",
+      "stem": "A 2 kg glider moves right at 5 m/s and meets a 3 kg glider moving left at 1 m/s. They stick together. External horizontal impulse is negligible, and right is positive. What is the shared velocity?",
+      "unit": "m/s"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "The two momenta must be equal in magnitude and opposite in direction because total initial momentum is zero.",
+      "id": "ap-physics-1-u4-exploding-puck",
+      "key": 1,
+      "options": [
+        "Same direction, half the speed",
+        "Opposite direction, half the speed",
+        "Opposite direction, double the speed",
+        "Same direction, double the speed"
+      ],
+      "skill": "u4-exploding-puck",
+      "stem": "A puck at rest splits into two fragments on a nearly frictionless horizontal surface. Fragment A has mass m and speed v. Fragment B has mass 2m. How does its velocity compare with A’s?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "Average net force is impulse divided by duration. For fixed impulse, doubling the duration halves its magnitude.",
+      "id": "ap-physics-1-u4-safety-net",
+      "key": 2,
+      "options": [
+        "It stays the same.",
+        "It doubles.",
+        "It is halved.",
+        "It quadruples."
+      ],
+      "skill": "u4-safety-net",
+      "stem": "A falling prop is caught and brought to rest. The same momentum change is spread over twice the stopping time by a replacement net. How does the magnitude of the average net force change?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "Internal impulses cancel, but the belt is outside the stated system. Only the sum of the external impulses governs the total change.",
+      "id": "ap-physics-1-u4-cart-external",
+      "key": 0,
+      "options": [
+        "Its total horizontal momentum changes by the net external belt impulse if other external horizontal impulses vanish.",
+        "Its total horizontal momentum is conserved because contact forces between carts cancel.",
+        "Its total horizontal momentum changes by twice the belt impulse.",
+        "Its total angular momentum guarantees conservation of horizontal momentum."
+      ],
+      "skill": "u4-cart-external",
+      "stem": "Two carts collide on a track while both touch a belt that supplies a non-negligible impulse to the left throughout the collision. What can be inferred about the system consisting only of the two carts?"
+    },
+    {
+      "calculation": "1/2 -2 4 - *",
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "Impulse is m(vf − vi) = 0.5(−2 − 4) = −3 N·s.",
+      "id": "ap-physics-1-u4-bounce-direction",
+      "key": 1,
+      "options": [
+        "−1 N·s",
+        "−3 N·s",
+        "1 N·s",
+        "3 N·s"
+      ],
+      "skill": "u4-bounce-direction",
+      "stem": "A 0.5 kg ball moves toward a wall with velocity +4 m/s and rebounds at −2 m/s. What is the impulse on the ball?",
+      "unit": "N·s"
+    },
+    {
+      "calculation": "8 3 * 2 /",
+      "calculator": "permitted",
+      "difficulty": "introductory",
+      "explanation": "The opposing torques must have equal magnitudes. Solve F(2) = 8(3).",
+      "id": "ap-physics-1-u5-beam-equilibrium",
+      "key": 1,
+      "options": [
+        "8 N",
+        "12 N",
+        "16 N",
+        "24 N"
+      ],
+      "skill": "u5-beam-equilibrium",
+      "stem": "A massless beam pivots at its center. An 8 N downward force acts 3 m left of the pivot. What downward force is needed 2 m right of the pivot for rotational equilibrium?",
+      "unit": "N"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "A force whose line of action goes through the rotation axis has zero perpendicular lever arm.",
+      "id": "ap-physics-1-u5-hinge-axis",
+      "key": 0,
+      "options": [
+        "Along the line from the axis to the application point",
+        "Perpendicular to the rod in the plane of rotation",
+        "With a component perpendicular to the rod in the plane of rotation",
+        "Tangential to the circular path of the rod’s end"
+      ],
+      "skill": "u5-hinge-axis",
+      "stem": "A force is applied at the end of a rod mounted on a frictionless hinge. Which direction of force produces no torque about the hinge axis?"
+    },
+    {
+      "calculation": "1 1/2 1/2 * /",
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "Each point-mass contribution to moment of inertia is proportional to r². The moment drops to one quarter, so the same torque gives four times the angular acceleration.",
+      "id": "ap-physics-1-u5-shift-masses",
+      "key": 1,
+      "options": [
+        "2",
+        "4",
+        "1/2",
+        "1/4"
+      ],
+      "skill": "u5-shift-masses",
+      "stem": "Two point masses slide inward from the rim of a massless turntable to half their previous distances from the axis. During a subsequent trial an external torque of the original magnitude is applied. What is the ratio of the subsequent angular acceleration to the original?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "Zero net torque implies zero angular acceleration for a fixed moment of inertia, so the previous angular velocity persists.",
+      "id": "ap-physics-1-u5-zero-torque",
+      "key": 2,
+      "options": [
+        "It stops immediately when net torque vanishes.",
+        "Its speed must increase to maintain rotation.",
+        "Its angular velocity remains constant.",
+        "It keeps rotating with constant nonzero angular acceleration."
+      ],
+      "skill": "u5-zero-torque",
+      "stem": "A rotating flywheel is disconnected from its motor, and its bearings exert negligible drag. It has nonzero angular velocity when disconnected. Its moment of inertia is fixed. Which behavior follows?"
+    },
+    {
+      "calculation": "12 3 - 3 /",
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "The net torque is 9 N·m. Divide by the moment of inertia to obtain 3 rad/s².",
+      "id": "ap-physics-1-u5-spool-accel",
+      "key": 1,
+      "options": [
+        "4 rad/s²",
+        "3 rad/s²",
+        "5 rad/s²",
+        "9 rad/s²"
+      ],
+      "skill": "u5-spool-accel",
+      "stem": "A torque of magnitude 12 N·m is applied to a fixed-axis spool of moment of inertia 3 kg·m². A brake exerts an opposing torque of magnitude 3 N·m. What is the spool’s angular acceleration magnitude?",
+      "unit": "rad/s²"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "The vector forces cancel, giving zero net force, but their different lines of action create a nonzero net torque.",
+      "id": "ap-physics-1-u5-couple-motion",
+      "key": 0,
+      "options": [
+        "Angular acceleration with zero center-of-mass acceleration",
+        "Center-of-mass acceleration with zero angular acceleration",
+        "Zero angular acceleration and necessarily zero rotation",
+        "Center-of-mass acceleration parallel to both forces"
+      ],
+      "skill": "u5-couple-motion",
+      "stem": "A free rigid bar experiences two parallel forces of equal magnitude in opposite directions at separate points. Their lines of action are distinct. Which acceleration can result?"
+    },
+    {
+      "calculation": "2 4 4 * * 2 /",
+      "calculator": "permitted",
+      "difficulty": "introductory",
+      "explanation": "Rotational kinetic energy is Iω²/2 = 2(4²)/2 = 16 J.",
+      "id": "ap-physics-1-u6-energy-spin",
+      "key": 1,
+      "options": [
+        "4 J",
+        "16 J",
+        "8 J",
+        "32 J"
+      ],
+      "skill": "u6-energy-spin",
+      "stem": "A rigid disk spins at angular speed 4 rad/s with moment of inertia 2 kg·m². What is its rotational kinetic energy?",
+      "unit": "J"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "Angular momentum Iω is conserved, so dividing I by three multiplies angular speed by three.",
+      "id": "ap-physics-1-u6-collapse-rotation",
+      "key": 3,
+      "options": [
+        "It decreases to one third.",
+        "It stays the same.",
+        "It increases ninefold.",
+        "It triples."
+      ],
+      "skill": "u6-collapse-rotation",
+      "stem": "A rotating platform and rider have negligible external torque about their vertical axis. The rider decreases the system moment of inertia to one third of its previous value. What happens to the angular speed?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "For rolling, total kinetic energy is (m + I/r²)v²/2. The smaller I/(mr²) allows the sphere a greater translational speed at each height.",
+      "id": "ap-physics-1-u6-roller-shapes",
+      "key": 0,
+      "options": [
+        "The sphere, because less of the same energy drop is tied to rotational energy at a given translational speed.",
+        "The hoop, because greater moment of inertia produces greater acceleration.",
+        "The hoop, because only the sphere must rotate.",
+        "They tie because the same vertical drop forces the same translational speed."
+      ],
+      "skill": "u6-roller-shapes",
+      "stem": "A solid sphere and a thin hoop roll without slipping down the same incline from rest. Their masses and outer radii are identical, with negligible energy loss. Which reaches the bottom sooner?"
+    },
+    {
+      "calculation": "3 1/4 /",
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "For ideal rolling, v = rω. Divide 3 m/s by 1/4 m.",
+      "id": "ap-physics-1-u6-rolling-speed",
+      "key": 1,
+      "options": [
+        "3 rad/s",
+        "12 rad/s",
+        "4 rad/s",
+        "48 rad/s"
+      ],
+      "skill": "u6-rolling-speed",
+      "stem": "A wheel with radius 1/4 m rolls without slipping at 3 m/s as measured at its center. What is its angular speed?",
+      "unit": "rad/s"
+    },
+    {
+      "calculation": "5 -3 4 * +",
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "The torque gives angular impulse −12 N·m·s. Add it to +5 to obtain −7 kg·m²/s.",
+      "id": "ap-physics-1-u6-angular-impulse",
+      "key": 1,
+      "options": [
+        "17 kg·m²/s",
+        "−7 kg·m²/s",
+        "−12 kg·m²/s",
+        "5 kg·m²/s"
+      ],
+      "skill": "u6-angular-impulse",
+      "stem": "A turntable initially has angular momentum +5 kg·m²/s about its axis. A constant torque of −3 N·m acts for 4 s. What is the final angular momentum?",
+      "unit": "kg·m²/s"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "Zero external torque about the axis preserves the total axial angular momentum. The axle can exert linear impulse, and sticking generally dissipates kinetic energy.",
+      "id": "ap-physics-1-u6-catch-axis",
+      "key": 1,
+      "options": [
+        "Linear momentum in the lab frame",
+        "Angular momentum about the spin axis",
+        "Mechanical kinetic energy",
+        "The pellet’s own angular momentum"
+      ],
+      "skill": "u6-catch-axis",
+      "stem": "A pellet is projected tangent to a stationary free-spinning table and embeds in its rim. During the collision, the axle supplies a horizontal force but no torque about the spin axis. Which quantity for the table–pellet system is necessarily conserved through the impact?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "introductory",
+      "explanation": "The ideal mass–spring period depends only on mass and spring constant, not amplitude.",
+      "id": "ap-physics-1-u7-amplitude-period",
+      "key": 2,
+      "options": [
+        "The period doubles.",
+        "The period halves.",
+        "The period is unchanged.",
+        "The period quadruples."
+      ],
+      "skill": "u7-amplitude-period",
+      "stem": "A cart oscillates on an ideal spring with negligible friction. Its mass and the spring constant are unchanged. What happens to the period when the amplitude doubles?"
+    },
+    {
+      "calculation": "9 sqrt",
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "The period is proportional to the square root of length. The ratio is √9 = 3.",
+      "id": "ap-physics-1-u7-pendulum-length",
+      "key": 2,
+      "options": [
+        "9",
+        "1/3",
+        "3",
+        "1/9"
+      ],
+      "skill": "u7-pendulum-length",
+      "stem": "A simple pendulum oscillates at small angles. If its length is increased by a factor of nine in the same gravitational field, what is the ratio of new period to old period?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "At equilibrium, restoring force vanishes and spring potential energy is minimum. All the mechanical energy is kinetic.",
+      "id": "ap-physics-1-u7-equilibrium-crossing",
+      "key": 0,
+      "options": [
+        "Speed is maximum and acceleration is zero.",
+        "Speed is zero and acceleration points right.",
+        "Speed is maximum and acceleration has maximum magnitude.",
+        "Both speed and acceleration are zero."
+      ],
+      "skill": "u7-equilibrium-crossing",
+      "stem": "An ideal horizontal spring–mass oscillator passes through equilibrium heading right. Which description applies precisely at equilibrium?"
+    },
+    {
+      "calculation": "12 2 /",
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "Moving from one turning point to the other takes half a cycle, or 6 s.",
+      "id": "ap-physics-1-u7-travel-phase",
+      "key": 2,
+      "options": [
+        "3 s",
+        "9 s",
+        "6 s",
+        "12 s"
+      ],
+      "skill": "u7-travel-phase",
+      "stem": "A mass in simple harmonic motion starts at its leftmost point at t = 0. Its period is 12 s. When does it first reach its rightmost point?",
+      "unit": "s"
+    },
+    {
+      "calculation": "1 1/2 1/2 * -",
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "Spring potential energy scales with displacement squared, so it equals E/4 at half amplitude. The remaining energy is kinetic.",
+      "id": "ap-physics-1-u7-position-energy",
+      "key": 2,
+      "options": [
+        "1/4",
+        "1/2",
+        "3/4",
+        "3/8"
+      ],
+      "skill": "u7-position-energy",
+      "stem": "A mass on an ideal spring has amplitude A and total energy E. What is the kinetic-energy fraction K/E when the displacement has magnitude A/2?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "At fixed mass, period varies as 1/√k. Halving period requires multiplying k by four.",
+      "id": "ap-physics-1-u7-infer-stiffness",
+      "key": 1,
+      "options": [
+        "2k",
+        "4k",
+        "k/2",
+        "k/4"
+      ],
+      "skill": "u7-infer-stiffness",
+      "stem": "An ideal spring–mass oscillator has mass m. Compared with a reference oscillator with mass m and spring constant k, the measured period is one half as long. What is the spring constant of the measured oscillator?"
+    },
+    {
+      "calculation": "1000 10 * 3 *",
+      "calculator": "permitted",
+      "difficulty": "introductory",
+      "explanation": "The gauge pressure is ρgh = 1000 × 10 × 3. Surface atmospheric pressure cancels in the gauge reading.",
+      "id": "ap-physics-1-u8-bottom-pressure",
+      "key": 0,
+      "options": [
+        "30000 Pa",
+        "3000 Pa",
+        "10000 Pa",
+        "60000 Pa"
+      ],
+      "skill": "u8-bottom-pressure",
+      "stem": "A vessel contains still water of density 1000 kg/m³. Use g = 10 m/s². What is the gauge pressure at 3 m below the surface?",
+      "unit": "Pa"
+    },
+    {
+      "calculation": "600 1000 /",
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "For floating equilibrium, weight matches buoyancy. Their ratio gives submerged fraction 600/1000 = 3/5.",
+      "id": "ap-physics-1-u8-floating-fraction",
+      "key": 2,
+      "options": [
+        "2/5",
+        "1/2",
+        "3/5",
+        "1"
+      ],
+      "skill": "u8-floating-fraction",
+      "stem": "A uniform block is floating motionless. Its density is 600 kg/m³ and the fluid density is 1000 kg/m³. What fraction of its volume is below the surface?"
+    },
+    {
+      "calculation": "1 1/3 /",
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "Steady incompressible flow conserves the volume flux Av, so speed triples when area becomes one third.",
+      "id": "ap-physics-1-u8-hose-neck",
+      "key": 1,
+      "options": [
+        "1/3",
+        "3",
+        "9",
+        "1"
+      ],
+      "skill": "u8-hose-neck",
+      "stem": "Water flows steadily through a single horizontal pipe without leaks. In the middle the cross section is one third of the inlet area. What is the ratio of the average speed there to the inlet speed?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "Continuity raises speed in the narrowing. At fixed elevation, Bernoulli’s equation then gives lower static pressure.",
+      "id": "ap-physics-1-u8-pressure-narrow",
+      "key": 3,
+      "options": [
+        "It is higher because flow speed is higher.",
+        "It is unchanged because both points have the same elevation.",
+        "It is lower because flow speed is lower.",
+        "It is lower because flow speed is higher."
+      ],
+      "skill": "u8-pressure-narrow",
+      "stem": "Water flows steadily through a horizontal narrowing in a completely filled pipe. Treat the flow as ideal and incompressible. How does static pressure in the narrowing compare with a wider upstream section?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "The water pushes up on the rock, so the rock exerts an equal downward force on the water. This force is transmitted to the beaker scale.",
+      "id": "ap-physics-1-u8-archimedes-scale",
+      "key": 2,
+      "options": [
+        "By the rock’s full weight regardless of its volume",
+        "By the increase in tension at the external support",
+        "By the magnitude of the upward buoyant force on the rock",
+        "It does not change because the rock is not touching the beaker."
+      ],
+      "skill": "u8-archimedes-scale",
+      "stem": "A rock hangs fully submerged in water from an external support and does not touch its beaker. The beaker sits on a scale, and no water overflows. By how much does the beaker scale reading increase?"
+    },
+    {
+      "calculation": "10 12 2 / *",
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "The increase in pressure is transmitted throughout the liquid. Multiply the input force by the ratio of piston areas, 12/2.",
+      "id": "ap-physics-1-u8-piston-ratio",
+      "key": 2,
+      "options": [
+        "20 N",
+        "12 N",
+        "60 N",
+        "10 N"
+      ],
+      "skill": "u8-piston-ratio",
+      "stem": "An ideal hydraulic lift has one piston of area 2 cm² and another of area 12 cm². The pistons are level, and the small piston receives an incremental 10 N downward force. What additional force does the fluid exert on the large piston?",
+      "unit": "N"
+    },
+    {
+      "calculation": "4 4 * 3 3 * + sqrt",
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "Add the velocity vectors, then use the square root of the sum of the squares of their perpendicular components.",
+      "id": "ap-physics-1-u1-relative-ferry",
+      "key": 1,
+      "options": [
+        "1 m/s",
+        "5 m/s",
+        "7 m/s",
+        "25 m/s"
+      ],
+      "skill": "u1-relative-ferry",
+      "stem": "A boat’s velocity relative to a river is 4 m/s due north. The water flows due east at 3 m/s relative to the bank. What is the boat’s speed as measured from the bank?",
+      "unit": "m/s"
+    },
+    {
+      "calculation": "6 6 * 2 2 * - 2 4 * /",
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "Use v² − v₀² = 2aΔx. The difference of the squares is 36 − 4, and 2Δx is 8.",
+      "id": "ap-physics-1-u1-two-ramp-speeds",
+      "key": 0,
+      "options": [
+        "4 m/s²",
+        "1 m/s²",
+        "2 m/s²",
+        "8 m/s²"
+      ],
+      "skill": "u1-two-ramp-speeds",
+      "stem": "An object’s measured speeds are 2 m/s at x = 0 and 6 m/s at x = 4 m. Its acceleration is constant and it remains moving toward positive x. What is the acceleration?",
+      "unit": "m/s²"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "introductory",
+      "explanation": "At the peak, the vertical velocity has reached zero but the horizontal velocity persists and acceleration remains downward.",
+      "id": "ap-physics-1-u1-toss-apex",
+      "key": 2,
+      "options": [
+        "The entire velocity vector and acceleration vector",
+        "The horizontal velocity and vertical acceleration",
+        "Only the vertical component of velocity",
+        "The horizontal velocity and vertical velocity"
+      ],
+      "skill": "u1-toss-apex",
+      "stem": "A ball is in free flight at the highest point of an oblique toss. Air resistance is negligible. Which quantities must be zero at that instant?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "Their initial vertical velocities, drop heights and gravitational accelerations match. The projectile’s additional horizontal velocity makes its total landing speed greater.",
+      "id": "ap-physics-1-u1-compare-paths",
+      "key": 1,
+      "options": [
+        "The launched ball lands earlier since it has greater initial speed.",
+        "They reach the floor at the same time, with equal vertical velocities.",
+        "The launched ball remains aloft longer because it travels farther.",
+        "They land together with equal total speeds."
+      ],
+      "skill": "u1-compare-paths",
+      "stem": "Two balls leave the same horizontal ledge simultaneously. One is dropped from rest and the other is launched horizontally. Which statement holds when air resistance is negligible and the floor is level?"
+    },
+    {
+      "calculation": "2/5 10 *",
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "The maximum static friction is μs mg. Dividing by the mass gives μs g.",
+      "id": "ap-physics-1-u2-traction-bound",
+      "key": 2,
+      "options": [
+        "2 m/s²",
+        "5 m/s²",
+        "4 m/s²",
+        "20 m/s²"
+      ],
+      "skill": "u2-traction-bound",
+      "stem": "A 5 kg crate rests on a level moving belt. The coefficient of static friction is 2/5, and use g = 10 m/s². What is the greatest horizontal acceleration the belt can have while the crate stays at rest relative to it?",
+      "unit": "m/s²"
+    },
+    {
+      "calculation": "1 3 3 * /",
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "The inverse-square rule gives the ratio r²/(3r)² = 1/9.",
+      "id": "ap-physics-1-u2-gravity-distance",
+      "key": 0,
+      "options": [
+        "1/9",
+        "1/3",
+        "3",
+        "9"
+      ],
+      "skill": "u2-gravity-distance",
+      "stem": "A probe moves from distance r to 3r from a spherical planet’s center. Both distances are outside the planet. The probe’s mass and the planet’s mass stay fixed. What is the ratio of the final gravitational force magnitude to its initial value?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "Each cord’s upward component must equal half the weight. For a tilted cord this component is smaller than the full tension.",
+      "id": "ap-physics-1-u2-strings-support",
+      "key": 2,
+      "options": [
+        "Their horizontal components contribute to supporting the weight.",
+        "Tension forces are always greater than weight.",
+        "Only the vertical components support the weight.",
+        "The cords exert downward vertical components on the sign."
+      ],
+      "skill": "u2-strings-support",
+      "stem": "Two massless cords make equal angles with the ceiling and support a hanging sign at rest. The cords have identical tension. Why are their tensions individually greater than half the sign’s weight if neither cord is vertical?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "Centripetal force names the inward net force or its inward component. It is not a separate interaction to add to a force diagram.",
+      "id": "ap-physics-1-u2-centripetal-bucket",
+      "key": 2,
+      "options": [
+        "Replace all contact forces with a centripetal force of the same size as weight.",
+        "Reverse all arrows to point away from the turn center.",
+        "Remove the extra arrow and identify the inward component of the net force already represented by actual interactions.",
+        "Add a second centripetal arrow to balance the one already drawn."
+      ],
+      "skill": "u2-centripetal-bucket",
+      "stem": "A student draws gravity, normal force, and a third inward arrow labelled centripetal force on a diagram for a rider in a turning car. What revision is appropriate?"
+    },
+    {
+      "calculation": "100 1/5 1/5 * * 2 /",
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "Use kx²/2 with the specified compression. All spring energy becomes cart kinetic energy.",
+      "id": "ap-physics-1-u3-spring-release",
+      "key": 2,
+      "options": [
+        "4 J",
+        "10 J",
+        "2 J",
+        "20 J"
+      ],
+      "skill": "u3-spring-release",
+      "stem": "A spring of constant 100 N/m is compressed 1/5 m and released. It gives all its stored energy to a cart. How much kinetic energy does the cart acquire?",
+      "unit": "J"
+    },
+    {
+      "calculation": "60 3 /",
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "At steady speed with force parallel to the velocity, P = Fv. The drive force equals 60/3.",
+      "id": "ap-physics-1-u3-speed-power",
+      "key": 3,
+      "options": [
+        "3 N",
+        "60 N",
+        "180 N",
+        "20 N"
+      ],
+      "skill": "u3-speed-power",
+      "stem": "A paddle boat cruises at 3 m/s while its motor supplies 60 W of useful mechanical power. Assume the drive force is horizontal and aligned with motion. What is the motor’s average driving force?",
+      "unit": "N"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "Gravity contributes zero net work over the full trip, but kinetic friction opposes motion on each leg and reduces kinetic energy.",
+      "id": "ap-physics-1-u3-rough-return",
+      "key": 0,
+      "options": [
+        "It is smaller because friction did negative work in both directions.",
+        "It is larger because friction acts down the ramp on the outbound leg.",
+        "It is the same because gravity does zero net work for the round trip.",
+        "It is the same because friction does equal and opposite work on the two legs."
+      ],
+      "skill": "u3-rough-return",
+      "stem": "A block slides up a rough stationary ramp, turns around, and slides back to its starting height. The contact surfaces have ordinary kinetic friction. How does the returning speed compare with the speed at initial entry?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "The lifting force does positive work and gravity does an equal amount of negative work per unit time. Net work rate is zero.",
+      "id": "ap-physics-1-u3-momentary-power",
+      "key": 3,
+      "options": [
+        "Positive, because lifting always increases the load’s kinetic energy.",
+        "Negative, because its gravitational potential energy is increasing.",
+        "Zero, because neither individual force can transfer energy at constant speed.",
+        "Zero, because positive lifting power and negative gravitational power cancel."
+      ],
+      "skill": "u3-momentary-power",
+      "stem": "A lifting machine pulls upward with force equal to a load’s weight and moves the load upward at constant speed. Which statement describes the instantaneous net power on the load?"
+    },
+    {
+      "calculation": "4 10 * 2 /",
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "The area under the force–time triangle is one half the 4 s base times the 10 N peak.",
+      "id": "ap-physics-1-u4-triangular-pulse",
+      "key": 3,
+      "options": [
+        "10 N·s",
+        "40 N·s",
+        "5 N·s",
+        "20 N·s"
+      ],
+      "skill": "u4-triangular-pulse",
+      "stem": "A force sensor reading rises linearly from zero to +10 N over 2 s and then drops linearly back to zero during the following 2 s. What impulse does the indicated force provide?",
+      "unit": "N·s"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "In one dimension, equal masses exchange velocities in an elastic collision. Dividing the speed evenly would decrease the total kinetic energy.",
+      "id": "ap-physics-1-u4-equal-mass-elastic",
+      "key": 2,
+      "options": [
+        "The first reverses at its incoming speed and the second stays at rest.",
+        "Both depart with one half the original speed to the right.",
+        "The first stops and the second leaves with its incoming velocity.",
+        "The first keeps its velocity while the second moves left."
+      ],
+      "skill": "u4-equal-mass-elastic",
+      "stem": "One 2 kg glider moving right strikes an identical stationary glider in a one-dimensional elastic collision. Which outgoing motion follows from conserving momentum and kinetic energy in a nontrivial collision?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "introductory",
+      "explanation": "Conservation of momentum gives equal momentum magnitudes. Speed is momentum magnitude divided by mass.",
+      "id": "ap-physics-1-u4-recoil-masses",
+      "key": 2,
+      "options": [
+        "The heavier skater",
+        "Both gain equal speeds.",
+        "The lighter skater",
+        "The skaters’ masses cannot determine the speed ranking."
+      ],
+      "skill": "u4-recoil-masses",
+      "stem": "A heavy skater and a light skater push off from rest on frictionless ice. Which skater gains the greater speed?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "Each glider individually exchanges momentum with the other. The internal pair cancels in the combined system.",
+      "id": "ap-physics-1-u4-separate-systems",
+      "key": 0,
+      "options": [
+        "The two-glider system, because it treats the collision forces as internal.",
+        "The incoming glider alone, because its motion starts earlier.",
+        "The initially stationary glider alone, because it has zero initial momentum.",
+        "Either individual glider, because both gliders receive equal and opposite impulses."
+      ],
+      "skill": "u4-separate-systems",
+      "stem": "Two gliders collide on a nearly horizontal air track. Which system must include both gliders to use horizontal momentum conservation during the collision if no other horizontal force acts appreciably?"
+    },
+    {
+      "calculation": "3 2 2 * * 2 /",
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "For constant angular acceleration from rest, the displacement is αt²/2.",
+      "id": "ap-physics-1-u5-rotation-sensor",
+      "key": 0,
+      "options": [
+        "6 rad",
+        "3 rad",
+        "9 rad",
+        "12 rad"
+      ],
+      "skill": "u5-rotation-sensor",
+      "stem": "A disk at rest acquires constant angular acceleration 3 rad/s². Through what angular displacement does it turn in the first 2 s?",
+      "unit": "rad"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "The gravitational line of action lies right of the new pivot, giving a torque that lowers the right end. Pivot force has zero torque about that pivot.",
+      "id": "ap-physics-1-u5-shift-pivot",
+      "key": 1,
+      "options": [
+        "The left end, because it is closest to the pivot.",
+        "The right end, because the center of mass lies right of the pivot.",
+        "Neither end, because the gravitational force remains centered on the beam.",
+        "Both ends, because the pivot force creates negative torque about itself."
+      ],
+      "skill": "u5-shift-pivot",
+      "stem": "A uniform beam is initially balanced about its center. The pivot moves left while the support and beam continue to touch at the new pivot. Only the beam’s weight and pivot force act. Which end initially begins to move down if the beam was horizontal?"
+    },
+    {
+      "calculation": "3 1 /",
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "Net torque divided by moment of inertia gives angular acceleration. The inertia is the same for both disks.",
+      "id": "ap-physics-1-u5-matching-angular-accel",
+      "key": 3,
+      "options": [
+        "1/3",
+        "9",
+        "1",
+        "3"
+      ],
+      "skill": "u5-matching-angular-accel",
+      "stem": "Two rigid disks have the same moment of inertia about their axles. The net torque on one is three times that on the other. What is the magnitude ratio of their angular accelerations?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "The horizontal component points along the beam through the pin. Only the vertical component has a perpendicular lever arm.",
+      "id": "ap-physics-1-u5-suspend-sign",
+      "key": 0,
+      "options": [
+        "Only its vertical component",
+        "Only its horizontal component",
+        "Both components with equal lever arms",
+        "Neither component because the cable points toward the wall"
+      ],
+      "skill": "u5-suspend-sign",
+      "stem": "A horizontal beam is pinned at its left end. A cable attaches at the right end and pulls toward a point above the pin. Which component of the cable tension produces torque around the pin?"
+    },
+    {
+      "calculation": "3/2 3/2 *",
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "At fixed I, rotational energy is L²/(2I). The momentum ratio is 3/2 and the energy ratio is its square.",
+      "id": "ap-physics-1-u6-energy-speed-ratio",
+      "key": 3,
+      "options": [
+        "3/2",
+        "5/2",
+        "3/4",
+        "9/4"
+      ],
+      "skill": "u6-energy-speed-ratio",
+      "stem": "A rotating platform’s inertia is fixed. Its angular momentum magnitude increases by 50 percent. What is the ratio of final to initial rotational kinetic energy?"
+    },
+    {
+      "calculation": "4 4 +",
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "The top point moves right at speed rω relative to the axle. This equals axle speed, so the two contributions add.",
+      "id": "ap-physics-1-u6-ground-contact",
+      "key": 0,
+      "options": [
+        "8 m/s",
+        "0 m/s",
+        "4 m/s",
+        "12 m/s"
+      ],
+      "skill": "u6-ground-contact",
+      "stem": "A rigid wheel rolls on level ground without slipping; its axle moves right at 4 m/s. At that instant, what is the horizontal speed of the topmost point relative to the ground?",
+      "unit": "m/s"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "Torque and angular velocity point along opposite axial directions, making their dot product negative.",
+      "id": "ap-physics-1-u6-negative-torque",
+      "key": 1,
+      "options": [
+        "Positive",
+        "Negative",
+        "Zero regardless of speed",
+        "It changes sign with moment of inertia."
+      ],
+      "skill": "u6-negative-torque",
+      "stem": "A flywheel rotates counterclockwise about a fixed axle while a motor exerts a clockwise torque on it. Which sign does the power delivered by the motor have during this interval?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "A radial pull produces zero torque about the hole. The smaller lever arm requires greater tangential speed to maintain axial angular momentum.",
+      "id": "ap-physics-1-u6-orbiting-mass",
+      "key": 3,
+      "options": [
+        "Angular momentum decreases and speed is fixed.",
+        "Kinetic energy remains fixed and angular momentum increases.",
+        "Linear momentum is conserved because the table is frictionless.",
+        "Angular momentum about the hole is conserved and speed increases."
+      ],
+      "skill": "u6-orbiting-mass",
+      "stem": "A puck moves around a hole in a horizontal frictionless table, pulled by a string along its radial line. Pulling the string shortens the radius. Which claims follow while the string force remains radial?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "The spring forces add, doubling the effective spring constant. Because T is proportional to 1/√k, the ratio is 1/√2.",
+      "id": "ap-physics-1-u7-springs-parallel",
+      "key": 2,
+      "options": [
+        "1/2",
+        "√2",
+        "1/√2",
+        "2"
+      ],
+      "skill": "u7-springs-parallel",
+      "stem": "Two identical ideal springs are attached in parallel to a cart so that both extend by the cart’s displacement. Relative to a single spring, what is the ratio of the cart’s small-oscillation period for two springs to that for one spring?"
+    },
+    {
+      "calculation": "2 4 sqrt *",
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "Period scales with the square root of mass. Quadrupling mass doubles the initial period.",
+      "id": "ap-physics-1-u7-spring-mass-change",
+      "key": 0,
+      "options": [
+        "4 s",
+        "1 s",
+        "2 s",
+        "8 s"
+      ],
+      "skill": "u7-spring-mass-change",
+      "stem": "An ideal spring oscillator’s period is 2 s. If its mass is multiplied by four without changing the spring, what period results?",
+      "unit": "s"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "It reaches equilibrium moving from left to right after a quarter cycle. Acceleration vanishes at equilibrium.",
+      "id": "ap-physics-1-u7-oscillator-point",
+      "key": 2,
+      "options": [
+        "Negative velocity and zero acceleration",
+        "Zero velocity and positive acceleration",
+        "Positive velocity and zero acceleration",
+        "Positive velocity and negative acceleration"
+      ],
+      "skill": "u7-oscillator-point",
+      "stem": "An ideal oscillator has displacement x = −A at t = 0. After a quarter of its period, which signs describe its velocity and acceleration at that instant?"
+    },
+    {
+      "calculation": "5 1 -",
+      "calculator": "permitted",
+      "difficulty": "introductory",
+      "explanation": "Successive maxima of the same sign correspond to the same point in phase, and are separated by one full period.",
+      "id": "ap-physics-1-u7-extract-period",
+      "key": 1,
+      "options": [
+        "2 s",
+        "4 s",
+        "5 s",
+        "8 s"
+      ],
+      "skill": "u7-extract-period",
+      "stem": "A pendulum’s recorded displacements have positive maxima at 1 s, 5 s, and 9 s. What is the period if it is in simple harmonic motion?",
+      "unit": "s"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "introductory",
+      "explanation": "At the connection, equal pressures at the same elevation must be provided by equal liquid column heights.",
+      "id": "ap-physics-1-u8-connected-column",
+      "key": 3,
+      "options": [
+        "The wider tube has the higher surface.",
+        "The narrower tube has the higher surface.",
+        "Surface heights depend only on the widths’ ratio.",
+        "The surfaces lie at the same height."
+      ],
+      "skill": "u8-connected-column",
+      "stem": "Open tubes of different widths are connected at their bases and contain the same stationary liquid. Both surfaces are exposed to the same atmospheric pressure. What can be inferred about surface heights?"
+    },
+    {
+      "calculator": "permitted",
+      "difficulty": "intermediate",
+      "explanation": "The buoyant force is the weight of displaced fluid. The displaced volume and fluid density are the same at both depths.",
+      "id": "ap-physics-1-u8-buoyancy-depth",
+      "key": 1,
+      "options": [
+        "It triples.",
+        "It stays the same.",
+        "It decreases to one third.",
+        "It becomes zero at the deeper position."
+      ],
+      "skill": "u8-buoyancy-depth",
+      "stem": "A rigid fully submerged object is held still first at 1 m depth and then at 3 m depth in a liquid of uniform density. How does the buoyant force change?"
+    },
+    {
+      "calculation": "2 10 * 5 * sqrt",
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "With both locations exposed to atmospheric pressure, the gravitational term becomes kinetic energy per unit mass. Solve v² = 2gh.",
+      "id": "ap-physics-1-u8-discharge-stream",
+      "key": 1,
+      "options": [
+        "5 m/s",
+        "10 m/s",
+        "50 m/s",
+        "100 m/s"
+      ],
+      "skill": "u8-discharge-stream",
+      "stem": "An open tank has a small side hole 5 m below the water surface. Neglect viscosity and assume the liquid surface speed is negligible. Use g = 10 m/s². What is the initial exit speed?",
+      "unit": "m/s"
+    },
+    {
+      "calculation": "750 4 * 1000 /",
+      "calculator": "permitted",
+      "difficulty": "advanced",
+      "explanation": "Match gauge pressures by equating the products of density and depth. The equal g factors cancel.",
+      "id": "ap-physics-1-u8-two-fluid-column",
+      "key": 3,
+      "options": [
+        "4 m",
+        "5 m",
+        "6 m",
+        "3 m"
+      ],
+      "skill": "u8-two-fluid-column",
+      "stem": "At a common base elevation, two static tanks are open to the same atmosphere. One contains 4 m of liquid with density 750 kg/m³, the other contains water with density 1000 kg/m³. What depth of water gives the same base pressure?",
+      "unit": "m"
+    }
+  ],
+  "version": 1
+}

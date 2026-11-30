@@ -357,7 +357,7 @@ final class AppModel {
     }
 
     func toggleAPSubject(_ subject: PreviewAPSubject) {
-        guard profile.selectedAPSubjects.contains(subject) else { return }
+        guard PreviewAPSubject.available.contains(subject) || profile.selectedAPSubjects.contains(subject) else { return }
         profile.toggle(subject)
         persistProfile()
     }

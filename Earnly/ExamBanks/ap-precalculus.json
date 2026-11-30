@@ -1,0 +1,914 @@
+{
+  "exhibits": {
+    "model-difference-data": {
+      "columns": [
+        "t",
+        "f(t)"
+      ],
+      "format": "table",
+      "rows": [
+        [
+          "0",
+          "7"
+        ],
+        [
+          "1",
+          "12"
+        ],
+        [
+          "2",
+          "21"
+        ],
+        [
+          "3",
+          "34"
+        ]
+      ],
+      "title": "Output samples"
+    },
+    "oscillation-maxima": {
+      "columns": [
+        "Time (s)",
+        "Height"
+      ],
+      "format": "barChart",
+      "rows": [
+        [
+          "0",
+          "5"
+        ],
+        [
+          "3",
+          "9"
+        ],
+        [
+          "6",
+          "5"
+        ],
+        [
+          "9",
+          "1"
+        ],
+        [
+          "12",
+          "5"
+        ],
+        [
+          "15",
+          "9"
+        ]
+      ],
+      "title": "Regularly sampled heights"
+    }
+  },
+  "passages": {},
+  "questions": [
+    {
+      "calculation": "2 3 3 * * 3 - 2 -1 -1 * * -1 - - 3 -1 - /",
+      "calculator": "notPermitted",
+      "difficulty": "introductory",
+      "explanation": "The outputs at −1 and 3 are 3 and 15. Divide the increase 12 by the input difference 4.",
+      "id": "ap-precalculus-average-rate",
+      "key": 0,
+      "options": [
+        "3",
+        "5",
+        "12",
+        "15/4"
+      ],
+      "skill": "u1-average-rate",
+      "stem": "On the interval [−1,3], what is the average rate of change of f(x)=2x²−x?"
+    },
+    {
+      "calculation": "15 8 - 8 5 - -",
+      "calculator": "notPermitted",
+      "difficulty": "introductory",
+      "explanation": "First differences are 3,7,11. Each first difference increases by 4.",
+      "id": "ap-precalculus-first-differences",
+      "key": 3,
+      "options": [
+        "3",
+        "7",
+        "11",
+        "4"
+      ],
+      "skill": "u1-first-differences",
+      "stem": "At inputs 0,1,2,3, a quadratic model has outputs 5,8,15,26. What is its constant second difference?"
+    },
+    {
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "An odd multiplicity causes a crossing. The root 2 has multiplicity 3, so its tangent is horizontal. The even root −4 only touches and the simple root 7 crosses with nonzero slope.",
+      "id": "ap-precalculus-higher-root",
+      "key": 2,
+      "options": [
+        "−4",
+        "7",
+        "2",
+        "All three"
+      ],
+      "skill": "u1-higher-root",
+      "stem": "For p(x)=(x+4)²(x−2)³(x−7), which zero does the graph cross with horizontal tangent?"
+    },
+    {
+      "calculation": "24 4 -3 * /",
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "Write f(x)=a(x+4)(x−3). Substituting x=0 gives 24=−12a.",
+      "id": "ap-precalculus-degree-intercept",
+      "key": 1,
+      "options": [
+        "2",
+        "−2",
+        "−1/2",
+        "7"
+      ],
+      "skill": "u1-degree-intercept",
+      "stem": "A quadratic has roots −4 and 3 and its y-intercept equals 24. What is its leading coefficient?"
+    },
+    {
+      "calculator": "notPermitted",
+      "difficulty": "introductory",
+      "explanation": "For an odd degree, the end directions are opposite. A negative leading coefficient makes the right end fall.",
+      "id": "ap-precalculus-end-behavior",
+      "key": 0,
+      "options": [
+        "Its left end rises and its right end falls.",
+        "Both ends rise.",
+        "Its left end falls and its right end rises.",
+        "Both ends fall."
+      ],
+      "skill": "u1-end-behavior",
+      "stem": "Which end behavior is possible for a degree-five polynomial with negative leading coefficient?"
+    },
+    {
+      "calculation": "4 4 + 4 3 - /",
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "The original factors are (x−4)(x+4) and (x−4)(x−3). The simplified form tends to 8 at x=4.",
+      "id": "ap-precalculus-asymptote-hole",
+      "key": 0,
+      "options": [
+        "8",
+        "4",
+        "0",
+        "−8"
+      ],
+      "skill": "u1-asymptote-hole",
+      "stem": "The rational function r(x)=(x²−16)/(x²−7x+12) has one removable discontinuity. What value would fill the hole?"
+    },
+    {
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "The difference in degrees is one, so division gives a linear quotient with a remainder term that tends to zero. The graph approaches a slanted line.",
+      "id": "ap-precalculus-quotient-asymptote",
+      "key": 2,
+      "options": [
+        "The horizontal asymptote is y=3.",
+        "The horizontal asymptote is y=0.",
+        "There is no horizontal asymptote since the numerator degree exceeds the denominator degree.",
+        "The horizontal asymptote is y=−4."
+      ],
+      "skill": "u1-quotient-asymptote",
+      "stem": "For R(x)=(3x²+1)/(x−4), which statement describes end behavior?"
+    },
+    {
+      "calculation": "31 9 - 2 /",
+      "calculator": "notPermitted",
+      "difficulty": "advanced",
+      "explanation": "After paying 9 dollars for the tray, 22 dollars remain. That funds 11 jars, below the capacity of 15.",
+      "id": "ap-precalculus-integer-domain",
+      "key": 2,
+      "options": [
+        "15",
+        "10",
+        "11",
+        "12"
+      ],
+      "skill": "u1-integer-domain",
+      "stem": "A tray can hold at most 15 jars. One empty tray costs 9 dollars, and a jar costs 2 dollars. A club has exactly 31 dollars and must buy one tray. What is the greatest whole number of jars the club can afford?"
+    },
+    {
+      "calculation": "4 -3 -",
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "The inner input must be −3. Solving 4−x=−3 gives x=7.",
+      "id": "ap-precalculus-reflection-input",
+      "key": 3,
+      "options": [
+        "−7",
+        "1",
+        "−1",
+        "7"
+      ],
+      "skill": "u1-reflection-input",
+      "stem": "For g(x)=f(4−x), which x-coordinate on g corresponds to the point (−3,9) on f?"
+    },
+    {
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "An x-intercept has zero numerator and nonzero denominator. The original domain excludes x=1 and x=2, so only x=−5 remains.",
+      "id": "ap-precalculus-rational-intercepts",
+      "key": 1,
+      "options": [
+        "x=1 only",
+        "x=−5 only",
+        "x=−5 and x=1",
+        "x=2 only"
+      ],
+      "skill": "u1-rational-intercepts",
+      "stem": "Where does the graph of (x−1)(x+5)/((x−1)(x−2)) meet the x-axis?"
+    },
+    {
+      "calculation": "-3 7 * 1 +",
+      "calculator": "notPermitted",
+      "difficulty": "advanced",
+      "explanation": "The maximum becomes a minimum because of the negative multiplier. The new ordinate is −3(7)+1=−20.",
+      "id": "ap-precalculus-recover-transform",
+      "key": 2,
+      "options": [
+        "22",
+        "−2",
+        "−20",
+        "−21"
+      ],
+      "skill": "u1-recover-transform",
+      "stem": "A graph of f has a local maximum at (2,7). For g(x)=−3f(x+4)+1, what is the y-coordinate at the corresponding local minimum?"
+    },
+    {
+      "calculator": "notPermitted",
+      "difficulty": "advanced",
+      "explanation": "The numerator and denominator have opposite signs between their respective zeros. The quotient is undefined at −1 and zero at 6, so both endpoints are excluded.",
+      "id": "ap-precalculus-rational-inequality",
+      "key": 2,
+      "options": [
+        "[−1,6]",
+        "(−∞,−1)",
+        "(−1,6)",
+        "(6,∞)"
+      ],
+      "skill": "u1-rational-inequality",
+      "stem": "On which interval is (x−6)/(x+1) negative?"
+    },
+    {
+      "calculation": "21 24 -",
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "Compute observed minus predicted, 21−24=−3. The prediction is three units above the observation.",
+      "id": "ap-precalculus-residual",
+      "key": 0,
+      "options": [
+        "−3",
+        "3",
+        "21",
+        "45"
+      ],
+      "skill": "u1-residual",
+      "stem": "For x=4 the observed output is 21 and a fitted quadratic predicts 24. What is the residual, defined as observed minus predicted?"
+    },
+    {
+      "calculator": "notPermitted",
+      "difficulty": "advanced",
+      "explanation": "For x≠−1,1, the numerator is twice the denominator and the quotient equals 2. Both original denominator zeros remain excluded.",
+      "id": "ap-precalculus-near-hole",
+      "key": 0,
+      "options": [
+        "A horizontal line at y=2 with two points missing",
+        "A horizontal line at y=1 with one missing point",
+        "A graph with vertical asymptotes at −1 and 1",
+        "A parabola with zero intercept"
+      ],
+      "skill": "u1-near-hole",
+      "stem": "For H(x)=(2x²−2)/(x²−1), which combination describes its graph?"
+    },
+    {
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "The average rate on [a,b] equals a+b−4 for a≠b. Among the choices, [4,6] gives the largest sum of endpoints.",
+      "id": "ap-precalculus-linear-rate-comparison",
+      "key": 3,
+      "options": [
+        "[0,2]",
+        "[1,3]",
+        "[−2,0]",
+        "[4,6]"
+      ],
+      "skill": "u1-linear-rate-comparison",
+      "stem": "For f(x)=x²−4x, on which of these intervals is the average rate of change largest?"
+    },
+    {
+      "calculation": "3 2 2 * 2 * 2 * *",
+      "calculator": "notPermitted",
+      "difficulty": "introductory",
+      "explanation": "Four multiplications by 2 separate terms 1 and 5. The term is 3×2⁴.",
+      "id": "ap-precalculus-geo-explicit",
+      "key": 0,
+      "options": [
+        "48",
+        "96",
+        "32",
+        "24"
+      ],
+      "skill": "u2-geo-explicit",
+      "stem": "A geometric sequence starts with 3 and its common ratio is 2. What is its fifth term?"
+    },
+    {
+      "calculation": "4/5 4/5 * 4/5 *",
+      "calculator": "notPermitted",
+      "difficulty": "introductory",
+      "explanation": "The daily factor is 4/5. Three equal factors produce 64/125.",
+      "id": "ap-precalculus-percent-decay",
+      "key": 2,
+      "options": [
+        "3/5",
+        "2/5",
+        "64/125",
+        "16/25"
+      ],
+      "skill": "u2-percent-decay",
+      "stem": "A model loses 20% of its remaining quantity each day. What fraction of its original quantity remains after three days?"
+    },
+    {
+      "calculation": "0 4 -",
+      "calculator": "notPermitted",
+      "difficulty": "introductory",
+      "explanation": "Since 81=3⁴, 1/81=3⁻⁴. The logarithm is the exponent −4.",
+      "id": "ap-precalculus-log-power",
+      "key": 1,
+      "options": [
+        "4",
+        "−4",
+        "−3",
+        "1/4"
+      ],
+      "skill": "u2-log-power",
+      "stem": "What is log base 3 of 1/81?"
+    },
+    {
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "Both arguments must separately be positive: x>1 and x<5.",
+      "id": "ap-precalculus-log-shift-domain",
+      "key": 3,
+      "options": [
+        "[1,5]",
+        "(−∞,1)∪(5,∞)",
+        "(1,∞)",
+        "(1,5)"
+      ],
+      "skill": "u2-log-shift-domain",
+      "stem": "For real x, what is the domain of ln(x−1)−ln(5−x)?"
+    },
+    {
+      "calculation": "54 6 / sqrt",
+      "calculator": "notPermitted",
+      "difficulty": "advanced",
+      "explanation": "The output ratio 54/6=9 represents two factors of b, so b=√9=3.",
+      "id": "ap-precalculus-exp-interval-fit",
+      "key": 3,
+      "options": [
+        "9",
+        "27",
+        "1/3",
+        "3"
+      ],
+      "skill": "u2-exp-interval-fit",
+      "stem": "An exponential function E(x)=a·bˣ with b>0 passes through (1,6) and (3,54). What is b?"
+    },
+    {
+      "calculation": "12 2 2 * 3 * / 1 -",
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "Combine the logarithms into ln(12/(4×3))=ln(1)=0.",
+      "id": "ap-precalculus-log-property",
+      "key": 3,
+      "options": [
+        "1",
+        "2",
+        "3",
+        "0"
+      ],
+      "skill": "u2-log-property",
+      "stem": "What is ln(12)−2ln(2)−ln(3)?"
+    },
+    {
+      "calculation": "2 3 * 3 2 - /",
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "The common base 2 gives 3x=2(x+3). Thus x=6.",
+      "id": "ap-precalculus-intersection-exponents",
+      "key": 3,
+      "options": [
+        "3",
+        "9",
+        "2",
+        "6"
+      ],
+      "skill": "u2-intersection-exponents",
+      "stem": "Solve 8ˣ=4ˣ⁺³ for x."
+    },
+    {
+      "calculator": "notPermitted",
+      "difficulty": "advanced",
+      "explanation": "Add 7 to reverse the shift, divide by 4 to isolate the power, and take base-three logarithm.",
+      "id": "ap-precalculus-inverse-undo",
+      "key": 1,
+      "options": [
+        "log₃((x−7)/4)",
+        "log₃((x+7)/4)",
+        "4log₃(x)+7",
+        "log₃(x+7)−4"
+      ],
+      "skill": "u2-inverse-undo",
+      "stem": "Which formula gives the inverse of f(x)=4·3ˣ−7?"
+    },
+    {
+      "calculation": "4 4 4 * 4 1 * 5 * + sqrt + 2 /",
+      "calculator": "notPermitted",
+      "difficulty": "advanced",
+      "explanation": "The equation becomes (x−1)(x−3)=8, or (x−5)(x+1)=0. Both original arguments are positive only when x>3, so 5 survives.",
+      "id": "ap-precalculus-log-root-screen",
+      "key": 2,
+      "options": [
+        "−1",
+        "3",
+        "5",
+        "7"
+      ],
+      "skill": "u2-log-root-screen",
+      "stem": "What real value solves log₂(x−1)+log₂(x−3)=3?"
+    },
+    {
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "Every value of 4ˣ is positive, so outputs are strictly below 6. They decrease without bound as x grows, and approach 6 as x decreases.",
+      "id": "ap-precalculus-range-down-growth",
+      "key": 0,
+      "options": [
+        "(−∞,6)",
+        "(6,∞)",
+        "(−∞,6]",
+        "(−2,6)"
+      ],
+      "skill": "u2-range-down-growth",
+      "stem": "What is the range of g(x)=6−2·4ˣ?"
+    },
+    {
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "Constant multiplicative change over equal input steps is the distinguishing evidence. Here 18/12=27/18=40.5/27=1.5.",
+      "id": "ap-precalculus-model-selection",
+      "key": 3,
+      "options": [
+        "The successive outputs differ by a constant 6.",
+        "The graph must have a finite maximum.",
+        "The outputs are all positive, which by itself establishes exponential growth.",
+        "Each successive output is 1.5 times the previous output."
+      ],
+      "skill": "u2-model-selection",
+      "stem": "A table of measurements at equally spaced times has outputs 12,18,27,40.5. Which statement most strongly supports an exponential model?"
+    },
+    {
+      "calculation": "8 2 2 * / 1 +",
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "Changing the second factor to log₂8/log₂3 cancels the first factor and leaves log₂8=3.",
+      "id": "ap-precalculus-change-base",
+      "key": 1,
+      "options": [
+        "1",
+        "3",
+        "8",
+        "9"
+      ],
+      "skill": "u2-change-base",
+      "stem": "What is (log₂3)(log₃8)?"
+    },
+    {
+      "calculator": "notPermitted",
+      "difficulty": "advanced",
+      "explanation": "The negative ratio flips sign each time, and its magnitude less than 1 halves each magnitude.",
+      "id": "ap-precalculus-geometric-negative",
+      "key": 3,
+      "options": [
+        "They stay positive and increase.",
+        "They stay negative and decrease.",
+        "They increase in magnitude while alternating in sign.",
+        "They alternate in sign and approach zero."
+      ],
+      "skill": "u2-geometric-negative",
+      "stem": "A geometric sequence starts at 24 with common ratio −1/2. Which statement describes its terms as the index increases?"
+    },
+    {
+      "calculation": "7 1 *",
+      "calculator": "notPermitted",
+      "difficulty": "advanced",
+      "explanation": "Taking logarithms gives ln(y)=ln A+kx. The intercept equals ln A, so injectivity of ln gives A=7.",
+      "id": "ap-precalculus-linearize-exp",
+      "key": 2,
+      "options": [
+        "1/7",
+        "0",
+        "7",
+        "1"
+      ],
+      "skill": "u2-linearize-exp",
+      "stem": "A positive exponential model is y=Aeᵏˣ. A plot of ln(y) versus x is a line with vertical intercept ln 7. What is A?"
+    },
+    {
+      "calculation": "81 sqrt sqrt",
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "Four equal two-hour intervals multiply by the same factor. The fourth root of 81 is 3.",
+      "id": "ap-precalculus-fractional-doubling",
+      "key": 3,
+      "options": [
+        "9",
+        "27",
+        "81/4",
+        "3"
+      ],
+      "skill": "u2-fractional-doubling",
+      "stem": "A positive quantity grows exponentially by a factor of 81 in eight hours. By what factor does it grow in two hours?"
+    },
+    {
+      "calculation": "2 5 /",
+      "calculator": "notPermitted",
+      "difficulty": "introductory",
+      "explanation": "One cycle occurs when the argument changes by 2π. Dividing by 5 gives a period of 2π/5.",
+      "id": "ap-precalculus-period-from-omega",
+      "key": 1,
+      "options": [
+        "5/2",
+        "2/5",
+        "4/5",
+        "2"
+      ],
+      "skill": "u3-period-from-omega",
+      "stem": "What is the period of y=4cos(5x−π)+2, expressed as a multiple of π?"
+    },
+    {
+      "calculation": "23 9 + 2 /",
+      "calculator": "notPermitted",
+      "difficulty": "introductory",
+      "explanation": "The midline is halfway between extrema, so (23+9)/2=16.",
+      "id": "ap-precalculus-midline-and-amplitude",
+      "key": 2,
+      "options": [
+        "7",
+        "14",
+        "16",
+        "32"
+      ],
+      "skill": "u3-midline-and-amplitude",
+      "stem": "A sinusoidal temperature model reaches a maximum of 23 and minimum of 9. What is its midline value?"
+    },
+    {
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "Near zero on the right, sin(2t) is positive and increases from zero. Multiplication by −3 makes g decrease from 5.",
+      "id": "ap-precalculus-sine-reflect-phase",
+      "key": 0,
+      "options": [
+        "It decreases from the midline.",
+        "It increases from the midline.",
+        "It decreases from its maximum.",
+        "It stays at its minimum."
+      ],
+      "skill": "u3-sine-reflect-phase",
+      "stem": "For g(t)=5−3sin(2t), what happens to g just to the right of t=0?"
+    },
+    {
+      "calculation": "1 2 /",
+      "calculator": "notPermitted",
+      "difficulty": "introductory",
+      "explanation": "The reference angle is π/3, and cosine is positive in quadrant IV. Its value there is 1/2.",
+      "id": "ap-precalculus-unit-circle-quadrant",
+      "key": 3,
+      "options": [
+        "−1/2",
+        "1",
+        "0",
+        "1/2"
+      ],
+      "skill": "u3-unit-circle-quadrant",
+      "stem": "What is cos(5π/3)?"
+    },
+    {
+      "calculation": "1 6 /",
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "The principal arcsine range is [−π/2,π/2]. The angle π/6 lies in that range and has sine 1/2.",
+      "id": "ap-precalculus-inverse-sine-range",
+      "key": 1,
+      "options": [
+        "5/6",
+        "1/6",
+        "−1/6",
+        "1/3"
+      ],
+      "skill": "u3-inverse-sine-range",
+      "stem": "If arcsin(1/2) is expressed as a multiple of π, what is that multiple?"
+    },
+    {
+      "calculation": "2 2 *",
+      "calculator": "notPermitted",
+      "difficulty": "advanced",
+      "explanation": "As x ranges over the interval, 2x covers two full cosine periods. Each has exactly two zeros and neither endpoint is a zero.",
+      "id": "ap-precalculus-solving-trig",
+      "key": 0,
+      "options": [
+        "4",
+        "2",
+        "3",
+        "5"
+      ],
+      "skill": "u3-solving-trig",
+      "stem": "How many solutions does cos(2x)=0 have on 0≤x<2π?"
+    },
+    {
+      "calculation": "1/2 1/6 +",
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "Vertical asymptotes occur at x−π/6=π/2+kπ. Taking k=0 gives 2π/3, while k=−1 produces a negative input.",
+      "id": "ap-precalculus-tangent-asymptote",
+      "key": 3,
+      "options": [
+        "1/3",
+        "1/2",
+        "5/6",
+        "2/3"
+      ],
+      "skill": "u3-tangent-asymptote",
+      "stem": "For y=tan(x−π/6), what is the least positive input at a vertical asymptote, expressed as a multiple of π?"
+    },
+    {
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "A negative radius places the point opposite the specified ray. Changing the radius to positive requires adding π to the angle.",
+      "id": "ap-precalculus-negative-radius",
+      "key": 2,
+      "options": [
+        "(4,π/6)",
+        "(−4,7π/6)",
+        "(4,7π/6)",
+        "(4,11π/6)"
+      ],
+      "skill": "u3-negative-radius",
+      "stem": "Which polar coordinate pair represents the same point as (−4,π/6)?"
+    },
+    {
+      "calculator": "notPermitted",
+      "difficulty": "advanced",
+      "explanation": "Multiply by r to get x²+y²=6x, then complete the square. This gives (x−3)²+y²=9.",
+      "id": "ap-precalculus-polar-circle",
+      "key": 1,
+      "options": [
+        "x²+(y−3)²=9",
+        "(x−3)²+y²=9",
+        "x²+y²=36",
+        "(x+3)²+y²=9"
+      ],
+      "skill": "u3-polar-circle",
+      "stem": "Which Cartesian equation describes r=6cos θ?"
+    },
+    {
+      "calculation": "13 4 -",
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "A full cycle runs between two successive maxima, so subtract 4 from 13.",
+      "id": "ap-precalculus-period-model-landmarks",
+      "key": 1,
+      "options": [
+        "17",
+        "9",
+        "9/2",
+        "13"
+      ],
+      "skill": "u3-period-model-landmarks",
+      "stem": "A periodic sensor reading reaches consecutive maxima at 4 minutes and 13 minutes. What is its period in minutes?"
+    },
+    {
+      "calculator": "notPermitted",
+      "difficulty": "advanced",
+      "explanation": "Starting from cos(2x)=cos²x−sin²x, replace cos²x with 1−sin²x to obtain the expression.",
+      "id": "ap-precalculus-identity-transform",
+      "key": 2,
+      "options": [
+        "sin(2x)",
+        "cos²(2x)",
+        "cos(2x)",
+        "−cos(2x)"
+      ],
+      "skill": "u3-identity-transform",
+      "stem": "Which single trigonometric term equals 1−2sin² x?"
+    },
+    {
+      "calculation": "5/13 0 1 5/13 5/13 * - sqrt - /",
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "The cosine is negative and has magnitude √(1−25/169)=12/13. Divide 5/13 by −12/13.",
+      "id": "ap-precalculus-triangle-sine-verify",
+      "key": 0,
+      "options": [
+        "−5/12",
+        "5/12",
+        "−12/5",
+        "5/13"
+      ],
+      "skill": "u3-triangle-sine-verify",
+      "stem": "An angle θ in quadrant II has sin θ=5/13. What is tan θ?"
+    },
+    {
+      "calculation": "2 2 -1 * -",
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "The radius is nonnegative and largest when cos θ=−1. At that angle the distance is 2−2(−1)=4.",
+      "id": "ap-precalculus-polar-cardioid-axis",
+      "key": 0,
+      "options": [
+        "4",
+        "2",
+        "0",
+        "1"
+      ],
+      "skill": "u3-polar-cardioid-axis",
+      "stem": "For r=2−2cos θ, what is the greatest distance of a point on the curve from the origin?"
+    },
+    {
+      "calculation": "15 3 / 2 *",
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "The frequency is 5 cycles per second. Each cycle advances the angle by 2π, so ω=10π radians per second.",
+      "id": "ap-precalculus-cycles-per-minute",
+      "key": 2,
+      "options": [
+        "5",
+        "2/5",
+        "10",
+        "30"
+      ],
+      "skill": "u3-cycles-per-minute",
+      "stem": "A rotating fan completes 15 cycles in 3 seconds. In a sine model sin(ωt) with t in seconds, what is ω divided by π?"
+    },
+    {
+      "calculation": "2 7/4 -",
+      "calculator": "notPermitted",
+      "difficulty": "advanced",
+      "explanation": "Cosine is even and 2π-periodic. The angle π/4 has the same cosine as 7π/4 and is the unique corresponding angle in [0,π].",
+      "id": "ap-precalculus-trig-principal-range",
+      "key": 1,
+      "options": [
+        "7/4",
+        "1/4",
+        "3/4",
+        "−1/4"
+      ],
+      "skill": "u3-trig-principal-range",
+      "stem": "What is arccos(cos(7π/4)), expressed as a multiple of π?"
+    },
+    {
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "exhibit": "model-difference-data",
+      "explanation": "Successive differences are 5, 9, and 13. Their constant increase of 4 is consistent with a quadratic, whereas a linear model would have constant first differences.",
+      "id": "ap-precalculus-choose-quadratic-samples",
+      "key": 1,
+      "options": [
+        "Linear",
+        "Quadratic",
+        "Constant",
+        "None of these"
+      ],
+      "skill": "u1-choose-quadratic-samples",
+      "stem": "The table shows f at evenly spaced times. Which model family has a degree-two member that fits all four data points?"
+    },
+    {
+      "calculator": "notPermitted",
+      "difficulty": "introductory",
+      "explanation": "All powers are even, so replacing x with −x leaves p(x) unchanged. Such a graph reflects across the y-axis.",
+      "id": "ap-precalculus-even-composition",
+      "key": 0,
+      "options": [
+        "Reflection across the y-axis",
+        "Reflection across the x-axis",
+        "Rotation by 180° about the origin",
+        "Reflection across the line y=x"
+      ],
+      "skill": "u1-even-composition",
+      "stem": "If p(x)=4x⁴−x²+5, which visual symmetry does its graph have?"
+    },
+    {
+      "calculation": "7 1 - 2 /",
+      "calculator": "notPermitted",
+      "difficulty": "advanced",
+      "explanation": "The leading term of the polynomial quotient is ax because ax² is divided by x. Matching the asymptote's leading coefficient gives a=3.",
+      "id": "ap-precalculus-parameter-slant",
+      "key": 1,
+      "options": [
+        "1",
+        "3",
+        "7",
+        "2"
+      ],
+      "skill": "u1-parameter-slant",
+      "stem": "For R(x)=(ax²+7x+2)/(x+2), the slant asymptote is 3x+1. What is a?"
+    },
+    {
+      "calculation": "50 6/5 6/5 * 6/5 * * 50 10 3 * + -",
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "After three months the linear model holds 80. The exponential model holds 50×(6/5)³=432/5, so it leads by 32/5.",
+      "id": "ap-precalculus-matched-initial-models",
+      "key": 0,
+      "options": [
+        "32/5",
+        "4",
+        "10",
+        "0"
+      ],
+      "skill": "u2-matched-initial-models",
+      "stem": "Two savings models start at 50 dollars. One adds 10 dollars every month. The other rises by 20% of the current balance each month. How many more dollars does the exponential model have after three months?"
+    },
+    {
+      "calculator": "notPermitted",
+      "difficulty": "advanced",
+      "explanation": "The function is strictly decreasing and equals 8 at x=−3. Its values exceed 8 only to the left of −3.",
+      "id": "ap-precalculus-exponential-lower-threshold",
+      "key": 3,
+      "options": [
+        "x>−3",
+        "x<3",
+        "x>3",
+        "x<−3"
+      ],
+      "skill": "u2-exponential-lower-threshold",
+      "stem": "For which real x does (1/2)ˣ exceed 8?"
+    },
+    {
+      "calculation": "12 75 * sqrt",
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "For a positive geometric sequence the square of the middle term equals the product of its immediate neighbors. The positive square root of 900 is 30.",
+      "id": "ap-precalculus-sequence-terms-known",
+      "key": 3,
+      "options": [
+        "87/2",
+        "25/4",
+        "36",
+        "30"
+      ],
+      "skill": "u2-sequence-terms-known",
+      "stem": "A geometric sequence has positive terms. Its second term is 12 and its fourth is 75. What is the third term?"
+    },
+    {
+      "calculator": "notPermitted",
+      "difficulty": "advanced",
+      "explanation": "The angular frequency is π/4. Shifting the sine zero to t=1 by using t−1 gives the required crossing, and the positive amplitude gives upward motion there.",
+      "id": "ap-precalculus-phase-time-model",
+      "key": 3,
+      "options": [
+        "5+2sin(π(t+1)/4)",
+        "5+2cos(π(t−1)/4)",
+        "5−2sin(π(t−1)/4)",
+        "5+2sin(π(t−1)/4)"
+      ],
+      "skill": "u3-phase-time-model",
+      "stem": "A tide model has midline 5, amplitude 2, and period 8 minutes. At t=1 it crosses the midline upward. Which formula agrees with all four facts?"
+    },
+    {
+      "calculation": "6 6 * 8 8 * + sqrt",
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "The Cartesian locations are (6,0) and (0,8). The distance is the hypotenuse of a right triangle with legs 6 and 8.",
+      "id": "ap-precalculus-polar-distance-between",
+      "key": 0,
+      "options": [
+        "10",
+        "14",
+        "2",
+        "100"
+      ],
+      "skill": "u3-polar-distance-between",
+      "stem": "Points P and Q have polar coordinates (6,0) and (8,π/2). What is their Cartesian distance?"
+    },
+    {
+      "calculation": "15 3 -",
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "exhibit": "oscillation-maxima",
+      "explanation": "The distance in time between consecutive maxima is one full period. Subtract 3 seconds from 15 seconds.",
+      "id": "ap-precalculus-sine-flattened-table",
+      "key": 0,
+      "options": [
+        "12",
+        "3",
+        "6",
+        "15"
+      ],
+      "skill": "u3-sine-flattened-table",
+      "stem": "The table samples a sinusoid at intervals of three seconds. Assume the first two successive maxima are the entries at 3 and 15 seconds. What is its period?"
+    }
+  ],
+  "version": 1
+}

@@ -73,7 +73,18 @@ struct PracticeSessionView: View {
                             Text("Unofficial · AI-generated SAT-style practice")
                                 .font(EarnlyFont.caption).foregroundStyle(EarnlyColor.inkSecondary)
                         }
-                        if let passage = question.passage {
+                        if let calculator = question.calculator {
+                            Text(calculator.title).font(EarnlyFont.caption)
+                        }
+                        if let passage = question.passage, question.isCodePassage {
+                            ScrollView(.horizontal) {
+                                Text(verbatim: passage)
+                                    .font(.system(.body, design: .monospaced))
+                                    .textSelection(.enabled)
+                                    .fixedSize(horizontal: true, vertical: false)
+                                    .accessibilityIdentifier("practice.code")
+                            }
+                        } else if let passage = question.passage {
                             Text(passage)
                                 .font(EarnlyFont.reading).lineSpacing(5)
                                 .fixedSize(horizontal: false, vertical: true)
@@ -84,6 +95,15 @@ struct PracticeSessionView: View {
                         AnswerList(flow: flow)
                         if flow.phase == .submitted, let attempt = flow.lastAttempt {
                             AnswerFeedback(question: question, attempt: attempt).transition(.opacity)
+                        }
+                        if !question.sources.isEmpty {
+                            VStack(alignment: .leading, spacing: EarnlySpacing.xs) {
+                                Text("Historical sources").font(EarnlyFont.caption)
+                                ForEach(question.sources, id: \.self) { source in
+                                    Link(source.host ?? "Source", destination: source)
+                                        .font(EarnlyFont.secondary)
+                                }
+                            }
                         }
                     }
                     .padding(.horizontal, EarnlySpacing.screenMargin)

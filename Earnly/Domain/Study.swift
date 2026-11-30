@@ -12,7 +12,7 @@ public enum ExamType: Codable, Hashable, Sendable {
         case .sat: "SAT"
         case .psat: "PSAT/NMSQT"
         case .act: "ACT"
-        case .ap(let code): "AP \(code)"
+        case .ap(let code): "AP \(APSubject(rawValue: code)?.title ?? code)"
         }
     }
 
@@ -33,6 +33,28 @@ public enum ExamType: Codable, Hashable, Sendable {
         default:
             guard bankCode.range(of: "^ap:[a-z0-9]+(-[a-z0-9]+)*$", options: .regularExpression) != nil else { return nil }
             self = .ap(subjectCode: String(bankCode.dropFirst(3)))
+        }
+    }
+}
+
+public enum APSubject: String, CaseIterable, Sendable {
+    case calculusAB = "calculus-ab"
+    case precalculus
+    case computerScienceA = "computer-science-a"
+    case biology
+    case physics1 = "physics-1"
+    case chemistry
+    case usHistory = "us-history"
+
+    public var title: String {
+        switch self {
+        case .calculusAB: "Calculus AB"
+        case .precalculus: "Precalculus"
+        case .computerScienceA: "Computer Science A"
+        case .biology: "Biology"
+        case .physics1: "Physics 1"
+        case .chemistry: "Chemistry"
+        case .usHistory: "U.S. History"
         }
     }
 }

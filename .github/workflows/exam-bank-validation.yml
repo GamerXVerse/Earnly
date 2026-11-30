@@ -2,7 +2,7 @@ name: Exam bank validation
 
 on:
   push:
-    branches: [feature/exam-bank-expansion, integration/phase-2]
+    branches: [feature/exam-bank-expansion, feature/combined-exam-release, integration/phase-2]
   pull_request:
     branches: [integration/phase-2]
 
@@ -22,3 +22,11 @@ jobs:
           diff -u docs/exam-bank-validation.json "$RUNNER_TEMP/exam-bank-validation.json"
       - name: Run Swift package regressions
         run: swift test
+      - uses: actions/setup-java@v4
+        if: github.ref == 'refs/heads/feature/combined-exam-release'
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Validate AP shards and all offline exam reward sessions
+        if: github.ref == 'refs/heads/feature/combined-exam-release'
+        run: python3 tools/ap/validate.py --active --java-home "$JAVA_HOME"

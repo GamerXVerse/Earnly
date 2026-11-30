@@ -13,6 +13,18 @@ public struct CurriculumTag: Codable, Equatable, Sendable {
 }
 
 public struct QuestionContent: Codable, Equatable, Sendable {
+    public enum Calculator: String, Codable, Sendable {
+        case required, permitted, notPermitted
+
+        public var title: String {
+            switch self {
+            case .required: "Calculator required"
+            case .permitted: "Calculator permitted"
+            case .notPermitted: "Calculator-free practice"
+            }
+        }
+    }
+
     public enum Review: String, Codable, Sendable {
         case programmaticallyVerified, editorialReview
     }
@@ -25,6 +37,9 @@ public struct QuestionContent: Codable, Equatable, Sendable {
     public let curriculum: CurriculumTag
     public let provenance: Provenance
     public let review: Review
+    public var calculator: Calculator? = nil
+    public var sources: [URL]? = nil
+    public var isCodePassage: Bool? = nil
 }
 
 /// Snapshotted with assigned questions, including data used to interpret a chart.

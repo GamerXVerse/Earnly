@@ -19,8 +19,14 @@ struct ExamSelectionStep: View {
                         model.toggleExam(exam)
                     }
                 }
-                Text("AP practice is coming in a future update.")
-                    .font(EarnlyFont.secondary).foregroundStyle(EarnlyColor.inkSecondary)
+                DisclosureGroup("AP subjects") {
+                    ForEach(PreviewAPSubject.available) { subject in
+                        EarnlySelectionRow(title: subject.rawValue, subtitle: nil,
+                                           isSelected: model.profile.selectedAPSubjects.contains(subject)) {
+                            model.toggleAPSubject(subject)
+                        }
+                    }
+                }
             }
         }
     }

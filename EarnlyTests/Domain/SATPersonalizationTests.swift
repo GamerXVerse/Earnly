@@ -312,7 +312,7 @@ struct ExpandedExamBankTests {
                 _ = try await system.submitAnswer(sessionID: session.id, questionID: item.id, answerID: item.correctAnswerID)
             }
         }
-        let legacyAP: Set<ExamType> = [.ap(subjectCode: "calculus-ab")]
+        let legacyAP: Set<ExamType> = [.ap(subjectCode: "statistics")]
         try await system.saveStudyProfile(.init(exams: legacyAP))
         let fallback = try await system.startPractice()
         #expect(fallback.questions.allSatisfy { $0.exam == .sat })
@@ -321,5 +321,23 @@ struct ExpandedExamBankTests {
         #expect(await reopened.studyProfile().exams == legacyAP)
         #expect(await reopened.dashboard().bankedSeconds == 1_800)
         #expect(Set(await reopened.dashboard().examPerformance.map(\.exam)) == exams)
+    }
+
+    @Test func aptitudesAndExposureStayWithinEachAPSubject() throws {
+        let bank = try ExamBank.loadBundled()
+        let physics: ExamType = .ap(subjectCode: "physics-1")
+        let chemistry: ExamType = .ap(subjectCode: "chemistry")
+        let pool = try bank.questions(for: .init(exams: [physics]), count: Int.max)
+        let picked = try #require(pool.first)
+        let date = Date(timeIntervalSince1970: 600)
+        var session = try PracticeSession(id: UUID(), startedAt: date, questions: [picked], policy: .init(requiredQuestions: 1))
+        try session.submit(questionID: picked.id, answerID: picked.correctAnswerID, at: date)
+
+        let physicsHistory = PracticeHistory(sessions: [session], exam: physics)
+        let chemistryHistory = PracticeHistory(sessions: [session], exam: chemistry)
+        #expect(physicsHistory.performance(exam: physics).contains { $0.answered == 1 })
+        #expect(chemistryHistory.performance(exam: chemistry).isEmpty)
+        #expect(!physicsHistory.select(from: pool, cached: [], count: 10, preferred: nil).contains(picked))
+        #expect(chemistryHistory.exposures.isEmpty)
     }
 }

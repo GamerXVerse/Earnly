@@ -40,10 +40,10 @@ struct PracticeHomeView: View {
                                 .frame(minHeight: EarnlyGeometry.minTouchTarget)
                         }
                         Text(model.profile.examSummary).font(EarnlyFont.body).foregroundStyle(EarnlyColor.ink)
-                        if model.profile.selectedExams == [.ap] {
-                            Text("SAT practice is available while the AP banks are in development.")
+                        if model.profile.selectedExams == [.ap] && !model.profile.hasConcreteExam {
+                            Text("Choose a supported exam or use the offline SAT bank.")
                                 .font(EarnlyFont.caption).foregroundStyle(EarnlyColor.inkSecondary)
-                        } else if model.profile.selectedExams.subtracting([.ap]).count > 1 {
+                        } else if model.profile.supportedExamCount > 1 {
                             Text("Each session uses one exam. Earnly rotates through your selected exams.")
                                 .font(EarnlyFont.caption).foregroundStyle(EarnlyColor.inkSecondary)
                         }

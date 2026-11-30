@@ -44,6 +44,8 @@ public struct ExamBank: QuestionProviding {
     }
 
     private struct Record: Decodable {
+        struct JavaProof: Decodable { let mode: String }
+
         let id: String
         let skill: String
         let difficulty: QuestionDifficulty
@@ -56,6 +58,10 @@ public struct ExamBank: QuestionProviding {
         let calculation: String?
         let unit: String?
         let provenance: QuestionContent.Provenance?
+        let calculator: QuestionContent.Calculator?
+        let source: URL?
+        let sources: [URL]?
+        let java: JavaProof?
     }
 
     static let supportedExams: [ExamType] = [.sat, .psat, .act]
@@ -68,6 +74,10 @@ public struct ExamBank: QuestionProviding {
     static let bundled: Result<ExamBank, any Error> = Result { try loadBundled() }
     private let pools: [ExamType: [EarnlyQuestion]]
     public var questions: [EarnlyQuestion] { pools.values.flatMap { $0 } }
+
+    public func isAvailable(_ exam: ExamType) -> Bool {
+        (pools[exam]?.count ?? 0) >= ScreenTimePolicy.standard.requiredQuestions
+    }
 
     private init(pools: [ExamType: [EarnlyQuestion]]) { self.pools = pools }
 
@@ -150,13 +160,24 @@ public struct ExamBank: QuestionProviding {
         } else if record.calculation != nil || record.unit != nil || record.provenance == .deterministicTemplate {
             throw ExamBankError.invalid("Unexpected math verification metadata: \(record.id)")
         }
+        let sources = (record.source.map { [$0] } ?? []) + (record.sources ?? [])
+        guard sources.allSatisfy({ $0.scheme == "https" && $0.host != nil && $0.user == nil && $0.password == nil }),
+              exam != .ap(subjectCode: APSubject.usHistory.rawValue) || !sources.isEmpty,
+              record.java == nil || (exam == .ap(subjectCode: APSubject.computerScienceA.rawValue)
+                  && record.passage != nil && ["output", "compileError"].contains(record.java?.mode ?? "")) else {
+            throw ExamBankError.invalid("Invalid source or code passage metadata: \(record.id)")
+        }
+        var seenSources = Set<URL>()
+        let uniqueSources = sources.filter { seenSources.insert($0).inserted }
         return EarnlyQuestion(
             id: record.id, exam: exam, topic: skill.skill, difficulty: record.difficulty, stem: record.stem,
             options: record.options.enumerated().map { .init(id: String($0.offset), text: $0.element) },
             correctAnswerID: String(record.key), explanation: record.explanation,
             passage: record.passage.flatMap { bank.passages[$0] },
             content: .init(version: bank.version, curriculum: skill, provenance: record.provenance ?? .original,
-                           review: isMath ? .programmaticallyVerified : .editorialReview),
+                           review: isMath ? .programmaticallyVerified : .editorialReview,
+                           calculator: record.calculator, sources: uniqueSources.isEmpty ? nil : uniqueSources,
+                           isCodePassage: record.java != nil ? true : nil),
             exhibit: record.exhibit.flatMap { bank.exhibits[$0] }
         )
     }

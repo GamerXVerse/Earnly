@@ -1,0 +1,1119 @@
+{
+  "exhibits": {
+    "approach-to-two": {
+      "columns": [
+        "Approaching from below",
+        "Approaching from above"
+      ],
+      "format": "table",
+      "rows": [
+        [
+          "1.1",
+          "4.9"
+        ],
+        [
+          "1.01",
+          "4.99"
+        ],
+        [
+          "1.001",
+          "4.999"
+        ]
+      ],
+      "title": "Sampled values near the break"
+    },
+    "centered-secant-data": {
+      "columns": [
+        "x",
+        "f(x)"
+      ],
+      "format": "table",
+      "rows": [
+        [
+          "2.5",
+          "5.4"
+        ],
+        [
+          "2.9",
+          "6.4"
+        ],
+        [
+          "3.1",
+          "7.2"
+        ],
+        [
+          "3.5",
+          "9.0"
+        ]
+      ],
+      "title": "Sampled outputs"
+    },
+    "derivative-bar-samples": {
+      "columns": [
+        "x",
+        "f′(x)"
+      ],
+      "format": "barChart",
+      "rows": [
+        [
+          "1",
+          "2"
+        ],
+        [
+          "2",
+          "3"
+        ],
+        [
+          "3",
+          "5"
+        ],
+        [
+          "4",
+          "8"
+        ]
+      ],
+      "title": "Positive derivative samples"
+    }
+  },
+  "passages": {},
+  "questions": [
+    {
+      "calculation": "3 3 +",
+      "calculator": "notPermitted",
+      "difficulty": "introductory",
+      "explanation": "For x ≠ 3, the quotient equals x + 3. As x approaches 3, this simplified expression approaches 6.",
+      "id": "ap-calculus-ab-cancel-factor",
+      "key": 2,
+      "options": [
+        "0",
+        "3",
+        "6",
+        "9"
+      ],
+      "skill": "u1-cancel-factor",
+      "stem": "What is the limit as x approaches 3 of (x² − 9)/(x − 3)?"
+    },
+    {
+      "calculation": "1 16 sqrt 4 + /",
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "Multiplying by the conjugate cancels x for x ≠ 0, leaving 1/(√(16 + x) + 4), which tends to 1/8.",
+      "id": "ap-calculus-ab-rationalize-root",
+      "key": 1,
+      "options": [
+        "1/4",
+        "1/8",
+        "4",
+        "8"
+      ],
+      "skill": "u1-rationalize-root",
+      "stem": "Find the limit as x approaches 0 of (√(16 + x) − 4)/x."
+    },
+    {
+      "calculation": "2 2 * 3 + 1 - 2 /",
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "The left limit 2p + 1 must match the value 7. Solving gives p = 3.",
+      "id": "ap-calculus-ab-continuous-join",
+      "key": 0,
+      "options": [
+        "3",
+        "2",
+        "7/2",
+        "4"
+      ],
+      "skill": "u1-continuous-join",
+      "stem": "A function equals px + 1 for x < 2 and x² + 3 for x ≥ 2. For what p is the function continuous at 2?"
+    },
+    {
+      "calculation": "5 0 0 * -",
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "Both bounding expressions approach 5, forcing f(x) to approach 5 by the squeeze theorem.",
+      "id": "ap-calculus-ab-squeeze-quadratic",
+      "key": 1,
+      "options": [
+        "0",
+        "5",
+        "2",
+        "7"
+      ],
+      "skill": "u1-squeeze-quadratic",
+      "stem": "For all nonzero x near 0, 5 − x² ≤ f(x) ≤ 5 + 2x². What is the limit of f(x) as x approaches 0?"
+    },
+    {
+      "calculator": "notPermitted",
+      "difficulty": "advanced",
+      "explanation": "The intermediate value theorem applies to a continuous function on the entire interval. Endpoint signs alone permit a jump over zero.",
+      "id": "ap-calculus-ab-ivt-assumptions",
+      "key": 1,
+      "options": [
+        "Differentiability at 4 only",
+        "Continuity on [1, 4]",
+        "Monotonic increase at the two endpoints",
+        "Boundedness on [1, 4]"
+      ],
+      "skill": "u1-ivt-assumptions",
+      "stem": "Values f(1) = −3 and f(4) = 7 are known. Which additional condition guarantees at least one zero in (1, 4)?"
+    },
+    {
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "The numerator tends to positive 3. The denominator is negative and tends to 0, so the ratio decreases without bound.",
+      "id": "ap-calculus-ab-one-sided-pole",
+      "key": 0,
+      "options": [
+        "Negative infinity",
+        "Positive infinity",
+        "0",
+        "3"
+      ],
+      "skill": "u1-one-sided-pole",
+      "stem": "For f(x) = (x + 1)/(x − 2), what is the limit as x approaches 2 from below?"
+    },
+    {
+      "calculation": "7 2 /",
+      "calculator": "notPermitted",
+      "difficulty": "introductory",
+      "explanation": "Divide numerator and denominator by x³. All lower-order fractions tend to zero, leaving the ratio of leading coefficients.",
+      "id": "ap-calculus-ab-infinite-degree",
+      "key": 1,
+      "options": [
+        "0",
+        "7/2",
+        "2/7",
+        "7"
+      ],
+      "skill": "u1-infinite-degree",
+      "stem": "Find the limit as x approaches positive infinity of (7x³ − 2x)/(2x³ + 9)."
+    },
+    {
+      "calculation": "10 2 1 * 5 - -",
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "The nearby linear values approach −3. The isolated value at x = 1 is 10, so the requested difference is 13.",
+      "id": "ap-calculus-ab-discontinuous-value",
+      "key": 2,
+      "options": [
+        "−13",
+        "7",
+        "13",
+        "0"
+      ],
+      "skill": "u1-discontinuous-value",
+      "stem": "For every x ≠ 1, f(x) = 2x − 5, but f(1) = 10. What is the difference f(1) − lim(x→1) f(x)?"
+    },
+    {
+      "calculation": "3 2 2 * *",
+      "calculator": "notPermitted",
+      "difficulty": "introductory",
+      "explanation": "Expanding gives 12 + 6h + h² after dividing by h. The constant term 12 is the limit.",
+      "id": "ap-calculus-ab-difference-quotient",
+      "key": 2,
+      "options": [
+        "4",
+        "6",
+        "12",
+        "8"
+      ],
+      "skill": "u2-difference-quotient",
+      "stem": "Find the limit as h approaches 0 of ((2 + h)³ − 8)/h."
+    },
+    {
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "The two branches meet with no gap, but the slopes on the left and right are −1 and 1 respectively.",
+      "id": "ap-calculus-ab-cusp-derivative",
+      "key": 2,
+      "options": [
+        "The function has derivative 0 because the point is a minimum.",
+        "The function is differentiable because both sides are linear.",
+        "The function is continuous but is not differentiable.",
+        "The function is discontinuous because the formulas differ."
+      ],
+      "skill": "u2-cusp-derivative",
+      "stem": "Let f(x)=|x+2|. What conclusion holds at x=−2?"
+    },
+    {
+      "calculation": "-4 -5 * 2 7 * +",
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "Use u′v + uv′. Here the contributions are (−4)(−5)=20 and 2(7)=14.",
+      "id": "ap-calculus-ab-product-jet",
+      "key": 1,
+      "options": [
+        "−6",
+        "34",
+        "−28",
+        "−10"
+      ],
+      "skill": "u2-product-jet",
+      "stem": "At x=3, u=2, u′=−4, v=−5, and v′=7. What is (uv)′(3)?"
+    },
+    {
+      "calculation": "4 3 * 9 -1 * - 3 3 * /",
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "The numerator is g′h−gh′=12−(−9)=21 and the denominator is h²=9.",
+      "id": "ap-calculus-ab-quotient-snapshot",
+      "key": 1,
+      "options": [
+        "1/3",
+        "7/3",
+        "7",
+        "1"
+      ],
+      "skill": "u2-quotient-snapshot",
+      "stem": "At x=2, g=9, g′=4, h=3, and h′=−1. Find (g/h)′(2)."
+    },
+    {
+      "calculation": "5 1 * 2 0 * +",
+      "calculator": "notPermitted",
+      "difficulty": "introductory",
+      "explanation": "Since f′(x)=5 cos x+2 sin x, the cosine term contributes 5 and the sine term contributes 0 at x=0.",
+      "id": "ap-calculus-ab-trig-rate",
+      "key": 3,
+      "options": [
+        "-2",
+        "0",
+        "7",
+        "5"
+      ],
+      "skill": "u2-trig-rate",
+      "stem": "For f(x)=5 sin x−2 cos x, compute f′(0)."
+    },
+    {
+      "calculation": "2 1 * 3 + 2 1 * -",
+      "calculator": "notPermitted",
+      "difficulty": "advanced",
+      "explanation": "Here m=f′(0)=2+3=5 and b=f(0)=2. Their difference is 3.",
+      "id": "ap-calculus-ab-exp-slope-line",
+      "key": 2,
+      "options": [
+        "2",
+        "5",
+        "3",
+        "7"
+      ],
+      "skill": "u2-exp-slope-line",
+      "stem": "The tangent line to f(x)=2eˣ+3x at x=0 has slope m and y-intercept b. What is m−b?"
+    },
+    {
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "The slope between the endpoints is exactly the average rate of change. It does not identify an instantaneous rate or an average function value.",
+      "id": "ap-calculus-ab-secant-v-tangent",
+      "key": 3,
+      "options": [
+        "The instantaneous rate at x=3 is 3.",
+        "The graph of f is linear on [1,5].",
+        "The average value of f on [1,5] is 3.",
+        "The average rate of change of f from 1 to 5 is 3."
+      ],
+      "skill": "u2-secant-v-tangent",
+      "stem": "The slope of the line through (1,f(1)) and (5,f(5)) is 3. What is known without further assumptions?"
+    },
+    {
+      "calculation": "3 2 2 * 1 + 2 2 * 1 + * * 2 2 * *",
+      "calculator": "notPermitted",
+      "difficulty": "introductory",
+      "explanation": "Differentiate as 3(x²+1)²(2x). At x=2, the factors are 3, 25, and 4.",
+      "id": "ap-calculus-ab-nested-square",
+      "key": 3,
+      "options": [
+        "75",
+        "60",
+        "125",
+        "300"
+      ],
+      "skill": "u3-nested-square",
+      "stem": "Find y′(2) for y=(x²+1)³."
+    },
+    {
+      "calculation": "0 3 - 4 /",
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "Differentiating implicitly gives 2x+2y(dy/dx)=0. Substitute (3,4) in −x/y.",
+      "id": "ap-calculus-ab-imp-circle",
+      "key": 1,
+      "options": [
+        "3/4",
+        "-3/4",
+        "-4/3",
+        "4/3"
+      ],
+      "skill": "u3-imp-circle",
+      "stem": "At (3,4) on x²+y²=25, find dy/dx."
+    },
+    {
+      "calculation": "1 -6 /",
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "The inverse derivative at output 10 is the reciprocal of g′ evaluated at the corresponding input 4.",
+      "id": "ap-calculus-ab-inverse-data",
+      "key": 1,
+      "options": [
+        "-6",
+        "-1/6",
+        "1/6",
+        "1/10"
+      ],
+      "skill": "u3-inverse-data",
+      "stem": "Suppose g is differentiable and invertible near x=4, g(4)=10, and g′(4)=−6. What is (g⁻¹)′(10)?"
+    },
+    {
+      "calculation": "2 1 * 1 1 * 8 + /",
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "The derivative is the inner derivative 2x divided by the argument x²+8. Evaluating at 1 gives 2/9.",
+      "id": "ap-calculus-ab-logs-chain",
+      "key": 2,
+      "options": [
+        "1/9",
+        "2",
+        "2/9",
+        "9/2"
+      ],
+      "skill": "u3-logs-chain",
+      "stem": "If f(x)=ln(x²+8), what is f′(1)?"
+    },
+    {
+      "calculation": "15 -3 /",
+      "calculator": "notPermitted",
+      "difficulty": "advanced",
+      "explanation": "The chain rule gives 15=(−3)h′(4). Dividing by −3 gives −5.",
+      "id": "ap-calculus-ab-linked-inputs",
+      "key": 0,
+      "options": [
+        "-5",
+        "5",
+        "-45",
+        "-1/5"
+      ],
+      "skill": "u3-linked-inputs",
+      "stem": "Let G(t)=f(h(t)). At t=4, G′(4)=15, h(4)=−2, and f′(−2)=−3. Find h′(4)."
+    },
+    {
+      "calculation": "0 4 4 * -",
+      "calculator": "notPermitted",
+      "difficulty": "advanced",
+      "explanation": "First differentiate to −4 sin(4x). Differentiating again gives −16 cos(4x), which equals −16 at zero.",
+      "id": "ap-calculus-ab-higher-trig",
+      "key": 2,
+      "options": [
+        "-4",
+        "0",
+        "-16",
+        "16"
+      ],
+      "skill": "u3-higher-trig",
+      "stem": "What is the second derivative at x=0 of cos(4x)?"
+    },
+    {
+      "calculation": "6 2 * 8 -",
+      "calculator": "notPermitted",
+      "difficulty": "introductory",
+      "explanation": "The acceleration is s″(t)=6t−8. At t=2 this is 12−8=4.",
+      "id": "ap-calculus-ab-velocity-change",
+      "key": 3,
+      "options": [
+        "-4",
+        "8",
+        "12",
+        "4"
+      ],
+      "skill": "u4-velocity-change",
+      "stem": "A cart has position s(t)=t³−4t²+5 measured in meters. What is its acceleration in m/s² at t=2?"
+    },
+    {
+      "calculation": "13 -4 1/5 * +",
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "The predicted change is (−4)(1/5)=−4/5, so the estimate is 13−4/5=61/5.",
+      "id": "ap-calculus-ab-linear-approx",
+      "key": 0,
+      "options": [
+        "61/5",
+        "69/5",
+        "13",
+        "9"
+      ],
+      "skill": "u4-linear-approx",
+      "stem": "Let f(6)=13 and f′(6)=−4. What does the tangent-line approximation give for f(6.2)?"
+    },
+    {
+      "calculation": "3 5 * 7 -1 * +",
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "Use A′=L′W+LW′. The first term adds 15, while the second subtracts 7.",
+      "id": "ap-calculus-ab-related-rectangle",
+      "key": 1,
+      "options": [
+        "22",
+        "8",
+        "-8",
+        "15"
+      ],
+      "skill": "u4-related-rectangle",
+      "stem": "At an instant, a rectangular region is 7 m long and 5 m wide. Its length increases at 3 m/s while its width decreases at 1 m/s. What is the area rate in m²/s?"
+    },
+    {
+      "calculation": "4 12 2 / 12 2 / * * 2 2 / *",
+      "calculator": "notPermitted",
+      "difficulty": "advanced",
+      "explanation": "The radius is 6 and grows at 1 cm/s. Differentiating V=(4/3)πr³ yields dV/dt=4π(6²)(1).",
+      "id": "ap-calculus-ab-balloon-radius",
+      "key": 2,
+      "options": [
+        "72",
+        "288",
+        "144",
+        "576"
+      ],
+      "skill": "u4-balloon-radius",
+      "stem": "A sphere's diameter is 12 cm at the instant its diameter grows at 2 cm/s. What is (1/π)dV/dt, in cm³/s, at that instant?"
+    },
+    {
+      "calculator": "notPermitted",
+      "difficulty": "introductory",
+      "explanation": "A derivative has units of the function output divided by units of its input. Divide grams per liter by minutes.",
+      "id": "ap-calculus-ab-rate-dimension",
+      "key": 0,
+      "options": [
+        "Grams per liter per minute",
+        "Liters per gram per minute",
+        "Grams per liter",
+        "Minutes per liter per gram"
+      ],
+      "skill": "u4-rate-dimension",
+      "stem": "A function C(t) gives the concentration in grams per liter at time t measured in minutes. What are the units of C′(t)?"
+    },
+    {
+      "calculation": "0 5 2 * - 13 13 * 5 5 * - sqrt /",
+      "calculator": "notPermitted",
+      "difficulty": "advanced",
+      "explanation": "Let x be base distance and y be height. Then x²+y²=169, so y=12 at x=5 and y′=−xx′/y=−10/12.",
+      "id": "ap-calculus-ab-ladder-endpoint",
+      "key": 0,
+      "options": [
+        "-5/6",
+        "5/6",
+        "-12/5",
+        "-2"
+      ],
+      "skill": "u4-ladder-endpoint",
+      "stem": "A 13 m ladder has its base moving away from a wall at 2 m/s. When the base is 5 m from the wall, what is the top's vertical velocity in m/s?"
+    },
+    {
+      "calculator": "notPermitted",
+      "difficulty": "advanced",
+      "explanation": "Since f′ is strictly decreasing, the slope from x=3 to x=4 is less than the tangent slope at 3. Hence the tangent line lies strictly above the curve at x=4.",
+      "id": "ap-calculus-ab-local-overestimate",
+      "key": 0,
+      "options": [
+        "The estimate is greater than f(4).",
+        "The estimate is less than f(4).",
+        "The estimate equals f(4).",
+        "The comparison depends only on the sign of f′(3)."
+      ],
+      "skill": "u4-local-overestimate",
+      "stem": "A twice differentiable function has f″<0 throughout [2,5]. How does the tangent estimate from x=3 compare with f(4)?"
+    },
+    {
+      "calculation": "27 1 - 3 1 - / 3 /",
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "The secant slope is (27−1)/(3−1)=13. Equating it to f′(c)=3c² gives c²=13/3.",
+      "id": "ap-calculus-ab-mvt-line",
+      "key": 2,
+      "options": [
+        "3/13",
+        "9",
+        "13/3",
+        "13"
+      ],
+      "skill": "u5-mvt-line",
+      "stem": "For f(x)=x³ on [1,3], the mean value theorem guarantees some c with 3c²=13. What is c²?"
+    },
+    {
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "At x=2 the squared factor vanishes without changing sign and x+1 stays positive, so f increases through 2. At −1 the derivative changes from negative to positive.",
+      "id": "ap-calculus-ab-flat-no-turn",
+      "key": 1,
+      "options": [
+        "x=−1",
+        "x=2",
+        "Both are extrema",
+        "Neither is critical"
+      ],
+      "skill": "u5-flat-no-turn",
+      "stem": "Suppose f′(x)=(x−2)²(x+1) for all real x. Which critical point is not a local extremum?"
+    },
+    {
+      "calculator": "notPermitted",
+      "difficulty": "advanced",
+      "explanation": "Across −3 the linear factor changes sign. Across 1 the square vanishes but stays positive on both sides.",
+      "id": "ap-calculus-ab-inflection-check",
+      "key": 3,
+      "options": [
+        "x=1 only",
+        "x=−3 and x=1",
+        "There are no inflection points.",
+        "x=−3 only"
+      ],
+      "skill": "u5-inflection-check",
+      "stem": "Suppose f″(x)=(x+3)(x−1)². Where does f have an inflection point?"
+    },
+    {
+      "calculation": "5 5 * 5 * 6 5 5 * * - 9 5 * +",
+      "calculator": "notPermitted",
+      "difficulty": "advanced",
+      "explanation": "Candidates are x=0,1,3,5 since g′=3(x−1)(x−3). Their function values are 0,4,0,20 respectively.",
+      "id": "ap-calculus-ab-closed-endpoints",
+      "key": 2,
+      "options": [
+        "4",
+        "0",
+        "20",
+        "5"
+      ],
+      "skill": "u5-closed-endpoints",
+      "stem": "What is the absolute maximum value of g(x)=x³−6x²+9x on [0,5]?"
+    },
+    {
+      "calculation": "72 2 72 4 / * -",
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "For perpendicular width w, the parallel side is 72−2w. The quadratic A=w(72−2w) has its vertex at w=18, so the parallel side is 36.",
+      "id": "ap-calculus-ab-fence-river",
+      "key": 1,
+      "options": [
+        "18",
+        "36",
+        "24",
+        "48"
+      ],
+      "skill": "u5-fence-river",
+      "stem": "Seventy-two meters of fencing enclose three sides of a rectangle. A straight river forms the fourth side. At maximum area, what is the length in meters of the fenced side parallel to the river?"
+    },
+    {
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "The function is continuous and the endpoint values match, but the cusp means f is not differentiable at x=0.",
+      "id": "ap-calculus-ab-rolle-conditions",
+      "key": 3,
+      "options": [
+        "Continuity on the closed interval",
+        "Equality of endpoint values",
+        "Existence of an interior point",
+        "Differentiability on the open interval"
+      ],
+      "skill": "u5-rolle-conditions",
+      "stem": "On [−2,2], f(x)=|x| has equal endpoint values but no point where f′(x)=0. Which Rolle theorem condition fails?"
+    },
+    {
+      "calculator": "notPermitted",
+      "difficulty": "advanced",
+      "explanation": "The first inequality makes the function decrease. The second makes the derivative increase, so the negative slopes move upward toward zero.",
+      "id": "ap-calculus-ab-interpret-derivative-sign",
+      "key": 3,
+      "options": [
+        "The function is decreasing and its slopes are decreasing.",
+        "The function is positive and its slopes are increasing.",
+        "The function is increasing and its slopes are negative.",
+        "The function is decreasing and its slopes are increasing."
+      ],
+      "skill": "u5-interpret-derivative-sign",
+      "stem": "If f′<0 and f″>0 on an interval, which description is necessarily correct there?"
+    },
+    {
+      "calculation": "2 27 * 2 3 * - 2 1 * 2 1 * - -",
+      "calculator": "notPermitted",
+      "difficulty": "introductory",
+      "explanation": "An antiderivative is 2x³−2x. Its values at 3 and 1 are 48 and 0, so the difference equals 48.",
+      "id": "ap-calculus-ab-definite-poly",
+      "key": 1,
+      "options": [
+        "50",
+        "48",
+        "52",
+        "54"
+      ],
+      "skill": "u6-definite-poly",
+      "stem": "Evaluate the definite integral of 6x²−2 from x=1 to x=3."
+    },
+    {
+      "calculation": "2 3 3 * * 1 + 2 3 * *",
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "The fundamental theorem yields (2x²+1)(2x) after the chain rule. At x=3 the factors are 19 and 6.",
+      "id": "ap-calculus-ab-ftc-upper",
+      "key": 0,
+      "options": [
+        "114",
+        "19",
+        "57",
+        "108"
+      ],
+      "skill": "u6-ftc-upper",
+      "stem": "Let H(x) be the integral of (2t+1) from t=1 to t=x². What is H′(3)?"
+    },
+    {
+      "calculation": "5 2 - 5 2 - *",
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "A varying lower bound contributes a minus sign, and its derivative is −1. Thus G′(x)=(5−x)², which equals 9 at x=2.",
+      "id": "ap-calculus-ab-ftc-lower",
+      "key": 3,
+      "options": [
+        "-9",
+        "64",
+        "-64",
+        "9"
+      ],
+      "skill": "u6-ftc-lower",
+      "stem": "Let G(x) be the integral of t² from t=5−x to t=8. Find G′(2)."
+    },
+    {
+      "calculation": "5 5 * 5 * 1 - 3 /",
+      "calculator": "notPermitted",
+      "difficulty": "advanced",
+      "explanation": "Use u=1+x², so du=2x dx and bounds 1 and 5. Integrating u² gives (125−1)/3.",
+      "id": "ap-calculus-ab-substitution-powers",
+      "key": 3,
+      "options": [
+        "125/3",
+        "24",
+        "124",
+        "124/3"
+      ],
+      "skill": "u6-substitution-powers",
+      "stem": "Evaluate the integral of 2x(1+x²)² from x=0 to x=2."
+    },
+    {
+      "calculation": "0 8 -5 + -",
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "The integral from 1 to 7 is 8+(−5)=3. Reversing the bounds negates it.",
+      "id": "ap-calculus-ab-reversed-parts",
+      "key": 0,
+      "options": [
+        "-3",
+        "3",
+        "-13",
+        "13"
+      ],
+      "skill": "u6-reversed-parts",
+      "stem": "Suppose the integral of f from 1 to 4 is 8, and the integral from 4 to 7 is −5. What is the integral of f from 7 to 1?"
+    },
+    {
+      "calculation": "2 6 + 2 / 1 * 6 10 + 2 / 3 * +",
+      "calculator": "notPermitted",
+      "difficulty": "advanced",
+      "explanation": "The first trapezoid has width 1 and average height 4. The second has width 3 and average height 8. Add 4+24.",
+      "id": "ap-calculus-ab-trapezoid-uneven",
+      "key": 2,
+      "options": [
+        "24",
+        "18",
+        "28",
+        "32"
+      ],
+      "skill": "u6-trapezoid-uneven",
+      "stem": "At t=0,1,4 the rates are 2,6,10 respectively. Using both of the resulting subintervals, what is the trapezoidal estimate of accumulated change from t=0 to t=4?"
+    },
+    {
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "Over a positive-length interval, a continuous rate strictly below zero in the interior accumulates a negative net change.",
+      "id": "ap-calculus-ab-riemann-sign",
+      "key": 1,
+      "options": [
+        "A positive net change",
+        "A negative net change",
+        "The magnitude of the rate at t=3",
+        "Always zero because signed values cancel"
+      ],
+      "skill": "u6-riemann-sign",
+      "stem": "A continuous rate is negative on the interior of [1,3]. What does its definite integral on the interval represent?"
+    },
+    {
+      "calculator": "notPermitted",
+      "difficulty": "introductory",
+      "explanation": "The tank is losing liquid, so the signed derivative is negative. Its magnitude is the specified outflow rate 3√V.",
+      "id": "ap-calculus-ab-tank-de-model",
+      "key": 2,
+      "options": [
+        "dV/dt=3√V",
+        "dV/dt=−3V²",
+        "dV/dt=−3√V",
+        "dV/dt=−3/√V"
+      ],
+      "skill": "u7-tank-de-model",
+      "stem": "Liquid drains from a tank. When V liters remain, the outflow rate is 3√V liters per hour. Which equation describes the change in V over time t?"
+    },
+    {
+      "calculation": "2 2 2 * 2 * * 4 4 * +",
+      "calculator": "notPermitted",
+      "difficulty": "advanced",
+      "explanation": "Separate to obtain y²/2=x³+C. The initial condition yields y²=2x³+16, giving 32 at x=2.",
+      "id": "ap-calculus-ab-separable-square",
+      "key": 2,
+      "options": [
+        "16",
+        "24",
+        "32",
+        "48"
+      ],
+      "skill": "u7-separable-square",
+      "stem": "A positive solution satisfies dy/dx=3x²/y and y(0)=4. What is y(2)²?"
+    },
+    {
+      "calculation": "2 2 * 2 *",
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "Every 3-unit interval multiplies the population by 2, since k is constant. Three equal intervals produce a factor of 2³.",
+      "id": "ap-calculus-ab-growth-ratio",
+      "key": 3,
+      "options": [
+        "3",
+        "6",
+        "9",
+        "8"
+      ],
+      "skill": "u7-growth-ratio",
+      "stem": "A population P satisfies P′=kP and P(3)=2P(0). What is P(9)/P(0)?"
+    },
+    {
+      "calculator": "notPermitted",
+      "difficulty": "introductory",
+      "explanation": "Both values that zero a factor make y′ identically zero along their corresponding horizontal lines.",
+      "id": "ap-calculus-ab-slope-field-zero",
+      "key": 1,
+      "options": [
+        "y=−2 and y=3",
+        "y=2 and y=−3",
+        "y=0 only",
+        "y=2 only"
+      ],
+      "skill": "u7-slope-field-zero",
+      "stem": "For y′=(y−2)(y+3), on which horizontal lines is the slope zero everywhere?"
+    },
+    {
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "Above the line, y>x/2 and therefore x−2y<0. The differential equation assigns the negative value as the slope.",
+      "id": "ap-calculus-ab-slope-field-direction",
+      "key": 3,
+      "options": [
+        "It has positive slope.",
+        "It is horizontal.",
+        "Its slope is undefined.",
+        "It has negative slope."
+      ],
+      "skill": "u7-slope-field-direction",
+      "stem": "For the slope field of y′=x−2y, a point lies above the line y=x/2. What is true of the field segment at that point?"
+    },
+    {
+      "calculator": "notPermitted",
+      "difficulty": "advanced",
+      "explanation": "Its derivative is −6e⁻²ˣ, exactly −2y. At x=0, its value equals 3.",
+      "id": "ap-calculus-ab-verify-solution",
+      "key": 0,
+      "options": [
+        "3e⁻²ˣ",
+        "3e²ˣ",
+        "−3e⁻²ˣ",
+        "3−2x"
+      ],
+      "skill": "u7-verify-solution",
+      "stem": "Which function solves y′+2y=0 and y(0)=3?"
+    },
+    {
+      "calculation": "2 2 * 2 2 * 2 * 3 / -",
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "They intersect at x=0 and x=2. Integrate 2x−x² over [0,2] to get 4−8/3=4/3.",
+      "id": "ap-calculus-ab-area-difference",
+      "key": 1,
+      "options": [
+        "2/3",
+        "4/3",
+        "8/3",
+        "4"
+      ],
+      "skill": "u8-area-difference",
+      "stem": "Find the area of the region bounded by y=2x and y=x² between their intersections."
+    },
+    {
+      "calculation": "2 2 * 2 * 3 / 2 2 * +",
+      "calculator": "notPermitted",
+      "difficulty": "advanced",
+      "explanation": "The washer contributes (x+1)²−1=x²+2x. Its integral over [0,2] is 8/3+4=20/3.",
+      "id": "ap-calculus-ab-washer-revolution",
+      "key": 1,
+      "options": [
+        "2",
+        "20/3",
+        "26/3",
+        "8/3"
+      ],
+      "skill": "u8-washer-revolution",
+      "stem": "The region between y=1 and y=x+1 for 0≤x≤2 rotates around the x-axis. What is its volume divided by π?"
+    },
+    {
+      "calculation": "2 2 * 2 * 3 /",
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "Integrate (2−x)² from 0 to 2. Using u=2−x gives the integral of u² from 0 to 2, which is 8/3.",
+      "id": "ap-calculus-ab-square-sections",
+      "key": 1,
+      "options": [
+        "2",
+        "8/3",
+        "4",
+        "16/3"
+      ],
+      "skill": "u8-square-sections",
+      "stem": "A solid has square cross sections perpendicular to the x-axis. The side length is 2−x for 0≤x≤2. What is the volume?"
+    },
+    {
+      "calculation": "2 4 4 * * 4 - 2 1 1 * * 1 - - 4 1 - /",
+      "calculator": "notPermitted",
+      "difficulty": "introductory",
+      "explanation": "Integrate to get [2x²−x] from 1 to 4, which is 27. Divide by the interval length 3.",
+      "id": "ap-calculus-ab-average-function",
+      "key": 1,
+      "options": [
+        "27",
+        "9",
+        "7",
+        "15"
+      ],
+      "skill": "u8-average-function",
+      "stem": "What is the average value of 4x−1 on the interval [1,4]?"
+    },
+    {
+      "calculation": "2 4 * 2 / 3 6 * 2 / +",
+      "calculator": "notPermitted",
+      "difficulty": "advanced",
+      "explanation": "Velocity changes sign at t=2. The two triangular velocity areas have magnitudes 4 and 9, which add to 13.",
+      "id": "ap-calculus-ab-motion-distance",
+      "key": 1,
+      "options": [
+        "5",
+        "13",
+        "9",
+        "4"
+      ],
+      "skill": "u8-motion-distance",
+      "stem": "A robot's velocity is v(t)=2t−4 for 0≤t≤5. What total distance does it travel?"
+    },
+    {
+      "calculation": "3 2 2 * * 2 2 2 * * 3 / -",
+      "calculator": "notPermitted",
+      "difficulty": "advanced",
+      "explanation": "The distance to y=0 is 3 and to y=x is 3−x. The washer expression is 9−(3−x)²=6x−x². Its integral is 12−8/3=28/3.",
+      "id": "ap-calculus-ab-disk-offset",
+      "key": 0,
+      "options": [
+        "28/3",
+        "20/3",
+        "12",
+        "8/3"
+      ],
+      "skill": "u8-disk-offset",
+      "stem": "The triangular region 0≤y≤x and 0≤x≤2 revolves around y=3. What is the volume divided by π?"
+    },
+    {
+      "calculation": "3 3 * 3 * 3 4 * /",
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "Divide the cross-sectional area by √3 to obtain x²/4. Its integral on [0,3] is 27/12=9/4.",
+      "id": "ap-calculus-ab-triangle-section",
+      "key": 0,
+      "options": [
+        "9/4",
+        "9/2",
+        "3/4",
+        "27/4"
+      ],
+      "skill": "u8-triangle-section",
+      "stem": "A solid has equilateral-triangle cross sections perpendicular to x for 0≤x≤3, each with side length x. What is the volume divided by √3?"
+    },
+    {
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "exhibit": "approach-to-two",
+      "explanation": "The left values approach 1 and the right values approach 5. A two-sided limit requires the same value from both sides.",
+      "id": "ap-calculus-ab-two-trends-data",
+      "key": 3,
+      "options": [
+        "It equals 3, the mean of the two trends.",
+        "It equals 1 because the left-hand values come first.",
+        "It equals 5 because the right-hand values are larger.",
+        "It does not exist because the two sides approach different numbers."
+      ],
+      "skill": "u1-two-trends-data",
+      "stem": "Each column shows successive values of f(x) closer to x=2 from that side. If these trends continue, what can be inferred about the two-sided limit?"
+    },
+    {
+      "calculator": "notPermitted",
+      "difficulty": "introductory",
+      "explanation": "Assigning the common limit to f(4) would make the function continuous there, so the gap is removable.",
+      "id": "ap-calculus-ab-removable-hole",
+      "key": 0,
+      "options": [
+        "There is a removable discontinuity at x=4.",
+        "There is a jump discontinuity at x=4.",
+        "There is an infinite discontinuity at x=4.",
+        "The function is already continuous at x=4."
+      ],
+      "skill": "u1-removable-hole",
+      "stem": "Measurements on both sides of x=4 approach the same finite value, but f(4) is undefined. Which description applies?"
+    },
+    {
+      "calculation": "36/5 32/5 - 31/10 29/10 - /",
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "exhibit": "centered-secant-data",
+      "explanation": "Use x=2.9 and 3.1. The output increases by 0.8 over an input change of 0.2, yielding 4.",
+      "id": "ap-calculus-ab-derivative-table-estimate",
+      "key": 1,
+      "options": [
+        "3",
+        "4",
+        "5",
+        "8"
+      ],
+      "skill": "u2-derivative-table-estimate",
+      "stem": "Using the two sampled points nearest x=3, one on each side, what centered secant slope estimates f′(3)?"
+    },
+    {
+      "calculation": "3 1 3 3 * + /",
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "The outer derivative is 1/(1+u²), with u=3x. Multiplying by u′=3 and evaluating at x=1 gives 3/10.",
+      "id": "ap-calculus-ab-inverse-trig-rate",
+      "key": 3,
+      "options": [
+        "1/10",
+        "1/4",
+        "3/2",
+        "3/10"
+      ],
+      "skill": "u3-inverse-trig-rate",
+      "stem": "What is dy/dx at x=1 for y=arctan(3x)?"
+    },
+    {
+      "calculator": "notPermitted",
+      "difficulty": "introductory",
+      "explanation": "Acceleration pushes the negative velocity upward toward zero. Its magnitude, the speed, is decreasing.",
+      "id": "ap-calculus-ab-speed-v-direction",
+      "key": 3,
+      "options": [
+        "Its speed increases.",
+        "Its speed remains constant because the signs cancel.",
+        "Its speed is zero since the acceleration is positive.",
+        "Its speed decreases."
+      ],
+      "skill": "u4-speed-v-direction",
+      "stem": "A moving lift has negative velocity and positive acceleration. What happens to its speed at that instant?"
+    },
+    {
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "exhibit": "derivative-bar-samples",
+      "explanation": "The derivative is positive in the chart and increasing between the samples, so f increases while its slopes increase.",
+      "id": "ap-calculus-ab-graph-concavity-bars",
+      "key": 0,
+      "options": [
+        "Increasing and concave up",
+        "Increasing and concave down",
+        "Decreasing and concave up",
+        "Decreasing and concave down"
+      ],
+      "skill": "u5-graph-concavity-bars",
+      "stem": "The bar chart gives f′ at four consecutive inputs. Suppose f′ increases on every interval connecting these inputs. What describes f from x=1 to x=4?"
+    },
+    {
+      "calculator": "notPermitted",
+      "difficulty": "introductory",
+      "explanation": "The slope is zero and the second derivative is positive at c. The second derivative test therefore identifies a strict local minimum.",
+      "id": "ap-calculus-ab-second-derivative-test",
+      "key": 3,
+      "options": [
+        "A strict local maximum",
+        "An inflection point",
+        "No conclusion because f′(c)=0",
+        "A strict local minimum"
+      ],
+      "skill": "u5-second-derivative-test",
+      "stem": "At an interior point c, f′(c)=0 and f″(c)=8. Assuming f is twice differentiable near c, what does the second derivative test establish?"
+    },
+    {
+      "calculator": "notPermitted",
+      "difficulty": "introductory",
+      "explanation": "On each subinterval the function is strictly below its left-endpoint height in the interior. The left rectangles sum to more than the integral.",
+      "id": "ap-calculus-ab-left-approx-monotone",
+      "key": 0,
+      "options": [
+        "An overestimate",
+        "An underestimate",
+        "The exact integral",
+        "Zero regardless of height"
+      ],
+      "skill": "u6-left-approx-monotone",
+      "stem": "A continuous function decreases strictly across [0,6]. Using left endpoints of three equal subintervals to estimate its integral produces which result?"
+    },
+    {
+      "calculator": "notPermitted",
+      "difficulty": "intermediate",
+      "explanation": "Integrating the lower and upper bounds gives [x²] from 1 to 4 and (3/2)[x²] over the same interval. These are 15 and 45/2.",
+      "id": "ap-calculus-ab-improper-comparison-bounds",
+      "key": 1,
+      "options": [
+        "[2,12]",
+        "[15,45/2]",
+        "[8,12]",
+        "[0,15]"
+      ],
+      "skill": "u6-improper-comparison-bounds",
+      "stem": "On 1≤x≤4 a continuous function satisfies 2x≤f(x)≤3x. Which interval is guaranteed to contain the integral of f from 1 to 4?"
+    },
+    {
+      "calculation": "0 6 - 40 /",
+      "calculator": "notPermitted",
+      "difficulty": "introductory",
+      "explanation": "Substitute the measured initial amount and rate to obtain −6=40k, so k=−6/40.",
+      "id": "ap-calculus-ab-exponential-rate-initial",
+      "key": 0,
+      "options": [
+        "−3/20",
+        "−20/3",
+        "3/20",
+        "−6"
+      ],
+      "skill": "u7-exponential-rate-initial",
+      "stem": "A chemical amount A(t) obeys A′=kA. Initially A=40 milligrams and A′=−6 milligrams per hour. What is k in inverse hours?"
+    },
+    {
+      "calculation": "65 42 + 17 -",
+      "calculator": "notPermitted",
+      "difficulty": "introductory",
+      "explanation": "Add total inflow and subtract total outflow from the initial amount. The net addition is 25 liters.",
+      "id": "ap-calculus-ab-bucket-net-input",
+      "key": 1,
+      "options": [
+        "124",
+        "90",
+        "25",
+        "40"
+      ],
+      "skill": "u8-bucket-net-input",
+      "stem": "A reservoir starts with 65 liters. During one hour the integral of inflow is 42 liters and the integral of outflow is 17 liters. What is the volume at the end of the hour?"
+    }
+  ],
+  "version": 1
+}
